@@ -1,14 +1,24 @@
+
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import SplitText from "gsap/SplitText";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
+type SplitType =
+  | "words"
+  | "chars"
+  | "lines"
+  | "words, chars"
+  | "words, lines"
+  | "chars, lines";
+
 type SplitTextOptions = {
   selector?: string;
+  element?: RefObject<HTMLElement | null>;
   duration?: number;
   y?: number;
   alpha?: number;
@@ -18,18 +28,13 @@ type SplitTextOptions = {
   end?: string;
   once?: boolean;
   linesClass?: string;
-  type?:
-    | "words"
-    | "chars"
-    | "lines"
-    | "words, chars"
-    | "words, lines"
-    | "chars, lines";
+  type?: SplitType;
   delay?: number;
 };
 
 export function useSplitText({
   selector = ".split",
+  element,
   duration = 1,
   y = 100,
   alpha = 0,
@@ -43,17 +48,32 @@ export function useSplitText({
   delay = 0,
 }: SplitTextOptions = {}) {
   useEffect(() => {
-    const split = new SplitText(selector, {
+    const target = element?.current ?? selector;
+
+    if (!target || (typeof target !== "string" && !target.isConnected)) {
+      return;
+    }
+
+    const split = new SplitText(target, {
       type,
       linesClass,
     });
 
-    const targets =
-      type === "chars"
-        ? split.chars
-        : type === "words"
-          ? split.words
-          : [...(split.words || []), ...(split.chars || [])];
+    let targets: Element[] = [];
+
+    if (type === "chars") {
+      targets = split.chars ?? [];
+    } else if (type === "words") {
+      targets = split.words ?? [];
+    } else if (type === "lines") {
+      targets = split.lines ?? [];
+    } else if (type === "words, chars") {
+      targets = [...(split.words ?? []), ...(split.chars ?? [])];
+    } else if (type === "words, lines") {
+      targets = split.words ?? [];
+    } else if (type === "chars, lines") {
+      targets = split.chars ?? [];
+    }
 
     const animation = gsap.from(targets, {
       duration,
@@ -61,7 +81,7 @@ export function useSplitText({
       autoAlpha: alpha,
       stagger,
       ease: "power3.out",
-      delay: delay,
+      delay,
       scrollTrigger: trigger
         ? {
             trigger,
@@ -73,9 +93,23 @@ export function useSplitText({
     });
 
     return () => {
-      split.revert();
+      animation.scrollTrigger?.kill();
       animation.kill();
-      if (trigger) ScrollTrigger.getAll().forEach((t) => t.kill());
+      split.revert();
     };
-  }, [selector, duration, y, alpha, stagger, trigger, start, end, once, type]);
+  }, [
+    selector,
+    element,
+    duration,
+    y,
+    alpha,
+    stagger,
+    trigger,
+    start,
+    end,
+    once,
+    type,
+    linesClass,
+    delay,
+  ]);
 }

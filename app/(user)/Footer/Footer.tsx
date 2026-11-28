@@ -1,4 +1,3 @@
-"use client";
 import {
   Facebook,
   Instagram,
@@ -8,31 +7,37 @@ import {
   Phone,
 } from "lucide-react";
 
+import Image from "next/image";
 import Link from "next/link";
 import Logo from "../app_chunks/Logo";
 
 const Footer = () => {
   return (
-    <footer className="text-dimondra-white overflow-hidden bg-dimondra-black relative">
+    <footer className="relative overflow-hidden bg-dimondra-black text-dimondra-white">
       <div className="container relative z-10 py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-[.5fr_1.5fr] gap-16 place-items-start justify-items-end">
+        <div className="grid grid-cols-1 place-items-start justify-items-end gap-16 lg:grid-cols-[.5fr_1.5fr]">
+          {/* Brand */}
           <div>
-            <Logo className="w-52 " />
-            <p className="text-sm mt-5">
+            <Logo className="w-52" />
+
+            <p className="mt-5 text-sm">
               Your One-Stop BPO Station for Efficient Back Office Support.
               Expert Solutions in Recruitment, HR Operations, IT, Operations,
               Marketing, and Business Strategy.
             </p>
+
             <div className="mt-8">
-              <h4 className="text-lg font-semibold mb-3">Follow Us</h4>
-              <div className="flex space-x-4 ">
+              <h3 className="mb-3 text-lg font-semibold">Follow Us</h3>
+
+              <div className="flex space-x-4">
                 <Link
                   href="https://www.facebook.com/share/19RRBYggDZ/?mibextid=wwXIfr"
-                  className=" rounded-xl"
+                  className="rounded-xl"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Facebook"
                 >
-                  <Facebook className="h-7 w-7 " />
+                  <Facebook className="h-7 w-7" />
                 </Link>
 
                 <Link
@@ -40,27 +45,34 @@ const Footer = () => {
                   className="rounded-xl"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="LinkedIn"
                 >
-                  <Linkedin fill={""} className="h-7 w-7  " />
+                  <Linkedin className="h-7 w-7" />
                 </Link>
+
                 <Link
                   href="https://www.instagram.com/dimondraco/"
                   className="rounded-xl"
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Instagram"
                 >
-                  <Instagram className="h-7 w-7 bg-dimondra-black " />
+                  <Instagram className="h-7 w-7" />
                 </Link>
               </div>
             </div>
           </div>
-          <div className="flex lg:flex-row flex-col w-full items-start  gap-12">
+
+          {/* Footer Links */}
+          <div className="flex w-full flex-col items-start gap-12 lg:flex-row">
+            {/* Most Visits */}
             <div>
-              <h4 className="text-lg font-semibold mb-4">Most Visits</h4>
+              <h3 className="mb-4 text-lg font-semibold">Most Visits</h3>
+
               <ul className="space-y-2">
                 <li>
                   <Link
-                    href="/Services/HR-Services/Staffing-Solution"
+                    href="/services/HR-Services/Staffing-Solution"
                     className="hover:underline"
                   >
                     Staffing Solutions
@@ -68,7 +80,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    href="/Services/HR-Services/Hr-Operations"
+                    href="/services/HR-Services/Hr-Operations"
                     className="hover:underline"
                   >
                     HR Operations
@@ -76,16 +88,15 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    href="/Services/HR-Services/Virtual-Admin-Support"
+                    href="/services/HR-Services/Virtual-Admin-Support"
                     className="hover:underline"
                   >
                     Virtual Admin Support
                   </Link>
                 </li>
-
                 <li>
                   <Link
-                    href="/Services/Organization-Consulting/Talent-Management"
+                    href="/services/Organization-Consulting/Talent-Management"
                     className="hover:underline"
                   >
                     Talent Management
@@ -93,7 +104,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    href="/Services/Career-Development/Career-advisory"
+                    href="/services/Career-Development/Career-advisory"
                     className="hover:underline"
                   >
                     Career Advisory
@@ -101,8 +112,11 @@ const Footer = () => {
                 </li>
               </ul>
             </div>
+
+            {/* Locations */}
             <div>
-              <h4 className="text-lg font-semibold mb-4">Locations</h4>
+              <h3 className="mb-4 text-lg font-semibold">Locations</h3>
+
               <ul className="space-y-2">
                 <li>
                   <Link href="/Locations/KSA" className="hover:underline">
@@ -126,8 +140,11 @@ const Footer = () => {
                 </li>
               </ul>
             </div>
+
+            {/* Quick Links */}
             <div>
-              <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
+              <h3 className="mb-4 text-lg font-semibold">Quick Links</h3>
+
               <ul className="space-y-2">
                 <li>
                   <Link href="/blogs" className="hover:underline">
@@ -140,84 +157,101 @@ const Footer = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/Contact" className="hover:underline">
+                  <Link href="/contact" className="hover:underline">
                     Contact
                   </Link>
                 </li>
               </ul>
             </div>
-            <div className="md:col-span-1">
-              <h4 className="text-lg font-semibold mb-4">Our Office</h4>
-              <div>
-                <div className="space-y-3">
-                  <div className="flex items-start gap-2">
-                    <MapPin className="w-5 h-5 mt-1 " />
-                    <p className="max-w-[250px]">
-                      UAE - SPC, E311, Sheikh Mohammed Bin Zayed Rd, Al Zahia,
-                      Sharjah, U.A.E
-                    </p>
-                  </div>
 
-                  <div className="flex items-center gap-2 mt-2 ">
-                    <Phone className="w-4 h-4" />
-                    <span>+971 56 278 7553</span>
-                  </div>
-                  <hr className="border-slate-100/40" />
+            {/* Office */}
+            <div>
+              <h3 className="mb-4 text-lg font-semibold">Our Office</h3>
 
-                  <div className="flex items-start gap-2">
-                    <MapPin className="w-5 h-5 mt-1 " />
-                    <p className="max-w-[250px]">
-                      KSA - Al Rawdah District, King Abdullah Road Riyadh 13313
-                      – 8119, Saudi Arabia
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 mt-2 ">
-                    <Phone className="w-4 h-4" />
-                    <span>+966 11 494 4444</span>
-                  </div>
-                  <hr className="border-slate-100/40" />
-                  <div className="flex items-start gap-2">
-                    <MapPin className="w-5 h-5 mt-1 " />
-                    <p className="max-w-[250px]">
-                      EGY - Building 49, 3rd District, 4th Neighborhood
-                      Buildings – Madinat El Shorouk, Cairo, Egypt.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 mt-2 ">
-                    <Phone className="w-4 h-4" />
-                    <span>+20 1000961220</span>
-                  </div>
-                  <hr className="border-slate-100/40" />
-                  <div className="flex items-center gap-2 mt-1">
-                    <Mail className="w-4 h-4" />
-                    <span>Connect@dimondra.com</span>
-                  </div>
+              <div className="space-y-3">
+                <div className="flex items-start gap-2">
+                  <MapPin className="mt-1 h-5 w-5 shrink-0" />
+                  <p className="max-w-[250px]">
+                    UAE - SPC, E311, Sheikh Mohammed Bin Zayed Rd, Al Zahia,
+                    Sharjah, U.A.E
+                  </p>
+                </div>
+
+                <div className="mt-2 flex items-center gap-2">
+                  <Phone className="h-4 w-4 shrink-0" />
+                  <span>+971 56 278 7553</span>
+                </div>
+
+                <hr className="border-slate-100/40" />
+
+                <div className="flex items-start gap-2">
+                  <MapPin className="mt-1 h-5 w-5 shrink-0" />
+                  <p className="max-w-[250px]">
+                    KSA - Al Rawdah District, King Abdullah Road Riyadh 13313 –
+                    8119, Saudi Arabia
+                  </p>
+                </div>
+
+                <div className="mt-2 flex items-center gap-2">
+                  <Phone className="h-4 w-4 shrink-0" />
+                  <span>+966 11 494 4444</span>
+                </div>
+
+                <hr className="border-slate-100/40" />
+
+                <div className="flex items-start gap-2">
+                  <MapPin className="mt-1 h-5 w-5 shrink-0" />
+                  <p className="max-w-[250px]">
+                    EGY - Building 49, 3rd District, 4th Neighborhood Buildings
+                    – Madinat El Shorouk, Cairo, Egypt.
+                  </p>
+                </div>
+
+                <div className="mt-2 flex items-center gap-2">
+                  <Phone className="h-4 w-4 shrink-0" />
+                  <span>+20 1000961220</span>
+                </div>
+
+                <hr className="border-slate-100/40" />
+
+                <div className="mt-1 flex items-center gap-2">
+                  <Mail className="h-4 w-4 shrink-0" />
+                  <span>Connect@dimondra.com</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div className="w-full text-center mb-8">
-        <h4 className="text-white font-semibold mb-3">
+
+      {/* Payment Partners */}
+      <div className="mb-8 w-full text-center">
+        <h3 className="mb-3 font-semibold text-white">
           Trusted Payment Partners
-        </h4>
-        <div className="flex items-center justify-center gap-6 flex-wrap">
-          <div className="p-2 bg-gray-50">
-            <img src="/Stripe.png" alt="Stripe" className="h-8" />
-          </div>
-          <div className="p-2 bg-gray-50">
-            <img src="/Visa.png" alt="Visa" className="h-8" />
-          </div>
-          <div className="p-2 bg-gray-50">
-            <img src="/mastercard.svg.png" alt="Mastercard" className="h-8" />
-          </div>
-          <div className="p-2 bg-gray-50">
-            <img src="/paypal.png" alt="PayPal" className="h-8" />
-          </div>{" "}
+        </h3>
+
+        <div className="flex flex-wrap items-center justify-center gap-6">
+          {[
+            { src: "/Stripe.png", alt: "Stripe" },
+            { src: "/Visa.png", alt: "Visa" },
+            { src: "/mastercard.svg.png", alt: "Mastercard" },
+            { src: "/paypal.png", alt: "PayPal" },
+          ].map((payment) => (
+            <div key={payment.alt} className="bg-gray-50 p-2">
+              <Image
+                src={payment.src}
+                alt={payment.alt}
+                width={100}
+                height={32}
+                className="h-8 w-auto object-contain"
+              />
+            </div>
+          ))}
         </div>
       </div>
-      <div className=" py-3 relative z-10 bg-dimondra-tealDark text-slate-50 text-sm text-center">
+
+      {/* Copyright */}
+      <div className="relative z-10 bg-dimondra-tealDark py-3 text-center text-sm text-slate-50">
         &copy; {new Date().getFullYear()} Dimondra. All rights reserved.
       </div>
     </footer>

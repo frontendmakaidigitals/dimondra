@@ -45,7 +45,7 @@ export const siteConfig = {
     },
     {
       label: "About",
-      href: "/About",
+      href: "/about",
     },
     {
       label: "Services",
@@ -55,19 +55,19 @@ export const siteConfig = {
           submenu: [
             {
               label: "Staffing Solution",
-              link: "/Services/HR-Services/Staffing-Solution",
+              link: "/services/HR-Services/Staffing-Solution",
             },
             {
               label: "HR Operations",
-              link: "/Services/HR-Services/Hr-Operations",
+              link: "/services/HR-Services/Hr-Operations",
             },
             {
               label: "Virtual Admin Support",
-              link: "/Services/HR-Services/Virtual-Admin-Support",
+              link: "/services/HR-Services/Virtual-Admin-Support",
             },
             {
               label: "PRO & Government Services",
-              link: "/Services/HR-Services/PRO-Services",
+              link: "/services/HR-Services/PRO-Services",
             },
           ],
         },
@@ -76,19 +76,19 @@ export const siteConfig = {
           submenu: [
             {
               label: " Organizational Planning",
-              link: "/Services/Organization-Consulting/Organisational-planning",
+              link: "/services/Organization-Consulting/Organisational-planning",
             },
             {
               label: "Talent Management",
-              link: "/Services/Organization-Consulting/Talent-Management",
+              link: "/services/Organization-Consulting/Talent-Management",
             },
             {
               label: "Business Management",
-              link: "/Services/Organization-Consulting/Business-Management",
+              link: "/services/Organization-Consulting/Business-Management",
             },
             {
               label: "Legal Management",
-              link: "/Services/Organization-Consulting/Legal-Management",
+              link: "/services/Organization-Consulting/Legal-Management",
             },
           ],
         },
@@ -97,11 +97,11 @@ export const siteConfig = {
           submenu: [
             {
               label: "HR Certifications (aPHRi, PHRi...)",
-              link: "/Services/Career-Development/Hr",
+              link: "/services/Career-Development/Hr",
             },
             {
               label: "Career Advisory ",
-              link: "/Services/Career-Development/Career-advisory",
+              link: "/services/Career-Development/Career-advisory",
             },
           ],
         },
@@ -110,19 +110,19 @@ export const siteConfig = {
           submenu: [
             {
               label: "Call Center Support",
-              link: "/Services/Business-Services/Call-Center",
+              link: "/services/Business-Services/Call-Center",
             },
             {
               label: "Facility Management",
-              link: "/Services/Business-Services/Facility-Management",
+              link: "/services/Business-Services/Facility-Management",
             },
             {
               label: "IT Support",
-              link: "/Services/Business-Services/It-Support",
+              link: "/services/Business-Services/It-Support",
             },
             {
               label: "Digital Services",
-              link: "/Services/Business-Services/Digital-Marketing",
+              link: "/services/Business-Services/Digital-Marketing",
             },
           ],
         },
@@ -135,23 +135,23 @@ export const siteConfig = {
     {
       label: "Locations",
       locations: [
-        { label: " KSA", link: "/Locations/KSA", img: "/locations/ksa.webp" },
-        { label: "UAE", link: "/Locations/UAE", img: "/locations/uae.webp" },
+        { label: " KSA", link: "/locations/ksa", img: "/locations/ksa.webp" },
+        { label: "UAE", link: "/locations/uae", img: "/locations/uae.webp" },
         {
           label: " India",
-          link: "/Locations/India",
+          link: "/locations/india",
           img: "/locations/red-fort.webp",
         },
         {
           label: " Egypt",
-          link: "/Locations/Egypt",
+          link: "/locations/egypt",
           img: "/locations/egypt.webp",
         },
       ],
     },
     {
       label: "Contact",
-      href: "/Contact",
+      href: "/contact",
     },
   ],
   links: {

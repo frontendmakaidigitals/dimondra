@@ -1,5 +1,4 @@
-"use client";
-import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import {
   Layers,
   Users2,
@@ -8,10 +7,11 @@ import {
   Headset,
   LineChart,
 } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useSplitText } from "@/app/hooks/useSplitTExt";
+
 import BgLayer from "../app_chunks/BgLayer";
+import SplitText from "@/components/split-text";
+import NumberReveal from "./client/number-reveal";
+
 const highlights = [
   {
     title: "End-to-End Services",
@@ -44,94 +44,55 @@ const highlights = [
     icon: LineChart,
   },
 ];
-gsap.registerPlugin(ScrollTrigger);
+
 const Choose = () => {
-  const numbersRef = useRef<(HTMLSpanElement | null)[]>([]);
-
-  useEffect(() => {
-    const triggers: ScrollTrigger[] = [];
-
-    numbersRef.current.forEach((el, i) => {
-      if (!el) return;
-
-      const tween = gsap.fromTo(
-        el,
-        { scale: 0, opacity: 0, y: 50 },
-        {
-          scale: 1,
-          opacity: 1,
-          y: 0,
-          delay: i * 0.13,
-          duration: 0.75,
-          ease: "back.out(1.7)",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      if (tween.scrollTrigger) {
-        triggers.push(tween.scrollTrigger);
-      }
-    });
-
-    return () => {
-      triggers.forEach((trigger) => trigger.kill());
-    };
-  }, []);
-
-  useSplitText({
-    selector: ".chooseText",
-    duration: 0.8,
-    y: 80,
-    alpha: 0,
-    stagger: 0.01,
-    trigger: ".chooseTrigger",
-    type: "chars, lines",
-    linesClass: "line-wrapper++",
-  });
-
   return (
-    <div className="my-28">
+    <section className="my-28">
       <div className="container chooseTrigger">
-        <h1 className="text-6xl leading-[3.5rem] font-dmSans tracking-tighter chooseText mt-1 text-center  font-[600] text-dimondra-black">
+        <SplitText
+          as="h2"
+          type="chars, lines"
+          trigger=".chooseTrigger"
+          className="mt-1 text-center font-dmSans text-6xl font-[600] leading-[3.5rem] tracking-tighter text-dimondra-black"
+        >
           Why Choose <span className="text-dimondra-teal">Dimondra?</span>
-        </h1>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-x-10 gap-y-14 mt-16">
+        </SplitText>
+
+        <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-14 lg:grid-cols-3">
           {highlights.map((item, index) => (
-            <div
-              key={index}
-              className=" rounded-2xl relative pt-8 pb-6 px-5 overflow-hidden gap-5"
+            <article
+              key={item.title}
+              className="relative overflow-hidden rounded-2xl px-5 pt-8 pb-6"
             >
               <BgLayer color="z-10 bg-black/50" />
-              <img
+
+              <Image
                 src={`/choose${index + 1}.webp`}
-                className="w-full h-full object-cover absolute inset-0"
-                alt={""}
+                alt=""
+                fill
+                sizes="(max-width: 1024px) 100vw, 33vw"
+                className="object-cover"
               />
-              <span
-                ref={(el) => {
-                  numbersRef.current[index] = el;
-                }}
-                className="text-4xl lg:text-6xl relative z-10 font-[500] text-dimondra-white/70 font-rubik"
-              >
-                0{index + 1}
-              </span>
-              <div className="mt-3 relative z-10">
-                <h4 className="text-2xl text-dimondra-white font-[600] font-dmSans tracking-tight">
+
+              <NumberReveal
+                number={`0${index + 1}`}
+                index={index}
+              />
+
+              <div className="relative z-10 mt-3">
+                <h3 className="font-dmSans text-2xl font-[600] tracking-tight text-dimondra-white">
                   {item.title}
-                </h4>
-                <p className=" text-dimondra-white/90 mt-2 font-quicksand font-[600]">
+                </h3>
+
+                <p className="mt-2 font-quicksand font-[600] text-dimondra-white/90">
                   {item.description}
                 </p>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
