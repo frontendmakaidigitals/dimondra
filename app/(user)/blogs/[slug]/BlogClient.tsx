@@ -18,7 +18,7 @@ import { Editor } from "@/components/blocks/editor-00/editor";
 import { Divider } from "@heroui/divider";
 export default function BlogClient({ blog }: { blog: any }) {
   const pathname = usePathname();
-  const blogURL = `https://dimondra.com/${pathname}`;
+  const blogURL = `https://dimondra.com${pathname}`;
   const blogTitle = blog?.title || "";
 
   function calculateReadTime(text: string) {

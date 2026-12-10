@@ -174,4 +174,11 @@ const Page = async () => {
   );
 };
 
+export const metadata = {
+  title: "PHRi Certification Guidance in Dubai | Dimondra",
+  description:
+    "Prepare for the HRCI PHRi certification: eligibility, exam content and study support for HR professionals, from Dimondra in Dubai.",
+  alternates: { canonical: "/services/career-development/hr/phri" },
+};
+
 export default Page;

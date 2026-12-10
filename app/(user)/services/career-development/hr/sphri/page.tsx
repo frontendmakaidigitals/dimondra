@@ -184,4 +184,11 @@ const Page = async () => {
   );
 };
 
+export const metadata = {
+  title: "SPHRi Certification Guidance in Dubai | Dimondra",
+  description:
+    "Advance to senior HR leadership with the HRCI SPHRi certification: eligibility, exam format and preparation support from Dimondra in Dubai.",
+  alternates: { canonical: "/services/career-development/hr/sphri" },
+};
+
 export default Page;

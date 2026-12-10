@@ -6,6 +6,13 @@ import MissionVision from "./(sections)/MissionVision";
 import ApproachAndValues from "./(sections)/ApproachAndValues";
 import GlobalAndProblems from "./(sections)/GlobalAndProblems";
 import HomeForm from "../(homepage)/HomeForm";
+export const metadata = {
+  title: "About Dimondra | HR & Business Support Partner in the UAE",
+  description:
+    "Learn about Dimondra: an HR and business support partner helping companies hire, manage and grow teams across the UAE, Saudi Arabia, India and Egypt.",
+  alternates: { canonical: "/about" },
+};
+
 export default function Page() {
   return (
     <>
@@ -19,4 +26,3 @@ export default function Page() {
     </>
   );
 }
- 

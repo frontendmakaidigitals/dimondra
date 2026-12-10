@@ -1,8 +1,9 @@
 // This is the layout for the contact page
 export const metadata = {
-  title: "Our Team | Insight Vision – Your Marketing Partner",
+  alternates: { canonical: "/services/career-development/hr" },
+  title: "HRCI HR Certifications: aPHRi, PHRi, SPHRi & GPHR | Dimondra",
   description:
-    "Discover Insight Vision, a marketing agency dedicated to driving business growth through innovative strategies, data-driven insights, and impactful digital solutions.",
+    "Prepare for HRCI's aPHRi, PHRi, SPHRi and GPHR certifications with Dimondra in Dubai: exam guidance, study support and career advice for HR professionals.",
 };
 
 import { ReactNode } from "react";

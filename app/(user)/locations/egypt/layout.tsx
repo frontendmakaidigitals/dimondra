@@ -1,5 +1,6 @@
 // This is the layout for the contact page
 export const metadata = {
+  alternates: { canonical: "/locations/egypt" },
   title: "HR & Business Services in Egypt | Dimondra",
   description:
     " Discover Dimondra’s HR, staffing, and business support services in Egypt, empowering organizations with customized solutions to enhance performance and efficiency.",

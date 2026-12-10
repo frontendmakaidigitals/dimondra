@@ -186,4 +186,11 @@ const Page = async () => {
   );
 };
 
+export const metadata = {
+  title: "GPHR Certification Guidance in Dubai | Dimondra",
+  description:
+    "Prepare for the HRCI GPHR global HR certification: eligibility, exam content and study support from Dimondra in Dubai.",
+  alternates: { canonical: "/services/career-development/hr/gphr" },
+};
+
 export default Page;

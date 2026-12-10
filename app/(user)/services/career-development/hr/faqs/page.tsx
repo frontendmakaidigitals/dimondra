@@ -56,4 +56,11 @@ const Page = () => {
   );
 };
 
+export const metadata = {
+  title: "HR Certification FAQs: aPHRi, PHRi, SPHRi & GPHR | Dimondra",
+  description:
+    "Answers to common questions about HRCI certifications: eligibility, exams, preparation and which certification suits your career stage.",
+  alternates: { canonical: "/services/career-development/hr/faqs" },
+};
+
 export default Page;

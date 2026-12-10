@@ -1,4 +1,6 @@
 import { cookies } from "next/headers";
+
+import { SITE_URL } from "@/config/seo";
 import SucessUi from "../(components)/Sucess-Ui";
 
 export default async function Page({
@@ -27,15 +29,12 @@ export default async function Page({
   let success = false;
   console.log(email, name, price, packageName);
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_SITE_URL}/api/create-checkout-paypal`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name, price, packageName, orderID }),
-        cache: "no-store",
-      }
-    );
+    const res = await fetch(`${SITE_URL}/api/create-checkout-paypal`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, name, price, packageName, orderID }),
+      cache: "no-store",
+    });
 
     const data = await res.json();
     if (res.ok && data.success) {

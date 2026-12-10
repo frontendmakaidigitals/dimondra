@@ -115,4 +115,11 @@ const Page = () => {
   );
 };
 
+export const metadata = {
+  title: "About HRCI HR Certifications | Dimondra",
+  description:
+    "What HRCI is and how its aPHRi, PHRi, SPHRi and GPHR certifications compare, with guidance on choosing the right one.",
+  alternates: { canonical: "/services/career-development/hr/hrci" },
+};
+
 export default Page;

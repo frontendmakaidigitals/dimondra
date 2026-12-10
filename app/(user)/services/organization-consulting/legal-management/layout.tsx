@@ -1,5 +1,8 @@
 // This is the layout for the contact page
 export const metadata = {
+  alternates: {
+    canonical: "/services/organization-consulting/legal-management",
+  },
   title: "Legal Management & Compliance Services | Dimondra",
   description:
     "Ensure legal compliance and risk management with Dimondra’s expert Legal Management services tailored for businesses in the UAE.",

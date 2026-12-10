@@ -1,5 +1,8 @@
 // This is the layout for the contact page
 export const metadata = {
+  alternates: {
+    canonical: "/services/organization-consulting/business-management",
+  },
   title: " Business Management Consulting & Solutions | Dimondra",
   description:
     "Strengthen your business operations with Dimondra’s Business Management services, strategic planning, process optimization, and advisory.",

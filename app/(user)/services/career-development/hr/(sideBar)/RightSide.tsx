@@ -29,7 +29,7 @@ const RightSide = ({
   //   throw new Error("NEXT_PUBLIC_STRIPE_PUBLIC_KEY is not defined");
   //}
   const stripePromise = loadStripe(
-    process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY || ""
+    process.env.NEXT_PUBLIC_STRIPE_PUBLIC_KEY || "",
   );
   const { user, loading, googleSignIn } = useAuth();
   interface purchaseType {
@@ -43,7 +43,7 @@ const RightSide = ({
       const getUserPurchases = async () => {
         try {
           const purchasesSnapshot = await getDocs(
-            collection(db, "userPaymentInfo", user.email ?? "", "purchases")
+            collection(db, "userPaymentInfo", user.email ?? "", "purchases"),
           );
 
           const allPurchases = purchasesSnapshot.docs.map((doc) => {
@@ -76,7 +76,7 @@ const RightSide = ({
       handleCheckout(
         checkoutData.price,
         checkoutData.name,
-        checkoutData.method
+        checkoutData.method,
       );
       setShouldCheckout(false); // reset
       setCheckoutData(null);
@@ -86,7 +86,7 @@ const RightSide = ({
   const handleCheckout = async (
     price: string | number,
     name: string,
-    method: string
+    method: string,
   ) => {
     if (method === "Stripe") {
       const stripe = await stripePromise;
@@ -163,7 +163,7 @@ const RightSide = ({
   const handleSigninOrCheckout = (
     price: number | string,
     name: string,
-    method: string
+    method: string,
   ) => {
     setClicked(true);
     if (!user) {
@@ -261,7 +261,7 @@ const RightSide = ({
               <li className="mt-3">
                 {purchases.some(
                   (purchase) =>
-                    purchase?.packageName?.toLowerCase() === name.toLowerCase()
+                    purchase?.packageName?.toLowerCase() === name.toLowerCase(),
                 ) ? (
                   <motion.button
                     disabled

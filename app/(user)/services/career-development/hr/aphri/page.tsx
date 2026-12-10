@@ -150,4 +150,11 @@ const Page = async () => {
   );
 };
 
+export const metadata = {
+  title: "aPHRi Certification Guidance in Dubai | Dimondra",
+  description:
+    "Start your HR career with the HRCI aPHRi certification: eligibility, exam format and preparation support from Dimondra in Dubai.",
+  alternates: { canonical: "/services/career-development/hr/aphri" },
+};
+
 export default Page;
