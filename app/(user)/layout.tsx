@@ -1,7 +1,6 @@
 import { Metadata, Viewport } from "next";
 import { Providers } from "../providers";
 import { siteConfig } from "@/config/site";
-import PageLoader from "./app_chunks/PageLoader";
 import Header from "../(user)/Header/Header";
 import Backtotop from "../(user)/app_chunks/Backtotop";
 import Footer from "../(user)/Footer/Footer";
@@ -37,7 +36,6 @@ export default function RootLayout({
       <AuthContextProvider>
         <Header />
         <FloatingSocialMediaIcons />
-        <PageLoader />
         <FloatingWhatsappIcon />
         <FloatingPhoneIcon />
         <Backtotop />
