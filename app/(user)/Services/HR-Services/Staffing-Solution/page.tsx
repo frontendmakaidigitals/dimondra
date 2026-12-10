@@ -1,7 +1,8 @@
-"use client";
-import React, { useState } from "react";
+import React from "react";
+import HeroExpand from "../../client/hero-expand";
+import SplitText from "@/components/split-text";
+import ConsultationButton from "../../client/consultation-button";
 import BgLayer from "@/app/(user)/app_chunks/BgLayer";
-import { useSplitText } from "@/app/hooks/useSplitTExt";
 import IndustriesSection from "../../(sections)/Industries";
 import HomeForm from "@/app/(user)/(homepage)/HomeForm";
 import Process from "../../(sections)/process";
@@ -9,8 +10,6 @@ import Services from "../../(sections)/services";
 import CTA from "@/app/(user)/app_chunks/CTA";
 import FAQ from "@/app/(user)/app_chunks/FAQ";
 import Choose from "../../(sections)/choose";
-import { motion } from "motion/react";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
 import {
   Workflow,
   UserPlus,
@@ -26,26 +25,6 @@ import {
 } from "lucide-react";
 
 const Page = () => {
-  useSplitText({
-    selector: ".talentHead",
-    duration: 0.8,
-    y: 80,
-    alpha: 0,
-    stagger: 0.01,
-    type: "chars, lines",
-    linesClass: "line-wrapper++",
-    delay: 1,
-  });
-  useSplitText({
-    selector: ".talentPara",
-    duration: 0.8,
-    y: 80,
-    alpha: 0,
-    stagger: 0.01,
-    type: "words, lines",
-    linesClass: "line-wrapper++",
-    delay: 1.5,
-  });
   const recruitmentServices = [
     {
       title: "Outsourced Recruitment Process",
@@ -146,19 +125,9 @@ const Page = () => {
         "Our unique approach lies in our blend of a deeply personalized methodology, extensive local market insight, and a commitment to process efficiency. We act as a true strategic partner, not just a vendor, focusing on understanding your unique vision and delivering talent that genuinely drives your business growth.",
     },
   ];
-  const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <motion.div
-        animate={{ height: ["150vh", "85vh"] }}
-        transition={{
-          duration: 1.3,
-          ease: [0.19, 1, 0.22, 1],
-          delay: 0.1,
-        }}
-        className=" relative"
-      >
-        <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
+      <HeroExpand className=" relative">
         <BgLayer color={"bg-black/50 z-[5] "} />
         <img
           className="absolute inset-0 object-top w-full h-full object-cover"
@@ -166,24 +135,29 @@ const Page = () => {
           alt={"Talent Acquisition"}
         />
         <div className="container  tracking-tighter h-full flex flex-col items-start justify-end py-16 relative z-10 text-dimondra-white">
-          <h2 className="text-4xl lg:text-5xl font-dmSans tracking-tight leading-[3rem] lg:leading-[3.5rem] max-w-2xl talentHead font-[600]">
+          <SplitText
+            as="h2"
+            delay={1}
+            className="text-4xl lg:text-5xl font-dmSans tracking-tight leading-[3rem] lg:leading-[3.5rem] max-w-2xl font-[600]"
+          >
             Secure Top Talent. Drive Business Success with Dimondra
-          </h2>
-          <p className=" talentPara max-w-3xl  mt-2 text-slate-100 font-quicksand font-[600]">
+          </SplitText>
+          <SplitText
+            as="p"
+            type="words, lines"
+            delay={1.5}
+            className="max-w-3xl mt-2 text-slate-100 font-quicksand font-[600]"
+          >
             Navigate the dynamic UAE market with our recruitment and staffing
             services, designed to connect you with the brightest minds and drive
             your success forward. We connect ambitious companies with
             extraordinary professionals, transforming your workforce for growth.
-          </p>
-          <button
-            onClick={() => setIsOpen(true)}
-            className="px-5 py-2 rounded-lg border border-dimondra-white transition-colors duration-200
-         hover:border-dimondra-tealDark hover:bg-dimondra-tealDark mt-5"
-          >
+          </SplitText>
+          <ConsultationButton className="px-5 py-2 rounded-lg border border-dimondra-white transition-colors duration-200 hover:border-dimondra-tealDark hover:bg-dimondra-tealDark mt-5">
             Discover Your Next Hire
-          </button>
+          </ConsultationButton>
         </div>
-      </motion.div>
+      </HeroExpand>
       <Services
         heading={"Recruitment Services Offered in the UAE"}
         subHeading={

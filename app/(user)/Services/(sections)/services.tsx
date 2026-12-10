@@ -1,7 +1,5 @@
-"use client";
-import { User } from "lucide-react";
 import React from "react";
-import { motion } from "motion/react";
+import TiltCard from "../client/tilt-card";
 
 export interface serviceType {
   title: string;
@@ -31,15 +29,8 @@ const Services = ({
         </div>
         <div className="grid mt-5 grid-cols-1 lg:grid-cols-3 gap-5">
           {data.map(({ icon: Icon, title, desc }, idx) => (
-            <motion.div
+            <TiltCard
               key={idx}
-              initial={{ y: -200 }}
-              animate={{ y: 0, transition: { duration: 0.8 } }}
-              whileHover={{
-                rotate: (Math.random() - 0.5) * 10,
-                transition: { duration: 0.3, ease: "backOut" },
-                scale: 1.05,
-              }}
               className="p-5 group hover:bg-dimondra-teal border border-slate-300 rounded-lg"
             >
               <div className=" rounded-lg p-2 w-fit bg-teal-100">
@@ -49,8 +40,10 @@ const Services = ({
               <p className="text-2xl text-dimondra-black font-rubik group-hover:text-dimondra-white mt-8 font-[500]">
                 {title}
               </p>
-              <p className="mt-2 group-hover:text-dimondra-white font-quicksand font-[500]">{desc}</p>
-            </motion.div>
+              <p className="mt-2 group-hover:text-dimondra-white font-quicksand font-[500]">
+                {desc}
+              </p>
+            </TiltCard>
           ))}
         </div>
       </div>

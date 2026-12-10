@@ -1,6 +1,6 @@
-"use client";
 import BgLayer from "@/app/(user)/app_chunks/BgLayer";
-import React, { useState } from "react";
+import React from "react";
+import ConsultationButton from "../../client/consultation-button";
 import HomeForm from "@/app/(user)/(homepage)/HomeForm";
 import Industry from "../../(business-service-section)/Industry";
 import CTA from "../../(business-service-section)/CTA";
@@ -16,7 +16,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import AreaOfExpertise from "../(sections)/AreaOfExpertise";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
 const industrySectors = [
   {
     title: "Technology & Startups",
@@ -193,10 +192,8 @@ const AOE = [
 ];
 
 const Page = () => {
-  const [isOpen, setIsOpen] = useState(false);
   return (
     <main>
-      <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
       <section className="relative overflow-hidden h-[85vh]">
         <div className="w-full h-full object-cover absolute inset-0">
           <img
@@ -205,7 +202,7 @@ const Page = () => {
             className="w-full h-full  object-cover"
           />
         </div>
-      <BgLayer color="bg-slate-900/60" />
+        <BgLayer color="bg-slate-900/60" />
         <div className="relative z-10 flex h-full flex-col justify-end container items-start py-16">
           <h1 className="text-4xl lg:text-6xl font-dmSans text-slate-50 font-[600] max-w-4xl">
             Legal Management That Protects and Empowers
@@ -220,12 +217,9 @@ const Page = () => {
             can confidently focus on growth while we manage the legal
             complexities behind the scenes.
           </p>
-          <button
-            onClick={() => setIsOpen(true)}
-            className="px-5 py-[.4rem] bg-teal-700 rounded-md mt-5 text-slate-50"
-          >
+          <ConsultationButton className="px-5 py-[.4rem] bg-teal-700 rounded-md mt-5 text-slate-50">
             Get started
-          </button>
+          </ConsultationButton>
         </div>
       </section>
       <About

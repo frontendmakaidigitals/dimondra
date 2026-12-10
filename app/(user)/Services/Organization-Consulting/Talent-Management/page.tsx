@@ -1,6 +1,6 @@
-"use client";
 import BgLayer from "@/app/(user)/app_chunks/BgLayer";
-import React, { useState } from "react";
+import React from "react";
+import ConsultationButton from "../../client/consultation-button";
 import HomeForm from "@/app/(user)/(homepage)/HomeForm";
 import Industry from "../../(business-service-section)/Industry";
 import CTA from "../../(business-service-section)/CTA";
@@ -8,7 +8,6 @@ import FAQ from "@/app/(user)/app_chunks/FAQ";
 import Service from "../(sections)/service";
 import "@/styles/globals.css";
 import About from "../(sections)/About";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
 import {
   Users,
   UserPlus,
@@ -19,7 +18,6 @@ import {
   Repeat,
 } from "lucide-react";
 import AreaOfExpertise from "../(sections)/AreaOfExpertise";
- 
 
 const TalentFAQs = [
   {
@@ -148,14 +146,10 @@ const AOE = [
     desc: "We analyze engagement trends, identify turnover risks, and develop programs to enhance employee satisfaction. From culture-building to recognition programs, we help you create an environment where people want to stay.",
     icon: Smile,
   },
-  
 ];
 const Page = () => {
-  const [isOpen, setIsOpen] = useState(false);
   return (
     <main className="relative">
-      <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
-
       <section className="relative overflow-hidden h-[85vh]">
         <div className="w-full h-full object-cover absolute inset-0">
           <img
@@ -164,7 +158,7 @@ const Page = () => {
             className="w-full h-full object-cover"
           />
         </div>
-         <BgLayer color="bg-slate-900/60" />
+        <BgLayer color="bg-slate-900/60" />
         <div className="relative z-10 flex h-full flex-col justify-end container items-start py-16">
           <h1 className="text-4xl lg:text-6xl font-dmSans text-slate-50 font-[600] max-w-4xl">
             Talent Management Consulting
@@ -178,12 +172,9 @@ const Page = () => {
             years of experience and proven frameworks to help you achieve
             lasting success.
           </p>
-          <button
-            onClick={() => setIsOpen(true)}
-            className="px-5 py-[.4rem] bg-teal-700 rounded-md mt-5 text-slate-50"
-          >
+          <ConsultationButton className="px-5 py-[.4rem] bg-teal-700 rounded-md mt-5 text-slate-50">
             Get started
-          </button>
+          </ConsultationButton>
         </div>
       </section>
       <About

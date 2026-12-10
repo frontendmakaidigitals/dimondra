@@ -1,17 +1,16 @@
-"use client";
-import React, { useState } from "react";
+import React from "react";
+import HeroExpand from "../../client/hero-expand";
+import SplitText from "@/components/split-text";
+import ConsultationButton from "../../client/consultation-button";
 import BgLayer from "@/app/(user)/app_chunks/BgLayer";
-import { useSplitText } from "@/app/hooks/useSplitTExt";
 import HomeForm from "@/app/(user)/(homepage)/HomeForm";
 import Process from "../../(sections)/process";
 import Services from "../../(sections)/services";
 import CTA from "@/app/(user)/app_chunks/CTA";
 import FAQ from "@/app/(user)/app_chunks/FAQ";
 import Choose from "../../(sections)/choose";
-import { motion } from "motion/react";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
 import {
-  UserPlus,    
+  UserPlus,
   ServerCog,
   Wallet,
   AlertTriangle,
@@ -24,27 +23,7 @@ import {
   Scale,
 } from "lucide-react";
 
-const Page = () => {   
-  useSplitText({
-    selector: ".talentHead",
-    duration: 0.8,
-    y: 80,
-    alpha: 0,
-    stagger: 0.01,
-    type: "chars, lines",
-    linesClass: "line-wrapper++",
-    delay: 1,
-  });
-  useSplitText({
-    selector: ".talentPara",
-    duration: 0.8,
-    y: 80,
-    alpha: 0,
-    stagger: 0.01,
-    type: "words, lines",
-    linesClass: "line-wrapper++",
-    delay: 1.5,
-  });
+const Page = () => {
   const hrServices = [
     {
       title: "Employee Onboarding & Offboarding",
@@ -165,19 +144,9 @@ const Page = () => {
         "Yes, we offer both ongoing HR support and short-term solutions for specific projects, depending on what your business requires.",
     },
   ];
-  const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <motion.div
-        animate={{ height: ["150vh", "85vh"] }}
-        transition={{
-          duration: 1.3,
-          ease: [0.19, 1, 0.22, 1],
-          delay: 0.1,
-        }}
-        className=" relative"
-      >
-        <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
+      <HeroExpand className=" relative">
         <BgLayer color={"bg-black/50 z-[5] "} />
         <img
           className="absolute inset-0 object-top w-full h-full object-cover"
@@ -185,23 +154,28 @@ const Page = () => {
           alt={"Talent Acquisition"}
         />
         <div className="container  tracking-tighter h-full flex flex-col items-start justify-end py-16 relative z-10 text-dimondra-white">
-          <h2 className="text-4xl lg:text-5xl font-dmSans tracking-tight leading-[3rem] lg:leading-[3.5rem] max-w-2xl talentHead font-[600]">
+          <SplitText
+            as="h2"
+            delay={1}
+            className="text-4xl lg:text-5xl font-dmSans tracking-tight leading-[3rem] lg:leading-[3.5rem] max-w-2xl font-[600]"
+          >
             Smarter HR Outsourcing for Dubai Businesses
-          </h2>
-          <p className=" talentPara max-w-3xl mt-2 text-slate-100">
+          </SplitText>
+          <SplitText
+            as="p"
+            type="words, lines"
+            delay={1.5}
+            className="max-w-3xl mt-2 text-slate-100"
+          >
             At Dimondra, we offer modern HR outsourcing services that match
             Dubai&nbsp;s dynamic business world. We help turn your HR functions
             into a key strength that supports your company&nbsp;s success.
-          </p>
-          <button
-            onClick={() => setIsOpen(true)}
-            className="px-5 py-2 rounded-lg border border-dimondra-white transition-colors duration-200
-         hover:border-dimondra-tealDark hover:bg-dimondra-tealDark mt-5"
-          >
+          </SplitText>
+          <ConsultationButton className="px-5 py-2 rounded-lg border border-dimondra-white transition-colors duration-200 hover:border-dimondra-tealDark hover:bg-dimondra-tealDark mt-5">
             Discover Our Services
-          </button>
+          </ConsultationButton>
         </div>
-      </motion.div>
+      </HeroExpand>
       <Services
         heading={"Services We Offer"}
         subHeading={""}
@@ -228,7 +202,7 @@ const Page = () => {
         desc={
           "At Dimondra, we understand that managing HR can be time-consuming and complex, especially in a fast-moving business environment like Dubai. That's why we offer HR outsourcing solutions designed to make your life easier. By partnering with us, you gain access to a team of experienced HR professionals who not only understand the local laws and regulations but also bring practical insights that can help your business grow. We focus on delivering flexible, cost-effective services that match your exact needs, whether you’re looking for help with everyday HR tasks, project-based support, or expert advice on specific challenges. Our goal is to help you build a workplace where your employees feel supported, your processes run smoothly, and your business can achieve greater productivity without the stress of managing HR in-house. With Dimondra, you can stay focused on what matters most: driving your business forward."
         }
-        img={'/services/hr.jpg'}
+        img={"/services/hr.jpg"}
       />
       <FAQ
         data={hrFaqs}

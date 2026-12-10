@@ -1,36 +1,19 @@
-"use client";
-import React, { useState, useEffect } from "react";
+import React from "react";
+import ParallaxHero from "../../../client/parallax-hero";
 import SideBar from "../(sideBar)/sideBar";
 import HomeForm from "../../../../(homepage)/HomeForm";
-import { motion, useScroll, useTransform } from "motion/react";
 import BgLayer from "../../../../app_chunks/BgLayer";
 import CTA from "../../../(business-service-section)/CTA";
 import RightSide from "../(sideBar)/RightSide";
 const Page = () => {
-  const { scrollY } = useScroll();
-  const [sectionTop, setSectionTop] = useState(0);
-  const sectionRef = React.useRef<HTMLElement>(null);
-  const yTransform = useTransform(
-    scrollY,
-    [sectionTop, sectionTop + 400],
-    [0, 100]
-  );
-
-  useEffect(() => {
-    const top = sectionRef.current?.offsetTop || 0;
-    setSectionTop(top);
-  }, []);
-
   return (
     <main>
-      <section ref={sectionRef} className="relative h-[80vh] overflow-hidden">
+      <ParallaxHero
+        src="https://images.unsplash.com/photo-1698047681452-08eba22d0c64?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        className="relative h-[80vh] overflow-hidden"
+        imgClassName="w-full h-full object-cover object-top absolute inset-0 z-0"
+      >
         <BgLayer />
-        <motion.img
-          style={{ y: yTransform }}
-          src="https://images.unsplash.com/photo-1698047681452-08eba22d0c64?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt=""
-          className="w-full h-full object-cover object-top absolute inset-0 z-0"
-        />
 
         {/* Foreground Text Content */}
         <div className="relative flex flex-col justify-end py-20 h-full z-10 container">
@@ -54,7 +37,7 @@ const Page = () => {
             </button>
           </div>
         </div>
-      </section>
+      </ParallaxHero>
 
       <section className="py-14">
         <div className="container grid place-items-start grid-cols-1 lg:grid-cols-[.4fr_1.3fr_.7fr] gap-8">

@@ -1,14 +1,12 @@
-"use client";
-import React, { useState } from "react";
+import React from "react";
+import SplitText from "@/components/split-text";
+import ConsultationButton from "../../client/consultation-button";
 import BgLayer from "@/app/(user)/app_chunks/BgLayer";
-import { useSplitText } from "@/app/hooks/useSplitTExt";
 import HomeForm from "@/app/(user)/(homepage)/HomeForm";
-import { motion } from "motion/react";
 import Service from "../../(business-service-section)/service";
 import CTA from "../../(business-service-section)/CTA";
 import Advantage from "../../(business-service-section)/Advantage";
 import Choose from "../../(business-service-section)/Choose";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
 import {
   DollarSign,
   Building2,
@@ -20,29 +18,6 @@ import {
 import FAQ from "@/app/(user)/app_chunks/FAQ";
 
 const Page = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  useSplitText({
-    selector: ".talentHead",
-    duration: 0.8,
-    y: 80,
-    alpha: 0,
-    stagger: 0.01,
-    type: "chars, lines",
-    linesClass: "line-wrapper++",
-    delay: 1,
-  });
-  useSplitText({
-    selector: ".talentPara",
-    duration: 0.8,
-    y: 80,
-    alpha: 0,
-    stagger: 0.01,
-    type: "words, lines",
-    linesClass: "line-wrapper++",
-    delay: 1.5,
-  });
-
   const advantage = [
     "Omnichannel Customer Support",
     "Operational Flexibility",
@@ -208,11 +183,8 @@ const Page = () => {
 
   return (
     <>
-      {/* Pop-up Form */}
-      <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
-
       {/* Hero Section */}
-      <motion.div className="w-full h-[90vh] relative">
+      <div className="w-full h-[90vh] relative">
         <BgLayer color="bg-slate-900/60 lg:bg-gradient-to-l from-transparent from-[0%] to-teal-950 to-[60%] z-[2]" />
         <img
           className="absolute inset-0 object-right-top w-full h-full object-cover"
@@ -221,12 +193,19 @@ const Page = () => {
         />
         <div className="relative z-[3] w-full h-full">
           <div className="container tracking-tighter h-full flex flex-col items-start justify-end py-16 text-dimondra-white">
-          
-            
-            <h2 className="text-3xl lg:text-5xl lg:leading-[3.5rem] max-w-2xl talentHead font-[600]">
+            <SplitText
+              as="h2"
+              delay={1}
+              className="text-3xl lg:text-5xl lg:leading-[3.5rem] max-w-2xl font-[600]"
+            >
               Enhance Customer Experience with World-Class Call Center Support
-            </h2>
-            <p className="talentPara max-w-3xl mt-2 text-slate-50">
+            </SplitText>
+            <SplitText
+              as="p"
+              type="words, lines"
+              delay={1.5}
+              className="max-w-3xl mt-2 text-slate-50"
+            >
               Delivering exceptional customer interactions starts with the right
               support partner. At Dimondra, we provide scalable, cost-effective
               call center solutions that help businesses streamline operations
@@ -234,16 +213,13 @@ const Page = () => {
               assistance and inbound service queries, our expert teams are
               trained to deliver consistent, high-quality service around the
               clock.
-            </p>
-            <button
-              onClick={() => setIsOpen(true)}
-              className="px-5 py-2 rounded-lg border border-dimondra-white transition-colors duration-200 hover:border-dimondra-tealDark hover:bg-dimondra-tealDark mt-5"
-            >
+            </SplitText>
+            <ConsultationButton className="px-5 py-2 rounded-lg border border-dimondra-white transition-colors duration-200 hover:border-dimondra-tealDark hover:bg-dimondra-tealDark mt-5">
               Discover Our Services
-            </button>
+            </ConsultationButton>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Services Section */}
       <Service

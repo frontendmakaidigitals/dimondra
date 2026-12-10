@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import {
   Carousel,
@@ -23,7 +24,6 @@ const Process = ({
   heading: string;
   subHeading: string;
 }) => {
-
   const childVariants = {
     initial: {
       height: 0,

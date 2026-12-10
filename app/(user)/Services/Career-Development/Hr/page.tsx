@@ -1,14 +1,11 @@
-"use client";
-import React, { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import React from "react";
+import Link from "next/link";
+import ParallaxHero from "../../client/parallax-hero";
+import ConsultationButton from "../../client/consultation-button";
 import BgLayer from "../../../app_chunks/BgLayer";
-import { motion, useScroll, useTransform } from "motion/react";
 import SideBar from "./(sideBar)/sideBar";
 import HomeForm from "../../../(homepage)/HomeForm";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
 const Page = () => {
-  const [sectionTop, setSectionTop] = useState(0);
-  const sectionRef = React.useRef<HTMLElement>(null);
   const certifications = [
     {
       title: "aPHRi",
@@ -40,29 +37,13 @@ const Page = () => {
     },
   ];
 
-  const { scrollY } = useScroll();
-  const yTransform = useTransform(
-    scrollY,
-    [sectionTop, sectionTop + 400],
-    [0, 100]
-  );
-
-  useEffect(() => {
-    const top = sectionRef.current?.offsetTop || 0;
-    setSectionTop(top);
-  }, []);
-  const [isOpen, setIsOpen] = useState(false);
-  const router = useRouter();
   return (
     <main>
-      <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
-      <section ref={sectionRef} className="relative h-[80vh] overflow-hidden">
-        <motion.img
-          style={{ y: yTransform }}
-          src="/overview.webp"
-          alt=""
-          className="w-full h-full object-cover object-top absolute inset-0 z-0"
-        />
+      <ParallaxHero
+        src="/overview.webp"
+        className="relative h-[80vh] overflow-hidden"
+        imgClassName="w-full h-full object-cover object-top absolute inset-0 z-0"
+      >
         <BgLayer color="bg-slate-900/70" />
         {/* Foreground Text Content */}
         <div className="relative flex flex-col justify-end py-20 h-full z-10 container">
@@ -87,15 +68,12 @@ const Page = () => {
             <li>Globally recognized credential</li>
           </ul>
           <div className="flex justify-start">
-            <button
-              onClick={() => setIsOpen(true)}
-              className="text-slate-50 rounded-md mt-5 bg-dimondra-tealDark px-5 py-2"
-            >
+            <ConsultationButton className="text-slate-50 rounded-md mt-5 bg-dimondra-tealDark px-5 py-2">
               Get certified today
-            </button>
+            </ConsultationButton>
           </div>
         </div>
-      </section>
+      </ParallaxHero>
 
       <section className="py-14">
         <div className="container grid place-items-start grid-cols-1 lg:grid-cols-[.4fr_1.6fr] gap-5">
@@ -140,12 +118,12 @@ const Page = () => {
                     </h2>
                     <p className="mt-3">{certification.description}</p>
                   </div>
-                  <button
-                    onClick={() => router.push(certification.link)}
-                    className="mt-4 px-4 py-[.4rem] rounded-md bg-dimondra-black text-dimondra-white"
+                  <Link
+                    href={certification.link}
+                    className="inline-block mt-4 px-4 py-[.4rem] rounded-md bg-dimondra-black text-dimondra-white"
                   >
                     Learn more
-                  </button>
+                  </Link>
                 </div>
               ))}
             </div>

@@ -1,7 +1,6 @@
-"use client";
 import BgLayer from "@/app/(user)/app_chunks/BgLayer";
-import React, { useState } from "react";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
+import React from "react";
+import ConsultationButton from "../../client/consultation-button";
 import HomeForm from "@/app/(user)/(homepage)/HomeForm";
 import Industry from "../../(business-service-section)/Industry";
 import CTA from "../../(business-service-section)/CTA";
@@ -196,10 +195,8 @@ const AOE = [
   },
 ];
 const Page = () => {
-  const [isOpen, setIsOpen] = useState(false);
   return (
     <main>
-      <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
       <section className="relative overflow-hidden h-[85vh]">
         <div className="w-full h-full object-cover absolute inset-0">
           <img
@@ -221,12 +218,9 @@ const Page = () => {
             roadmap that supports long-term goals, drives performance, and
             adapts to change.
           </p>
-          <button
-            onClick={() => setIsOpen(true)}
-            className="px-5 py-[.4rem] bg-teal-700 rounded-md mt-5 text-slate-50"
-          >
+          <ConsultationButton className="px-5 py-[.4rem] bg-teal-700 rounded-md mt-5 text-slate-50">
             Get started
-          </button>
+          </ConsultationButton>
         </div>
       </section>
       <About

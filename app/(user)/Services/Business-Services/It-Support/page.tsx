@@ -1,10 +1,8 @@
-"use client";
-import React, { useState } from "react";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
+import React from "react";
+import SplitText from "@/components/split-text";
+import ConsultationButton from "../../client/consultation-button";
 import BgLayer from "@/app/(user)/app_chunks/BgLayer";
-import { useSplitText } from "@/app/hooks/useSplitTExt";
 import HomeForm from "@/app/(user)/(homepage)/HomeForm";
-import { motion } from "motion/react";
 import Service from "../../(business-service-section)/service";
 import CTA from "../../(business-service-section)/CTA";
 import Advantage from "../../(business-service-section)/Advantage";
@@ -23,27 +21,6 @@ import {
 
 import FAQ from "../../../app_chunks/FAQ";
 const Page = () => {
-  useSplitText({
-    selector: ".talentHead",
-    duration: 0.8,
-    y: 80,
-    alpha: 0,
-    stagger: 0.01,
-    type: "chars, lines",
-    linesClass: "line-wrapper++",
-    delay: 1,
-  });
-  useSplitText({
-    selector: ".talentPara",
-    duration: 0.8,
-    y: 80,
-    alpha: 0,
-    stagger: 0.01,
-    type: "words, lines",
-    linesClass: "line-wrapper++",
-    delay: 1.5,
-  });
-
   const itServices = [
     {
       title: "Hardware Support",
@@ -181,7 +158,6 @@ const Page = () => {
         "Protect your business with our comprehensive cybersecurity protocols and compliance with standards like ISO, SOC II, and GDPR.",
       icon: ShieldCheck,
     },
-   
   ];
 
   const itAmcFAQs = [
@@ -228,12 +204,9 @@ const Page = () => {
     },
   ];
 
-  const [isOpen, setIsOpen] = useState(false);
-
   return (
     <>
-      <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
-      <motion.div className="w-full h-[90vh] relative">
+      <div className="w-full h-[90vh] relative">
         <BgLayer
           color={
             "bg-slate-900/60 lg:bg-gradient-to-l from-transparent from-[0%] to-teal-950 to-[60%] z-[2] "
@@ -246,27 +219,32 @@ const Page = () => {
         />
         <div className=" relative  z-[3] w-full h-full">
           <div className="container tracking-tighter h-full flex flex-col items-start justify-center py-16 relative z-10 text-dimondra-white">
-            <h2 className="text-3xl lg:text-5xl lg:leading-[3.5rem] max-w-2xl talentHead font-[600]">
+            <SplitText
+              as="h2"
+              delay={1}
+              className="text-3xl lg:text-5xl lg:leading-[3.5rem] max-w-2xl font-[600]"
+            >
               Reliable IT Support That Keeps Your Business Moving
-            </h2>
-            <p className=" talentPara max-w-3xl mt-2 text-slate-50">
+            </SplitText>
+            <SplitText
+              as="p"
+              type="words, lines"
+              delay={1.5}
+              className="max-w-3xl mt-2 text-slate-50"
+            >
               Stay focused on growth while we handle your IT. At Dimondra, we
               offer flexible Annual Maintenance Contracts (AMC) and on-demand IT
               outsourcing tailored to your business. Whether you&nbsp;re a
               startup or an enterprise, our expert team ensures minimal
               downtime, enhanced productivity, and dependable tech support
               whenever and wherever you need it.
-            </p>
-            <button
-              onClick={() => setIsOpen(true)}
-              className="px-5 py-2 rounded-lg border border-dimondra-white transition-colors duration-200
-         hover:border-dimondra-tealDark hover:bg-dimondra-tealDark mt-5"
-            >
+            </SplitText>
+            <ConsultationButton className="px-5 py-2 rounded-lg border border-dimondra-white transition-colors duration-200 hover:border-dimondra-tealDark hover:bg-dimondra-tealDark mt-5">
               Discover Our Services
-            </button>
+            </ConsultationButton>
           </div>
         </div>
-      </motion.div>
+      </div>
       <Service
         data={itServices}
         desc={

@@ -1,6 +1,6 @@
-"use client";
 import BgLayer from "@/app/(user)/app_chunks/BgLayer";
-import React, { useState } from "react";
+import React from "react";
+import ConsultationButton from "../../client/consultation-button";
 import HomeForm from "@/app/(user)/(homepage)/HomeForm";
 import Industry from "../../(business-service-section)/Industry";
 import CTA from "../../(business-service-section)/CTA";
@@ -10,7 +10,6 @@ import "@/styles/globals.css";
 import About from "../(sections)/About";
 import { LineChart, Map, Building2, FileBadge, Megaphone } from "lucide-react";
 import AreaOfExpertise from "../(sections)/AreaOfExpertise";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
 const industrySectors = [
   {
     title: "Technology & Software",
@@ -253,10 +252,8 @@ const AOE = [
 ];
 
 const Page = () => {
-  const [isOpen, setIsOpen] = useState(false);
   return (
     <main>
-      <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
       <section className="relative overflow-hidden h-[85vh]">
         <div className="w-full h-full object-cover absolute inset-0">
           <img
@@ -265,7 +262,7 @@ const Page = () => {
             alt={""}
           />
         </div>
-       <BgLayer color="bg-slate-900/60" />
+        <BgLayer color="bg-slate-900/60" />
         <div className="relative z-10 flex h-full flex-col justify-end container items-start py-16">
           <h1 className="text-4xl lg:text-6xl font-dmSans text-slate-50 font-[600] max-w-4xl">
             Business Consulting That Powers Confident Expansion
@@ -279,12 +276,9 @@ const Page = () => {
             and structured planning to reduce risk, ensure compliance, and
             accelerate growth.
           </p>
-          <button
-            onClick={() => setIsOpen(true)}
-            className="px-5 py-[.4rem] bg-teal-700 rounded-md mt-5 text-slate-50"
-          >
+          <ConsultationButton className="px-5 py-[.4rem] bg-teal-700 rounded-md mt-5 text-slate-50">
             Get started
-          </button>
+          </ConsultationButton>
         </div>
       </section>
       <About

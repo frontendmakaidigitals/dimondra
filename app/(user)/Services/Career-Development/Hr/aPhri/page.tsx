@@ -1,74 +1,23 @@
-"use client";
-import React, { useState, useEffect } from "react";
+import React from "react";
+import ParallaxHero from "../../../client/parallax-hero";
+import { getHrPackage } from "@/lib/hr-packages";
 import SideBar from "../(sideBar)/sideBar";
 import HomeForm from "../../../../(homepage)/HomeForm";
-import { motion, useScroll, useTransform } from "motion/react";
 import RightSide from "../(sideBar)/RightSide";
 import BgLayer from "../../../../app_chunks/BgLayer";
-import { db } from "@/config/firebase";
-import { query, where, getDocs, collection } from "firebase/firestore";
-const Page = () => {
-  const { scrollY } = useScroll();
-  const [sectionTop, setSectionTop] = useState(0);
-  const sectionRef = React.useRef<HTMLElement>(null);
-  const yTransform = useTransform(
-    scrollY,
-    [sectionTop, sectionTop + 400],
-    [0, 100]
-  );
+// Re-fetch package pricing from Firestore at most once a minute.
+export const revalidate = 60;
 
-  useEffect(() => {
-    const top = sectionRef.current?.offsetTop || 0;
-    setSectionTop(top);
-  }, []);
-  const [packageData, setPackageData] = useState({
-    orgPrice: "",
-    discountedPrice: "",
-    label: "",
-    id: "",
-  });
+const Page = async () => {
+  const packageData = await getHrPackage("aphri");
 
-  useEffect(() => {
-    const fetchSinglePackage = async () => {
-      try {
-        const q = query(
-          collection(db, "hrPackages"),
-          where("label", "==", "aphri")
-        );
-
-        const snapshot = await getDocs(q);
-
-        if (!snapshot.empty) {
-          const firstDoc = snapshot.docs[0];
-          const data = firstDoc.data();
-          setPackageData({
-            id: firstDoc.id,
-            orgPrice: data.orgPrice ?? "",
-            discountedPrice: data.discountedPrice ?? "",
-            label: data.label ?? "",
-          });
-        } else {
-          console.log("No matching package found");
-        }
-      } catch (error) {
-        console.error("Error fetching package:", error);
-      }
-    };
-
-    fetchSinglePackage();
-  }, []);
-
-  console.log(packageData);
   return (
     <main>
-      <section ref={sectionRef} className="relative h-[80vh] overflow-hidden">
-        <motion.img
-          style={{ y: yTransform }}
-          src="/certificaiton.webp"
-          alt=""
-          className="w-full h-full object-cover object-top absolute inset-0 z-0"
-        />
-
+      <ParallaxHero
+        src="/certificaiton.webp"
+        className="relative h-[80vh] overflow-hidden"
+        imgClassName="w-full h-full object-cover object-top absolute inset-0 z-0"
+      >
         <BgLayer color={"bg-slate-900/50"} />
 
         {/* Foreground Text Content */}
@@ -91,7 +40,7 @@ const Page = () => {
             </button>
           </div>
         </div>
-      </section>
+      </ParallaxHero>
 
       <section className="py-14">
         <div className="container grid place-items-start grid-cols-1 lg:grid-cols-[.4fr_1.3fr_.7fr] gap-8">

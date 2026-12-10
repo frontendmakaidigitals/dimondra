@@ -1,74 +1,23 @@
-"use client";
-import React, { useState, useEffect } from "react";
+import React from "react";
+import ParallaxHero from "../../../client/parallax-hero";
+import { getHrPackage } from "@/lib/hr-packages";
 import SideBar from "../(sideBar)/sideBar";
 import RightSide from "../(sideBar)/RightSide";
 import HomeForm from "../../../../(homepage)/HomeForm";
-import { motion, useScroll, useTransform } from "motion/react";
 import BgLayer from "../../../../app_chunks/BgLayer";
-import { db } from "@/config/firebase";
-import { query, where, getDocs, collection } from "firebase/firestore";
-const Page = () => {
-  const { scrollY } = useScroll();
-  const [sectionTop, setSectionTop] = useState(0);
-  const sectionRef = React.useRef<HTMLElement>(null);
-  const yTransform = useTransform(
-    scrollY,
-    [sectionTop, sectionTop + 400],
-    [0, 100]
-  );
+// Re-fetch package pricing from Firestore at most once a minute.
+export const revalidate = 60;
 
-  useEffect(() => {
-    const top = sectionRef.current?.offsetTop || 0;
-    setSectionTop(top);
-  }, []);
-
-  const [packageData, setPackageData] = useState({
-    orgPrice: "",
-    discountedPrice: "",
-    label: "",
-    id: "",
-  });
-
-  useEffect(() => {
-    const fetchSinglePackage = async () => {
-      try {
-        const q = query(
-          collection(db, "hrPackages"),
-          where("label", "==", "phri")
-        );
-
-        const snapshot = await getDocs(q);
-
-        if (!snapshot.empty) {
-          const firstDoc = snapshot.docs[0];
-          const data = firstDoc.data();
-          setPackageData({
-            id: firstDoc.id,
-            orgPrice: data.orgPrice ?? "",
-            discountedPrice: data.discountedPrice ?? "",
-            label: data.label ?? "",
-          });
-        } else {
-          console.log("No matching package found");
-        }
-      } catch (error) {
-        console.error("Error fetching package:", error);
-      }
-    };
-
-    fetchSinglePackage();
-  }, []);
+const Page = async () => {
+  const packageData = await getHrPackage("phri");
 
   return (
     <main>
-      <section ref={sectionRef} className="relative h-[80vh] overflow-hidden">
-        <motion.img
-          style={{ y: yTransform }}
-          src="https://images.unsplash.com/photo-1698047681452-08eba22d0c64?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-          alt=""
-          className="w-full h-full object-cover object-top absolute inset-0 z-0"
-        />
-
+      <ParallaxHero
+        src="https://images.unsplash.com/photo-1698047681452-08eba22d0c64?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        className="relative h-[80vh] overflow-hidden"
+        imgClassName="w-full h-full object-cover object-top absolute inset-0 z-0"
+      >
         <BgLayer />
 
         {/* Foreground Text Content */}
@@ -91,7 +40,7 @@ const Page = () => {
             </button>
           </div>
         </div>
-      </section>
+      </ParallaxHero>
 
       <section className="py-14">
         <div className="container grid place-items-start grid-cols-1 lg:grid-cols-[.4fr_1.3fr_.7fr] gap-8">

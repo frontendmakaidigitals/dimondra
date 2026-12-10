@@ -1,9 +1,8 @@
-"use client";
-import React, { useState } from "react";
+import React from "react";
+import ConsultationButton from "../../client/consultation-button";
 import { Clock, Users, Star } from "lucide-react";
 import CTA from "../../(business-service-section)/CTA";
 import FAQ from "../../../app_chunks/FAQ";
-import PopForm from "@/app/(user)/app_chunks/PopFrom";
 const Page = () => {
   const careerCoachingFAQs = [
     {
@@ -43,11 +42,8 @@ const Page = () => {
     },
   ];
 
-  const [isOpen, setIsOpen] = useState(false);
-
   return (
     <>
-      <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
       <section className="pt-32 pb-28 relative">
         <div className="absolute inset-0 w-full h-[120px] bg-gradient-to-b from-slate-400 bg-[#edf6fd]" />
 
@@ -74,12 +70,9 @@ const Page = () => {
                 Rated 4.9/5 by professional across the region
               </li>
             </ul>
-            <button
-              onClick={() => setIsOpen(true)}
-              className="px-5 py-[.45rem] bg-dimondra-tealDark mt-6 text-slate-50 rounded-md"
-            >
+            <ConsultationButton className="px-5 py-[.45rem] bg-dimondra-tealDark mt-6 text-slate-50 rounded-md">
               Register now
-            </button>
+            </ConsultationButton>
           </div>
           <div>
             <img
@@ -121,12 +114,9 @@ const Page = () => {
             breaking through mid-career challenges, we tailor every session to
             your individual goals.
           </p>
-          <button
-            onClick={() => setIsOpen(true)}
-            className="px-4 rounded-md py-[.4rem] bg-dimondra-tealDark text-slate-50 mt-6"
-          >
+          <ConsultationButton className="px-4 rounded-md py-[.4rem] bg-dimondra-tealDark text-slate-50 mt-6">
             Start your career
-          </button>
+          </ConsultationButton>
         </div>
         <div className="order-2 lg:order-1 h-[320px] lg:h-[520px] overflow-hidden rounded-lg">
           <img
@@ -178,12 +168,9 @@ const Page = () => {
               evolving job market, creating a strategy that’s both personal and
               results-driven.
             </p>
-            <button
-              onClick={() => setIsOpen(true)}
-              className="px-4 rounded-md py-[.4rem] bg-dimondra-white text-dimondra-black mt-6"
-            >
+            <ConsultationButton className="px-4 rounded-md py-[.4rem] bg-dimondra-white text-dimondra-black mt-6">
               Start your career
-            </button>
+            </ConsultationButton>
           </div>
           <div className="order-1 lg:order-2 h-[320px] lg:h-[520px] overflow-hidden rounded-lg">
             <img
