@@ -8,6 +8,8 @@ import { AuthContextProvider } from "../context/AuthContext";
 import FloatingSocialMediaIcons from "../(user)/app_chunks/FloatingSocialMediaIcons";
 import FloatingWhatsappIcon from "./app_chunks/FloatingWhatsappIcon";
 import FloatingPhoneIcon from "./app_chunks/FloatingPhoneIcon";
+import { SiteJsonLd } from "./app_chunks/JsonLd";
+import BreadcrumbJsonLd from "./app_chunks/BreadcrumbJsonLd";
 export const metadata: Metadata = {
   title: {
     default: siteConfig.name,
@@ -33,6 +35,8 @@ export default function RootLayout({
 }) {
   return (
     <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
+      <SiteJsonLd />
+      <BreadcrumbJsonLd />
       <AuthContextProvider>
         <Header />
         <FloatingSocialMediaIcons />

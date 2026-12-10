@@ -72,7 +72,7 @@ const Footer = () => {
               <ul className="space-y-2">
                 <li>
                   <Link
-                    href="/services/HR-Services/Staffing-Solution"
+                    href="/services/hr-services/staffing-solution"
                     className="hover:underline"
                   >
                     Staffing Solutions
@@ -80,7 +80,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    href="/services/HR-Services/Hr-Operations"
+                    href="/services/hr-services/hr-operations"
                     className="hover:underline"
                   >
                     HR Operations
@@ -88,7 +88,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    href="/services/HR-Services/Virtual-Admin-Support"
+                    href="/services/hr-services/virtual-admin-support"
                     className="hover:underline"
                   >
                     Virtual Admin Support
@@ -96,7 +96,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    href="/services/Organization-Consulting/Talent-Management"
+                    href="/services/organization-consulting/talent-management"
                     className="hover:underline"
                   >
                     Talent Management
@@ -104,7 +104,7 @@ const Footer = () => {
                 </li>
                 <li>
                   <Link
-                    href="/services/Career-Development/Career-advisory"
+                    href="/services/career-development/career-advisory"
                     className="hover:underline"
                   >
                     Career Advisory
@@ -119,22 +119,22 @@ const Footer = () => {
 
               <ul className="space-y-2">
                 <li>
-                  <Link href="/Locations/KSA" className="hover:underline">
+                  <Link href="/locations/ksa" className="hover:underline">
                     KSA
                   </Link>
                 </li>
                 <li>
-                  <Link href="/Locations/India" className="hover:underline">
+                  <Link href="/locations/india" className="hover:underline">
                     India
                   </Link>
                 </li>
                 <li>
-                  <Link href="/Locations/Egypt" className="hover:underline">
+                  <Link href="/locations/egypt" className="hover:underline">
                     Egypt
                   </Link>
                 </li>
                 <li>
-                  <Link href="/Locations/UAE" className="hover:underline">
+                  <Link href="/locations/uae" className="hover:underline">
                     UAE
                   </Link>
                 </li>
@@ -152,7 +152,7 @@ const Footer = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/About" className="hover:underline">
+                  <Link href="/about" className="hover:underline">
                     About
                   </Link>
                 </li>

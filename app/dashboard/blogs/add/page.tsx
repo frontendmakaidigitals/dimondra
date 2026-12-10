@@ -166,7 +166,7 @@ export default function AddBlogPage() {
         content: "",
         image: null,
       });
-      router.push("/dashboard/Blogs");
+      router.push("/dashboard/blogs");
       setLoading(false);
       addToast({
         title: "Upload sucessfull",

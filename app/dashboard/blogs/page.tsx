@@ -66,7 +66,7 @@ const BlogListPage = () => {
     <div className="">
       <div className="fixed bottom-5 right-5">
         <motion.button
-          onClick={() => router.push("/dashboard/Blogs/add")}
+          onClick={() => router.push("/dashboard/blogs/add")}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           animate={{ width: isHovered ? "7.8rem" : "3rem" }}
@@ -129,7 +129,7 @@ const BlogListPage = () => {
                     {" "}
                     <button
                       onClick={() =>
-                        router.push(`/dashboard/Blogs/edit/${blog.id}`)
+                        router.push(`/dashboard/blogs/edit/${blog.id}`)
                       }
                       className="px-3 py-1 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded"
                     >

@@ -2,18 +2,30 @@
 import React, { useState } from "react";
 import { Accordion, AccordionItem } from "@heroui/accordion";
 import { Check, Plus } from "lucide-react";
-import CTA from "../../Services/(business-service-section)/CTA";
+import CTA from "../../services/(business-service-section)/CTA";
 import { Divider } from "@heroui/react";
 import PopForm from "../../app_chunks/PopFrom";
-const egyptOverview = [
-  { key: "Currency", value: "Egyptian Pound (EGP)" },
-  { key: "Capital", value: "Cairo" },
+const uaeOverview = [
+  { key: "Currency", value: "UAE Dirham (AED)" },
+  { key: "Capital", value: "Abu Dhabi" },
   { key: "Official Language", value: "Arabic" },
-  { key: "Time Zone", value: "GMT +2" },
-  { key: "Working Hours", value: "40 hours per week" },
-  { key: "Public Holidays", value: "14 Days (2025)" },
+  { key: "Time Zone", value: "GMT +4" },
+  {
+    key: "Working Hours",
+    value:
+      "Max 48 hours/week (reduced to 36 hours during Ramadan for Muslim employees)",
+  },
+  {
+    key: "Public Holidays",
+    value:
+      "Around 13–15 days (based on the Islamic calendar, varies each year)",
+  },
   { key: "Payroll Frequency", value: "Monthly" },
-  { key: "Minimum Monthly Salary", value: "7,000 EGP" },
+  {
+    key: "Minimum Monthly Salary",
+    value:
+      "No official minimum (benchmarks vary by skill level and nationality)",
+  },
   { key: "Date Format", value: "dd/mm/yyyy" },
 ];
 
@@ -26,28 +38,27 @@ const Page: React.FC = () => {
         <div className="container place-items-center pt-28 pb-20 gap-10 text-slate-50 grid grid-cols-1 lg:grid-cols-2 relative z-10">
           <div className="">
             <h1 className="text-4xl lg:text-5xl font-[600] font-dmSans tracking-tight">
-              Hire & Manage Talent in Egypt with Confidence
+              Hire & Manage Talent in the UAE
             </h1>
             <p className="mt-5 font-quicksand font-[600]">
-              Hiring internationally can be complex, but with Dimondra,
-              it&apos;s simple. We help you compliantly source, onboard, manage,
-              and pay talent in Egypt with zero hassle. From contracts and
-              compliance to local insights and payroll, we handle it all so your
-              business can grow faster and smarter.
+              Expanding into the UAE? With Dimondra, you can compliantly hire,
+              manage, and pay your workforce without setting up a local entity.
+              We handle contracts, payroll, and compliance, so you can focus on
+              scaling your business across the Emirates and beyond.
             </p>
             <button
               onClick={() => setIsOpen(true)}
               className="bg-dimondra-tealDark text-slate-50 px-4 py-2 mt-6 rounded-md"
             >
-              Contact Us
+              Ready to hire in the UAE?
             </button>
           </div>
           <img
             src={
-              "https://images.unsplash.com/photo-1553913861-c0fddf2619ee?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              "https://images.unsplash.com/photo-1640239699318-13d6d5230cc4?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
             }
             alt={""}
-            className="w-full rounded-lg h-[380px] shadow-orange-50/20 shadow-[0px_0px_15px_1px]"
+            className="w-full rounded-lg h-[300px] lg:h-[380px] shadow-orange-50/20 shadow-[0px_0px_15px_1px]"
           />
         </div>
       </section>
@@ -55,10 +66,10 @@ const Page: React.FC = () => {
       <section className="my-20">
         <div className="container">
           <h1 className="text-center font-[600] text-4xl lg:text-5xl font-dmSans tracking-tight">
-            Egypt at a Glance
+            United Arab Emirates at a Glance
           </h1>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-10">
-            {egyptOverview.map((item, idx) => (
+            {uaeOverview.map((item, idx) => (
               <div key={idx} className="border border-dimondra-black/20 p-7">
                 <h3 className="text-slate-600 font-dmSans tracking-tight text-lg">
                   {item.key}
@@ -74,102 +85,97 @@ const Page: React.FC = () => {
       <section>
         <div className="my-20  container">
           <h1 className="max-w-3xl mx-auto text-4xl lg:text-5xl font-dmSans font-[600] text-dimondra-black text-center">
-            Everything You Need to Know to Hire Compliantly in Egypt
+            Everything You Need to Know to Hire Compliantly in UAE
           </h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-14">
             <div className="order-2 lg:order-1">
               <h2 className="font-rubik font-[500] text-3xl text-dimondra-black">
-                Recent Developments in Egypt (2025)
+                Recent Developments in the United Arab Emirates
               </h2>
               <p className="font-quicksand font-[600] mt-3">
-                Employment law is always evolving, and staying compliant means
-                staying informed. At Dimondra, we continuously monitor
-                legislative updates, so you don&apos;t have to. Here are the
-                most notable changes shaping Egypt&apos;s employment landscape
-                in 2025:
+                Staying compliant in a fast-evolving regulatory environment is
+                essential for successful hiring. At Dimondra, we actively track
+                changes in UAE labor laws so you can focus on your business.
+                Here are some of the key employment updates shaping 2025:
               </p>
 
               <div className="mt-5">
-                <Accordion variant="bordered" className="">
+                <Accordion variant="bordered">
                   <AccordionItem
-                    key={"egypt1"}
-                    aria-label={"egypt1"}
-                    title={"Minimum Wage Increase"}
+                    key="uae1"
+                    aria-label="uae1"
+                    title="Stricter Emiratization Targets"
                     indicator={<Plus />}
                     className="text-black [&_.accordion-item]:text-black"
                   >
-                    Effective 1 March 2025, the minimum wage for private sector
-                    workers has been raised to <strong>EGP 7,000</strong>. The
-                    National Council of Wages (NCW) also introduced a mandatory
-                    annual raise of at least <strong>3%</strong> of the
-                    employee’s social insurance wage, with a minimum of{" "}
-                    <strong>EGP 250</strong> per month.
+                    Private-sector companies with 20 or more employees in
+                    specific sectors are now required to ensure that 5% of their
+                    workforce are Emirati nationals by the end of 2025. Failure
+                    to meet these targets could result in fines and limitations
+                    on new work permits.
                   </AccordionItem>
 
                   <AccordionItem
-                    key={"egypt2"}
-                    aria-label={"egypt2"}
-                    title={"Upcoming Public Sector Wage Hike"}
+                    key="uae2"
+                    aria-label="uae2"
+                    title="New Guidelines for Remote Work"
                     indicator={<Plus />}
                     className="text-black [&_.accordion-item]:text-black"
                   >
-                    Beginning July 2025, the minimum wage for public sector
-                    workers will also rise to <strong>EGP 7,000</strong>,
-                    aligning both public and private sectors under Egypt’s
-                    broader economic reform strategy.
+                    The Ministry of Human Resources and Emiratisation (MoHRE)
+                    has released new regulations that require employers to
+                    formalize remote work arrangements. Contracts must now
+                    define hours, roles, and pay structures for remote
+                    employees.
                   </AccordionItem>
 
                   <AccordionItem
-                    key={"egypt3"}
-                    aria-label={"egypt3"}
-                    title={"Extended Maternity Leave (Proposed)"}
+                    key="uae3"
+                    aria-label="uae3"
+                    title="Voluntary Pension Scheme for Expats"
                     indicator={<Plus />}
                     className="text-black [&_.accordion-item]:text-black"
                   >
-                    A proposed amendment to the labor law aims to extend
-                    maternity leave from <strong>90 to 120 days</strong> for
-                    private sector employees. It also increases the allowed
-                    number of paid maternity leaves during employment from two
-                    to three, and removes prior service duration requirements.
-                    The proposal is currently under parliamentary review.
+                    A new optional pension plan has been introduced for
+                    expatriate employees, offering a structured savings
+                    alternative to the traditional end-of-service gratuity. This
+                    initiative supports long-term financial planning for foreign
+                    workers.
                   </AccordionItem>
 
                   <AccordionItem
-                    key={"egypt4"}
-                    aria-label={"egypt4"}
-                    title={"Severance Pay for Unjust Dismissal (Proposed)"}
+                    key="uae4"
+                    aria-label="uae4"
+                    title="Tighter Wage Protection Enforcement"
                     indicator={<Plus />}
                     className="text-black [&_.accordion-item]:text-black"
                   >
-                    Under the proposed changes, employees on indefinite
-                    contracts may be entitled to{" "}
-                    <strong>two months&apos; salary per year of service</strong>{" "}
-                    if dismissed without just cause. This aims to offer stronger
-                    job protection and align with international standards.
+                    The UAE has intensified oversight of its Wage Protection
+                    System (WPS) to ensure salaries are paid on time.
+                    Non-compliant companies risk license suspensions and
+                    penalties, underlining the country&apos;s continued focus on
+                    labor rights.
                   </AccordionItem>
 
                   <AccordionItem
-                    key={"egypt5"}
-                    aria-label={"egypt5"}
-                    title={
-                      "Automatic Conversion of Fixed-Term Contracts (Proposed)"
-                    }
+                    key="uae5"
+                    aria-label="uae5"
+                    title="Expanded Mandatory Health Insurance"
                     indicator={<Plus />}
                     className="text-black [&_.accordion-item]:text-black"
                   >
-                    Fixed-term contracts that extend beyond{" "}
-                    <strong>four years</strong> will automatically convert to
-                    indefinite-term contracts. This measure is designed to
-                    enhance long-term job security for contract workers.
+                    Health insurance is now mandatory for all employees across
+                    the UAE, including those in free zones. Employers must
+                    provide plans that meet new minimum coverage standards set
+                    by the government.
                   </AccordionItem>
                 </Accordion>
               </div>
             </div>
-
             <img
               src={
-                "https://images.unsplash.com/photo-1483546416237-76fd26bbcdd1?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
               alt={""}
               className="w-full h-[330px] lg:h-[500px] order-1 lg:order-2 object-cover place-items-start"
@@ -177,79 +183,85 @@ const Page: React.FC = () => {
           </div>
           <Divider />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-14 place-items-center">
-            <div className="order-2 ">
+            <div className="order-2">
               <h2 className="font-rubik font-[500] text-3xl text-dimondra-black">
-                Employer of Record in Egypt
+                Employer of Record in the United Arab Emirates
               </h2>
               <p className="font-quicksand font-[600] mt-3">
-                Expanding your team in Egypt doesn&apos;t have to mean opening a
-                local entity, a process that&apos;s often costly and
-                time-consuming. Using an Employer of Record (EOR) lets you hire
-                talent in Egypt quickly and compliantly, without the need to
-                establish a legal presence. It&apos;s a smart, efficient way to
-                handle onboarding, payroll, contracts, and local compliance, all
-                while reducing risk and saving resources.
+                Building your team in the UAE doesn&apos;t have to involve
+                setting up a local entity. That route can be costly, complex,
+                and slow your business down. <br /> <br /> With Dimondra as your
+                Employer of Record (EoR), you can quickly and compliantly hire
+                talent in the UAE, without the need for a local company. We
+                handle contracts, payroll, and compliance, so you can focus on
+                scaling with confidence.
               </p>
+              <h2 className="text-lg font-quicksand font-[600]">
+                Want to hire in the UAE without setting up a legal entity?
+              </h2>
               <button
                 onClick={() => setIsOpen(true)}
                 className="bg-dimondra-tealDark text-slate-50 rounded-md px-4 py-2 mt-5"
               >
-                Speak to our team
+                Talk to our team
               </button>
             </div>
             <img
               src={
                 "https://images.unsplash.com/photo-1483546416237-76fd26bbcdd1?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
-              alt="EOR Egypt"
+              alt={""}
               className="w-full h-[330px] lg:h-[400px] order-1 object-cover place-items-start"
             />
           </div>
-
           <Divider />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-14 place-items-center">
-            <div className="order-2 lg:order-1">
+            <div className="order-1 lg:order-2">
               <h2 className="font-rubik font-[500] text-3xl text-dimondra-black">
-                Employment Contracts in Egypt
+                Employment Contracts in the United Arab Emirates
               </h2>
               <p className="font-quicksand font-[600] mt-3">
-                Employment contracts in Egypt must meet specific legal and
-                cultural standards, and getting them right is essential to
-                staying compliant and avoiding disputes. At Dimondra, we help
-                you navigate everything from contract structure to local
-                expectations. Whether you&apos;re hiring on a fixed-term basis
-                or offering remote roles, we ensure your agreements meet
-                Egyptian labor laws.
+                To hire in the UAE, your employment contracts must meet specific
+                legal standards — from contract duration to working hour limits
+                and remote work terms. Ensuring full compliance protects both
+                your business and your employees.
+                <br /> <br />
               </p>
-              <h2 className="text-lg font-[500] font-rubik mt-3">
-                We&apos;ll assist with:
+              <h2 className="text-lg font-quicksand font-[600]">
+                At Dimondra, we help you structure clear, compliant contracts
+                that align with local laws and best practices, covering:
               </h2>
-              <ul className=" mt-1 text-gray-700 font-quicksand font-[600]">
+              <ul className="mt-2">
                 <li className="flex items-start gap-2">
+                  {" "}
                   <span className="">
                     <Check className="size-[18px] stroke-green-600 mt-1" />
-                  </span>{" "}
-                  Setting clear and lawful contract terms
+                  </span>
+                  Defining roles, responsibilities, and contract terms
                 </li>
                 <li className="flex items-start gap-2">
+                  {" "}
                   <span className="">
                     <Check className="size-[18px] stroke-green-600 mt-1" />
-                  </span>{" "}
+                  </span>
                   Managing fixed-term contracts and renewals
                 </li>
                 <li className="flex items-start gap-2">
+                  {" "}
                   <span className="">
                     <Check className="size-[18px] stroke-green-600 mt-1" />
-                  </span>{" "}
-                  Understanding requirements for remote work arrangements
+                  </span>
+                  Complying with remote work regulations
                 </li>
                 <li className="flex items-start gap-2">
+                  {" "}
                   <span className="">
                     <Check className="size-[18px] stroke-green-600 mt-1" />
-                  </span>{" "}
-                  Defining working hours, overtime rules, and entitlements
+                  </span>
+                  Outlining working hours, rest days, and overtime rules
                 </li>
               </ul>
+
               <button
                 onClick={() => setIsOpen(true)}
                 className="bg-dimondra-tealDark text-slate-50 rounded-md px-4 py-2 mt-5"
@@ -261,29 +273,29 @@ const Page: React.FC = () => {
               src={
                 "https://images.unsplash.com/photo-1664463760781-f159dfe3af30?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
-              alt="Contracts Egypt"
+              alt={""}
               className="w-full h-[330px] lg:h-[400px] order-1 lg:order-2 object-cover place-items-start"
             />
           </div>
-
           <Divider />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-14 place-items-center">
-            <div className="order-2">
+            <div className="order-2 ">
               <h2 className="font-rubik font-[500] text-3xl text-dimondra-black">
-                Payroll & Benefits in Egypt
+                Payroll & Benefits in the United Arab Emirates
               </h2>
               <p className="font-quicksand font-[600] mt-3">
-                Managing employee compensation in Egypt means more than just
-                meeting legal requirements—it&apos;s about understanding the
-                full picture. From minimum wage and mandatory benefits to local
-                customs around pay and bonuses, there&apos;s a lot to consider
-                to keep your workforce satisfied and your business compliant.
+                Compensating employees in the UAE requires more than just legal
+                compliance — it demands an understanding of both local laws and
+                workplace expectations. From payroll timelines and
+                end-of-service benefits to health coverage and bonus norms,
+                knowing what&apos;s expected can make all the difference in
+                attracting and retaining top talent. <br /> <br /> At Dimondra,
+                we help you manage payroll accurately and deliver competitive
+                benefits that meet both legal obligations and employee
+                expectations.
+                <br />
               </p>
-              <p className="font-quicksand font-[600] mt-3">
-                At Dimondra, we help you navigate both the regulations and the
-                cultural expectations that shape payroll in Egypt, so you can
-                pay your team accurately, fairly, and on time.
-              </p>
+
               <button
                 onClick={() => setIsOpen(true)}
                 className="bg-dimondra-tealDark text-slate-50 rounded-md px-4 py-2 mt-5"
@@ -295,147 +307,155 @@ const Page: React.FC = () => {
               src={
                 "https://images.unsplash.com/photo-1676151863834-b9b162faa8ab?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
-              alt="Payroll Egypt"
+              alt={""}
               className="w-full h-[330px] lg:h-[400px] order-1 object-cover place-items-start"
             />
           </div>
-
           <Divider />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-14 place-items-center">
             <div className="order-2 lg:order-1">
               <h2 className="font-rubik font-[500] text-3xl text-dimondra-black">
-                Leave and Time Off in Egypt
+                Leave and Time Off in the United Arab Emirates
               </h2>
               <p className="font-quicksand font-[600] mt-3">
-                Understanding employee leave entitlements is key to staying
-                compliant and building a supportive work environment. In Egypt,
-                employers must provide paid annual leave, observe public
-                holidays, and meet legal requirements for maternity and parental
-                leave.
+                Providing the right time off is essential to meeting legal
+                requirements and supporting employee wellbeing. In the UAE,
+                employers must offer statutory annual leave, maternity and
+                parental leave, and observe public holidays, all in line with
+                labor law.
+                <br /> <br /> Dimondra ensures you understand and apply these
+                entitlements correctly, so your business stays compliant and
+                your team stays supported.
               </p>
-              <p className="font-quicksand font-[600] mt-3">
-                Dimondra helps you stay on top of local leave policies so your
-                employees get the time off they’re entitled to and your business
-                stays protected.
-              </p>
+
               <button
                 onClick={() => setIsOpen(true)}
                 className="bg-dimondra-tealDark text-slate-50 rounded-md px-4 py-2 mt-5"
               >
-                Speak to our team
+                Connect with us
               </button>
             </div>
             <img
               src={
                 "https://images.unsplash.com/photo-1499290731724-12e120cfaef3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
-              alt="Leave Egypt"
+              alt={""}
               className="w-full h-[330px] lg:h-[400px] order-1 lg:order-2 object-cover place-items-start"
             />
           </div>
-
           <Divider />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-14 place-items-center">
             <div className="order-2">
               <h2 className="font-rubik font-[500] text-3xl text-dimondra-black">
-                Employee Protections in Egypt
+                Employee Protections in the United Arab Emirates
               </h2>
               <p className="font-quicksand font-[600] mt-3">
-                When hiring in Egypt, it’s essential to understand the legal
-                safeguards in place for workers. Failing to comply with these
-                regulations can put your business at serious risk, but staying
-                compliant helps you build trust and a stronger team.
+                Employers in the UAE are expected to uphold a growing set of
+                legal protections for their workforce. Understanding these rules
+                isn&apos;t optional — it&apos;s essential to staying compliant
+                and building a responsible, inclusive workplace.
+                <br /> <br />
               </p>
-              <h2 className="text-lg font-rubik font-[500]">
-                Egyptian labor law includes clear standards around:
+              <h2 className="text-lg font-quicksand font-[600]">
+                At Dimondra, we help you stay aligned with local employment
+                laws, including:
               </h2>
-              <ul className=" mt-1 text-gray-700 font-quicksand font-[600]">
+              <ul className="mt-2">
                 <li className="flex items-start gap-2">
+                  {" "}
                   <span className="">
                     <Check className="size-[18px] stroke-green-600 mt-1" />
                   </span>
-                  Whistleblower rights and protections
+                  Safeguards for whistleblowers
                 </li>
                 <li className="flex items-start gap-2">
+                  {" "}
                   <span className="">
                     <Check className="size-[18px] stroke-green-600 mt-1" />
                   </span>
-                  Employee data handling and privacy
+                  Employee data protection regulations
                 </li>
                 <li className="flex items-start gap-2">
+                  {" "}
                   <span className="">
                     <Check className="size-[18px] stroke-green-600 mt-1" />
                   </span>
-                  Fair treatment of temporary and agency workers
+                  Fair treatment for agency and temporary workers
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="">
-                    <Check className="size-[18px] stroke-green-600 mt-1" />
-                  </span>{" "}
-                  Anti-discrimination rules in hiring and the workplace
-                </li>
-                <li className="flex items-start gap-2">
+                  {" "}
                   <span className="">
                     <Check className="size-[18px] stroke-green-600 mt-1" />
                   </span>
-                  Equal pay requirements across roles and genders
+                  Anti-discrimination standards in hiring and at work
+                </li>
+                <li className="flex items-start gap-2">
+                  {" "}
+                  <span className="">
+                    <Check className="size-[18px] stroke-green-600 mt-1" />
+                  </span>
+                  Pay equity and fair compensation practices
                 </li>
               </ul>
               <button
                 onClick={() => setIsOpen(true)}
                 className="bg-dimondra-tealDark text-slate-50 rounded-md px-4 py-2 mt-5"
               >
-                Speak to our team
+                Talk to our team
               </button>
             </div>
             <img
-              src={
-               "/services/employee-protection.avif"
-              }
-              alt="Protections Egypt"
-              className="w-full h-[330px] lg:h-[400px] order-1 object-cover place-items-start"
+              src={"/services/employee-protection.avif"}
+              alt={""}
+              className="w-full h-[330px] lg:h-[400px] order-1  object-cover place-items-start"
             />
           </div>
-
+          <Divider />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-14 place-items-center">
             <div className="order-2 lg:order-1">
               <h2 className="font-rubik font-[500] text-3xl text-dimondra-black">
-                Ending Employment in Egypt
+                End of Employment in the United Arab Emirates
               </h2>
               <p className="font-quicksand font-[600] mt-3">
-                Knowing how to properly end an employment relationship is just
-                as important as starting one. In Egypt, there are specific rules
-                you need to follow when it comes to terminations, notice
-                periods, and employee rights after leaving.
+                Ending an employment relationship in the UAE requires careful
+                attention to local laws and procedures. From notice periods to
+                final payments, getting it wrong can expose your business to
+                legal and financial risks. <br /> <br /> At Dimondra, we help
+                you manage offboarding the right way — fairly, compliantly, and
+                with minimal disruption.
+                <br /> <br />
               </p>
-              <h2 className="font-rubik font-[500] text-lg">
-                At Dimondra, we help you manage exits smoothly and legally, with
-                guidance on:
+              <h2 className="text-lg font-quicksand font-[600]">
+                Here&apos;s what we help you navigate:
               </h2>
-              <ul className=" mt-1 text-gray-700 font-quicksand font-[600]">
+              <ul className="mt-2">
                 <li className="flex items-start gap-2">
-                  <span className="">
-                    <Check className="size-[18px] stroke-green-600 mt-1" />
-                  </span>{" "}
-                  Required notice periods
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="">
-                    <Check className="size-[18px] stroke-green-600 mt-1" />
-                  </span>{" "}
-                  Lawful grounds and procedures for termination
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="">
-                    <Check className="size-[18px] stroke-green-600 mt-1" />
-                  </span>{" "}
-                  Restrictions after employment ends (non-competes, etc.)
-                </li>
-                <li className="flex items-start gap-2">
+                  {" "}
                   <span className="">
                     <Check className="size-[18px] stroke-green-600 mt-1" />
                   </span>
-                  Employee rights during business transfers or restructuring
+                  Termination procedures and valid grounds
+                </li>
+                <li className="flex items-start gap-2">
+                  {" "}
+                  <span className="">
+                    <Check className="size-[18px] stroke-green-600 mt-1" />
+                  </span>
+                  Required notice periods and final settlements
+                </li>
+                <li className="flex items-start gap-2">
+                  {" "}
+                  <span className="">
+                    <Check className="size-[18px] stroke-green-600 mt-1" />
+                  </span>
+                  Non-compete clauses and post-exit restrictions
+                </li>
+                <li className="flex items-start gap-2">
+                  {" "}
+                  <span className="">
+                    <Check className="size-[18px] stroke-green-600 mt-1" />
+                  </span>
+                  Legal steps in business transfers and restructuring
                 </li>
               </ul>
               <button
@@ -446,18 +466,16 @@ const Page: React.FC = () => {
               </button>
             </div>
             <img
-              src={
-                "/services/termination.jpg"
-              }
-              alt="Termination Egypt"
+              src={"/services/termination.jpg"}
+              alt={""}
               className="w-full h-[330px] lg:h-[400px] order-1 lg:order-2 object-cover place-items-start"
             />
           </div>
         </div>
         <CTA
           title="Let’s Work Together to Simplify the Complex World of Work"
-          desc="Hiring globally doesn’t have to be complicated. With Dimondra, you can confidently source, engage, manage, and pay talent anywhere, without the stress of compliance and legal hurdles."
-          button={"Get in touch with our team"}
+          desc="Hiring and managing talent globally shouldn’t slow you down. With Dimondra’s Employer of Record (EoR) solution, you can easily source, engage, manage, and pay workers anywhere, without setting up local entities or worrying about compliance."
+          button={"Speak to our team"}
         />
       </section>
     </>

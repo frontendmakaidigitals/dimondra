@@ -4,7 +4,10 @@ import clsx from "clsx";
 import { fontSans, grandHotel, rubik, dmSans, quicksand } from "@/config/fonts";
 import { ToastProvider } from "@heroui/toast";
 
+import { SITE_URL } from "@/config/seo";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Dimondra | HR, Business, and Digital Solutions in UAE",
   description:
     "Dimondra offers end-to-end HR, business management, digital services, and staffing solutions to help organizations in the UAE grow efficiently and sustainably.",
@@ -57,7 +60,7 @@ export default function RootLayout({
           grandHotel.variable,
           rubik.variable,
           dmSans.variable,
-          quicksand.variable
+          quicksand.variable,
         )}
       >
         <ToastProvider placement="top-right" />

@@ -157,7 +157,7 @@ const DashboardPage = () => {
           <h2 className="text-lg font-[600]">Queries</h2>
           <p className="text-7xl mt-4">{contact.length}</p>
           <Link
-            href={"/dashboard/Queries"}
+            href={"/dashboard/queries"}
             className="flex items-center w-fit mt-6 gap-3 rounded-2xl bg-teal-800 hover:bg-teal-700  text-dimondra-white px-4  py-2"
           >
             <span>View All</span>

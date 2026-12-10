@@ -632,7 +632,7 @@ const EditPackage = ({
         color: "success",
       });
 
-      router.push("/dashboard/Packages");
+      router.push("/dashboard/packages");
     } catch (err) {
       console.error("Submit failed:", err);
       addToast({

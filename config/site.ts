@@ -37,7 +37,8 @@ type NavItem =
 
 export const siteConfig = {
   name: "Dimondra",
-  description: "Make beautiful websites regardless of your design experience.",
+  description:
+    "Dimondra offers HR outsourcing, staffing, PRO services, Employer of Record, IT and business support across the UAE, Saudi Arabia, India and Egypt.",
   navItems: [
     {
       label: "Home",
@@ -55,19 +56,19 @@ export const siteConfig = {
           submenu: [
             {
               label: "Staffing Solution",
-              link: "/services/HR-Services/Staffing-Solution",
+              link: "/services/hr-services/staffing-solution",
             },
             {
               label: "HR Operations",
-              link: "/services/HR-Services/Hr-Operations",
+              link: "/services/hr-services/hr-operations",
             },
             {
               label: "Virtual Admin Support",
-              link: "/services/HR-Services/Virtual-Admin-Support",
+              link: "/services/hr-services/virtual-admin-support",
             },
             {
               label: "PRO & Government Services",
-              link: "/services/HR-Services/PRO-Services",
+              link: "/services/hr-services/pro-services",
             },
           ],
         },
@@ -76,19 +77,19 @@ export const siteConfig = {
           submenu: [
             {
               label: " Organizational Planning",
-              link: "/services/Organization-Consulting/Organisational-planning",
+              link: "/services/organization-consulting/organisational-planning",
             },
             {
               label: "Talent Management",
-              link: "/services/Organization-Consulting/Talent-Management",
+              link: "/services/organization-consulting/talent-management",
             },
             {
               label: "Business Management",
-              link: "/services/Organization-Consulting/Business-Management",
+              link: "/services/organization-consulting/business-management",
             },
             {
               label: "Legal Management",
-              link: "/services/Organization-Consulting/Legal-Management",
+              link: "/services/organization-consulting/legal-management",
             },
           ],
         },
@@ -97,11 +98,11 @@ export const siteConfig = {
           submenu: [
             {
               label: "HR Certifications (aPHRi, PHRi...)",
-              link: "/services/Career-Development/Hr",
+              link: "/services/career-development/hr",
             },
             {
               label: "Career Advisory ",
-              link: "/services/Career-Development/Career-advisory",
+              link: "/services/career-development/career-advisory",
             },
           ],
         },
@@ -110,19 +111,19 @@ export const siteConfig = {
           submenu: [
             {
               label: "Call Center Support",
-              link: "/services/Business-Services/Call-Center",
+              link: "/services/business-services/call-center",
             },
             {
               label: "Facility Management",
-              link: "/services/Business-Services/Facility-Management",
+              link: "/services/business-services/facility-management",
             },
             {
               label: "IT Support",
-              link: "/services/Business-Services/It-Support",
+              link: "/services/business-services/it-support",
             },
             {
               label: "Digital Services",
-              link: "/services/Business-Services/Digital-Marketing",
+              link: "/services/business-services/digital-marketing",
             },
           ],
         },

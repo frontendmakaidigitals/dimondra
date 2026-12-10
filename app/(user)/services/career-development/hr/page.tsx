@@ -9,28 +9,28 @@ const Page = () => {
   const certifications = [
     {
       title: "aPHRi",
-      link: "/Services/Career-Development/Hr/aPhri",
+      link: "/services/career-development/hr/aphri",
       fullForm: "Associate Professional in Human Resources - International™",
       description:
         "Perfect for newcomers to the HR profession, this is the first global certification specifically created for early-career HR professionals.",
     },
     {
       title: "PHRi",
-      link: "/Services/Career-Development/Hr/phri",
+      link: "/services/career-development/hr/phri",
       fullForm: "Professional in Human Resources - International™",
       description:
         "This certification affirms your grasp of core HR technical and operational practices, designed independently of any specific country’s laws or policies.",
     },
     {
       title: "SPHRi",
-      link: "/Services/Career-Development/Hr/sphri",
+      link: "/services/career-development/hr/sphri",
       fullForm: "Senior Professional in Human Resources - International™",
       description:
         "Aimed at seasoned professionals, this certification showcases your strategic and policy-level HR competencies, applicable across global markets.",
     },
     {
       title: "GPHR",
-      link: "/Services/Career-Development/Hr/gphr",
+      link: "/services/career-development/hr/gphr",
       fullForm: "Global Professional in Human Resources®",
       description:
         "This advanced credential verifies your expertise in global HR operations, including cross-border HR strategy, mobility, and compliance.",

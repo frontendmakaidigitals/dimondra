@@ -1,23 +1,67 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-const baseUrl = 'https://dimondra.com/'
-export function middleware(request: NextRequest) {
-  const token = request.cookies.get("admin-auth")?.value;
+const baseUrl = "https://dimondra.com/";
+
+// Routes used to have capitalised folders (/About, /Services/HR-Services/...).
+// They are all lowercase now; permanently redirect any old-style URL so
+// existing links, bookmarks and Google's index keep working.
+function lowercaseRedirect(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  let target = pathname;
+
+  if (pathname.startsWith("/dashboard/") || /^\/dashboard\//i.test(pathname)) {
+    // Only the section segment is static; later segments may be ids/slugs.
+    const parts = pathname.split("/");
+
+    parts[1] = parts[1].toLowerCase();
+    if (parts[2]) parts[2] = parts[2].toLowerCase();
+    target = parts.join("/");
+  } else {
+    // Every public page segment is static, so lowercase the whole path.
+    target = pathname.toLowerCase();
+  }
+
+  if (target === pathname) return null;
+
+  const url = request.nextUrl.clone();
+
+  url.pathname = target;
+
+  return NextResponse.redirect(url, 301);
+}
+
+export function middleware(request: NextRequest) {
+  const redirect = lowercaseRedirect(request);
+
+  if (redirect) return redirect;
+
+  const { pathname } = request.nextUrl;
+
+  if (!/^\/dashboard(\/|$)/.test(pathname)) return NextResponse.next();
+
+  const token = request.cookies.get("admin-auth")?.value;
 
   if (!token) {
     const loginUrl = new URL("/login", baseUrl);
-loginUrl.searchParams.set("next", pathname);
-return NextResponse.redirect(loginUrl);
+
+    loginUrl.searchParams.set("next", pathname);
+
+    return NextResponse.redirect(loginUrl);
   }
 
   return NextResponse.next();
 }
 
-// Only run middleware on dashboard routes, exclude login
 export const config = {
   matcher: [
-    '/dashboard/:path*',
-    // Add other protected routes here
-  ]
-}
+    "/dashboard/:path*",
+    // Old capitalised URLs (and mixed-case variants) -> lowercase.
+    "/About",
+    "/Contact",
+    "/Locations/:path*",
+    "/Services/:path*",
+    "/locations/:path*",
+    "/services/:path*",
+    "/Dashboard/:path*",
+  ],
+};

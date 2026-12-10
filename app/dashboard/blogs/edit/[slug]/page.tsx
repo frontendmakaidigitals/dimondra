@@ -182,7 +182,7 @@ export default function AddBlogPage() {
       });
 
       setLoading(false);
-      router.push("/dashboard/Blogs");
+      router.push("/dashboard/blogs");
       addToast({
         title: "Update sucessfull",
         description: "Blog was updated",
