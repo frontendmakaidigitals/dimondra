@@ -28,7 +28,6 @@ const GlobalAndProblems = () => {
   return (
     <section className="py-24 px-4 sm:px-8 lg:px-16">
       <div className="max-w-7xl mx-auto space-y-28">
-
         {/* Global Reach */}
         <div className="grid globalTrigger md:grid-cols-2 gap-14 items-center">
           <div className="space-y-5">
@@ -59,8 +58,8 @@ const GlobalAndProblems = () => {
               delay={0.4}
             >
               At Dimondra, we serve businesses across borders and industries.
-              Whether you're operating locally or expanding globally, our
-              team brings strategic insight and localized execution.
+              Whether you’re operating locally or expanding globally, our team
+              brings strategic insight and localized execution.
             </SplitText>
 
             <SplitText
@@ -119,7 +118,6 @@ const GlobalAndProblems = () => {
                 className="group relative w-full h-[340px] [perspective:1000px]"
               >
                 <div className="relative w-full h-full duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
-
                   {/* Front Side */}
                   <div className="absolute inset-0 bg-white rounded-xl overflow-hidden border border-gray-200 shadow flex flex-col items-center justify-center [backface-visibility:hidden]">
                     <img
@@ -145,7 +143,6 @@ const GlobalAndProblems = () => {
                       {desc}
                     </p>
                   </div>
-
                 </div>
               </div>
             ))}
@@ -160,7 +157,6 @@ const GlobalAndProblems = () => {
             </p>
           </div>
         </div>
-
       </div>
     </section>
   );

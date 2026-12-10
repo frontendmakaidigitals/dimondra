@@ -28,7 +28,6 @@ const ApproachAndValues = () => {
   return (
     <section className="py-24 px-4 sm:px-8 lg:px-16">
       <div className="max-w-7xl mx-auto space-y-24">
-
         {/* Section Heading */}
         <div className="text-center trigger1 max-w-3xl mx-auto space-y-3">
           <SplitText
@@ -70,7 +69,7 @@ const ApproachAndValues = () => {
               trigger=".trigger1"
             >
               At Dimondra, our philosophy is rooted in partnership. We take time
-              to understand each client's unique business, challenges, and
+              to understand each client’s unique business, challenges, and
               goals. No cookie-cutter solutions — just tailored support, real
               expertise, and lasting results.
             </SplitText>
@@ -114,8 +113,8 @@ const ApproachAndValues = () => {
               type="words, lines"
               trigger=".trigger2"
             >
-              Our values shape how we think, work, and lead. They're more than
-              words — they're the foundation of every decision we make.
+              Our values shape how we think, work, and lead. They’re more than
+              words — they’re the foundation of every decision we make.
             </SplitText>
           </div>
 
@@ -126,7 +125,6 @@ const ApproachAndValues = () => {
                 className="group relative w-full h-[340px] [perspective:1000px]"
               >
                 <div className="relative w-full h-full duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
-
                   {/* Front Side */}
                   <div className="absolute inset-0 bg-white rounded-xl overflow-hidden border border-gray-200 shadow flex flex-col items-center justify-center [backface-visibility:hidden]">
                     <img
@@ -152,13 +150,11 @@ const ApproachAndValues = () => {
                       {desc}
                     </p>
                   </div>
-
                 </div>
               </div>
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );

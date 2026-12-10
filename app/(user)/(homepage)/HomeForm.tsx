@@ -6,7 +6,6 @@ const HomeForm = () => {
   return (
     <section className="pt-12 pb-16">
       <div className="container max-w-7xl formTrigger grid grid-cols-1 lg:grid-cols-2 gap-12">
-
         {/* Static Contact Information */}
         <div className="max-w-md">
           <SplitText
@@ -15,7 +14,7 @@ const HomeForm = () => {
             type="chars, lines"
             trigger=".formTrigger"
           >
-            We're here to help you
+            We’re here to help you
           </SplitText>
 
           <SplitText
@@ -33,9 +32,9 @@ const HomeForm = () => {
             type="chars, lines"
             trigger=".formTrigger"
           >
-            We'd love to hear from you! Whether you're looking for a service,
-            partnership, or simply have a question, reach out and we'll get
-            back to you shortly.
+            We’d love to hear from you! Whether you’re looking for a service,
+            partnership, or simply have a question, reach out and we’ll get back
+            to you shortly.
           </SplitText>
 
           <div className="mt-14">
@@ -61,7 +60,6 @@ const HomeForm = () => {
 
         {/* Interactive Form */}
         <HomeFormClient />
-
       </div>
     </section>
   );

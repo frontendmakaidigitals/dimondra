@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "./contact-form-client";
@@ -52,7 +51,7 @@ const ContactPage = () => {
           <div className="relative z-10 rounded-2xl bg-slate-50 p-6 shadow-xl sm:p-10 lg:my-8 lg:ml-8 lg:p-10">
             <div className="mb-8">
               <span className="mb-3 block text-sm font-semibold uppercase tracking-[0.2em] text-teal-700">
-                Let's connect
+                Let’s connect
               </span>
 
               <h1
@@ -63,7 +62,7 @@ const ContactPage = () => {
               </h1>
 
               <p className="mt-3 max-w-md font-quicksand text-base font-semibold leading-relaxed text-slate-600">
-                Have a question or looking to work together? We'd love to hear
+                Have a question or looking to work together? We’d love to hear
                 from you.
               </p>
             </div>
@@ -114,12 +113,8 @@ function ContactInfo() {
               aria-hidden="true"
               className="mb-4 size-8 transition-transform group-hover:scale-110"
             />
-            <span className="mb-1 block text-sm text-white/70">
-              Call us
-            </span>
-            <span className="text-lg font-semibold">
-              +971 56 278 7553
-            </span>
+            <span className="mb-1 block text-sm text-white/70">Call us</span>
+            <span className="text-lg font-semibold">+971 56 278 7553</span>
           </a>
 
           {/* Email */}
@@ -131,9 +126,7 @@ function ContactInfo() {
               aria-hidden="true"
               className="mb-4 size-8 transition-transform group-hover:scale-110"
             />
-            <span className="mb-1 block text-sm text-white/70">
-              Email us
-            </span>
+            <span className="mb-1 block text-sm text-white/70">Email us</span>
             <span className="break-all text-lg font-semibold">
               Connect@dimondra.com
             </span>
@@ -147,21 +140,14 @@ function ContactInfo() {
               </div>
 
               <div>
-                <h3 className="text-lg font-semibold">
-                  Visit Our Offices
-                </h3>
-                <p className="text-sm text-white/65">
-                  Our regional locations
-                </p>
+                <h3 className="text-lg font-semibold">Visit Our Offices</h3>
+                <p className="text-sm text-white/65">Our regional locations</p>
               </div>
             </div>
 
             <ul className="space-y-5">
               {offices.map((office) => (
-                <li
-                  key={office.country}
-                  className="flex items-start gap-3"
-                >
+                <li key={office.country} className="flex items-start gap-3">
                   <MapPin
                     className="mt-1 size-4 shrink-0 text-white/65"
                     aria-hidden="true"

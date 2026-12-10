@@ -60,8 +60,7 @@ const ContactForm = () => {
   const [loading, setLoading] = useState(false);
   const [phoneError, setPhoneError] = useState(false);
 
-  const [formData, setFormData] =
-    useState<FormDataState>(initialFormData);
+  const [formData, setFormData] = useState<FormDataState>(initialFormData);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -73,8 +72,7 @@ const ContactForm = () => {
 
     setLoading(true);
 
-    const fullName =
-      `${formData.firstName} ${formData.lastName}`.trim();
+    const fullName = `${formData.firstName} ${formData.lastName}`.trim();
 
     try {
       const db = getFirestore();
@@ -138,10 +136,13 @@ const ContactForm = () => {
     >
       {/* First Name */}
       <div className="w-full col-span-2 lg:col-span-1">
-        <label className="text-dimondra-black font-[500]">
+        <label
+          htmlFor="contact-first-name"
+          className="text-dimondra-black font-[500]"
+        >
           First Name
-
           <Input
+            id="contact-first-name"
             isRequired
             value={formData.firstName}
             onChange={(e) =>
@@ -166,10 +167,13 @@ const ContactForm = () => {
 
       {/* Last Name */}
       <div className="w-full col-span-2 lg:col-span-1">
-        <label className="text-dimondra-black font-[500]">
+        <label
+          htmlFor="contact-last-name"
+          className="text-dimondra-black font-[500]"
+        >
           Last Name
-
           <Input
+            id="contact-last-name"
             isRequired
             value={formData.lastName}
             onChange={(e) =>
@@ -194,19 +198,14 @@ const ContactForm = () => {
 
       {/* Phone */}
       <div className="w-full col-span-2">
-        <label
-          htmlFor="tempInput"
-          className="text-dimondra-black font-[500]"
-        >
+        <label htmlFor="tempInput" className="text-dimondra-black font-[500]">
           Phone
-
           <input
             className="hidden"
             id="tempInput"
             aria-hidden="true"
             tabIndex={-1}
           />
-
           <PhoneInput
             bgColor="!border bg-dimondra-teal/5 border-dimondra-gray/30"
             phoneError={phoneError}
@@ -236,7 +235,6 @@ const ContactForm = () => {
             }}
             value={formData.phone.contact}
           />
-
           {phoneError && (
             <span className="text-xs pl-1 text-danger">
               Please fill this field
@@ -247,10 +245,13 @@ const ContactForm = () => {
 
       {/* Email */}
       <div className="w-full col-span-2">
-        <label className="text-dimondra-black font-[500]">
+        <label
+          htmlFor="contact-email"
+          className="text-dimondra-black font-[500]"
+        >
           Email
-
           <Input
+            id="contact-email"
             isRequired
             type="email"
             value={formData.email}
@@ -278,21 +279,17 @@ const ContactForm = () => {
       <div className="w-full col-span-2">
         <label className="text-dimondra-black font-[500]">
           Subject
-
           <Select
             id="subject"
             className="mt-[.4rem]"
             classNames={{
-              trigger:
-                "border bg-dimondra-teal/5 border-dimondra-gray/30",
+              trigger: "border bg-dimondra-teal/5 border-dimondra-gray/30",
             }}
             size="lg"
             label=""
             color="default"
             placeholder="Select a subject"
-            selectedKeys={
-              formData.subject ? [formData.subject] : []
-            }
+            selectedKeys={formData.subject ? [formData.subject] : []}
             onChange={(e) =>
               setFormData((prev) => ({
                 ...prev,
@@ -301,9 +298,7 @@ const ContactForm = () => {
             }
           >
             {servicesList.map((service) => (
-              <SelectItem key={service}>
-                {service}
-              </SelectItem>
+              <SelectItem key={service}>{service}</SelectItem>
             ))}
           </Select>
         </label>
@@ -311,10 +306,13 @@ const ContactForm = () => {
 
       {/* Message */}
       <div className="w-full col-span-2">
-        <label className="text-dimondra-black font-[500]">
+        <label
+          htmlFor="contact-message"
+          className="text-dimondra-black font-[500]"
+        >
           Message
-
           <Textarea
+            id="contact-message"
             isRequired
             value={formData.message}
             onChange={(e) =>
@@ -381,11 +379,7 @@ const ContactForm = () => {
                     duration: 0.3,
                   }}
                 >
-                  <Spinner
-                    color="default"
-                    variant="gradient"
-                    size="sm"
-                  />
+                  <Spinner color="default" variant="gradient" size="sm" />
                 </motion.span>
               )}
             </motion.span>

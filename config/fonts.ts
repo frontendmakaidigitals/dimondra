@@ -3,9 +3,9 @@ import {
   Inter as FontSans,
   Grand_Hotel,
   Rubik,
-  DM_Sans,
   Quicksand,
 } from "next/font/google";
+import localFont from "next/font/local";
 
 export const fontSans = FontSans({
   subsets: ["latin"],
@@ -29,9 +29,11 @@ export const rubik = Rubik({
   display: "swap",
   variable: "--font-rubik",
 });
-export const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
+// Self-hosted: Google Fonts now serves DM Sans from extensionless URLs,
+// which crashes the next/font/google loader in Next 15.5 at build time.
+export const dmSans = localFont({
+  src: "../public/fonts/dm-sans-latin.woff2",
+  weight: "300 800",
   display: "swap",
   variable: "--font-dm-sans",
 });

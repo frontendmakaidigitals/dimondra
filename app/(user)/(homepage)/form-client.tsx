@@ -56,8 +56,7 @@ const HomeFormClient = () => {
   const [loading, setLoading] = useState(false);
   const [phoneError, setPhoneError] = useState(false);
 
-  const [formData, setFormData] =
-    useState<FormDataState>(initialFormData);
+  const [formData, setFormData] = useState<FormDataState>(initialFormData);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -125,15 +124,16 @@ const HomeFormClient = () => {
   return (
     <div>
       <div className="bg-dimondra-black border border-slate-400 p-7 rounded-3xl shadow-sm">
-
         <form onSubmit={handleSubmit} className="space-y-8">
-
           {/* Name */}
           <div>
-            <label className="text-dimondra-white font-rubik text-lg font-[500]">
+            <label
+              htmlFor="home-name"
+              className="text-dimondra-white font-rubik text-lg font-[500]"
+            >
               Name
-
               <Input
+                id="home-name"
                 isRequired
                 value={formData.name}
                 onChange={(e) =>
@@ -155,10 +155,13 @@ const HomeFormClient = () => {
 
           {/* Email */}
           <div>
-            <label className="text-dimondra-white font-rubik font-[500] text-lg">
+            <label
+              htmlFor="home-email"
+              className="text-dimondra-white font-rubik font-[500] text-lg"
+            >
               Email
-
               <Input
+                id="home-email"
                 isRequired
                 type="email"
                 value={formData.email}
@@ -187,14 +190,12 @@ const HomeFormClient = () => {
               className="text-dimondra-white font-rubik font-[500] text-lg"
             >
               Phone
-
               <input
                 className="hidden"
                 id="tempInput"
                 aria-hidden="true"
                 tabIndex={-1}
               />
-
               <PhoneInput
                 phoneError={phoneError}
                 placeholder="+123 456 789"
@@ -225,7 +226,6 @@ const HomeFormClient = () => {
                   }
                 }}
               />
-
               {phoneError && (
                 <span className="text-xs pl-1 text-danger">
                   Please fill this field
@@ -241,7 +241,6 @@ const HomeFormClient = () => {
               className="text-dimondra-white font-rubik font-[500] text-lg"
             >
               Subject
-
               <Select
                 id="subject"
                 className="mt-[.4rem]"
@@ -249,9 +248,7 @@ const HomeFormClient = () => {
                 label=""
                 color="default"
                 placeholder="Select a subject"
-                selectedKeys={
-                  formData.subject ? [formData.subject] : []
-                }
+                selectedKeys={formData.subject ? [formData.subject] : []}
                 onChange={(e) =>
                   setFormData((prev) => ({
                     ...prev,
@@ -260,9 +257,7 @@ const HomeFormClient = () => {
                 }
               >
                 {servicesList.map((service) => (
-                  <SelectItem key={service}>
-                    {service}
-                  </SelectItem>
+                  <SelectItem key={service}>{service}</SelectItem>
                 ))}
               </Select>
             </label>
@@ -270,10 +265,13 @@ const HomeFormClient = () => {
 
           {/* Message */}
           <div>
-            <label className="text-dimondra-white font-rubik font-[500] text-lg">
+            <label
+              htmlFor="home-message"
+              className="text-dimondra-white font-rubik font-[500] text-lg"
+            >
               Message
-
               <Textarea
+                id="home-message"
                 isRequired
                 value={formData.message}
                 onChange={(e) =>
@@ -325,11 +323,7 @@ const HomeFormClient = () => {
                       duration: 0.3,
                     }}
                   >
-                    <Spinner
-                      color="default"
-                      variant="gradient"
-                      size="sm"
-                    />
+                    <Spinner color="default" variant="gradient" size="sm" />
                   </motion.span>
                 )}
               </motion.span>
@@ -345,7 +339,6 @@ const HomeFormClient = () => {
               )}
             </button>
           </AnimatePresence>
-
         </form>
       </div>
     </div>
