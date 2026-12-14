@@ -1,4 +1,4 @@
-// This is the layout for the contact page
+// Shared layout for the HR certification pages
 export const metadata = {
   alternates: { canonical: "/contact" },
   title: "Contact Dimondra | Get in Touch for Business Solutions",
@@ -8,10 +8,10 @@ export const metadata = {
 
 import { ReactNode } from "react";
 
-interface ContactLayoutProps {
+interface HrLayoutProps {
   children: ReactNode;
 }
 
-export default function ContactLayout({ children }: ContactLayoutProps) {
+export default function HrLayout({ children }: HrLayoutProps) {
   return <>{children}</>;
 }

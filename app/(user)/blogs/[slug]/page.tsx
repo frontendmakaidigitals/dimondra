@@ -63,7 +63,7 @@ export async function generateMetadata({
   );
 
   return {
-    title: blog?.title || "Blog Title",
+    title: blog?.title ? `${blog.title} | Dimondra` : "Dimondra Blog",
     description: blog?.metaDesc || "",
     alternates: { canonical: `/blogs/${slug}` },
     openGraph: {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import React from "react";
 import HeroSection from "./(sections)/HeroSection";
 import Choose from "./(sections)/Choose";

@@ -120,20 +120,28 @@ const Footer = () => {
               <ul className="space-y-2">
                 <li>
                   <Link href="/locations/ksa" className="hover:underline">
+                    </Link>
+                  <Link href="/locations/ksa" className="hover:underline">
                     KSA
                   </Link>
                 </li>
                 <li>
+                  <Link href="/locations/india" className="hover:underline">
+                    </Link>
                   <Link href="/locations/india" className="hover:underline">
                     India
                   </Link>
                 </li>
                 <li>
                   <Link href="/locations/egypt" className="hover:underline">
+                    </Link>
+                  <Link href="/locations/egypt" className="hover:underline">
                     Egypt
                   </Link>
                 </li>
                 <li>
+                  <Link href="/locations/uae" className="hover:underline">
+                    </Link>
                   <Link href="/locations/uae" className="hover:underline">
                     UAE
                   </Link>
@@ -152,6 +160,8 @@ const Footer = () => {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/about" className="hover:underline">
+                    </Link>
                   <Link href="/about" className="hover:underline">
                     About
                   </Link>
