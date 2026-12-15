@@ -1,53 +1,43 @@
-// app/blog/[slug]/page.tsx (server component)
-import { db } from "@/config/firebase";
-import { collection, getDocs } from "firebase/firestore";
-import { Metadata } from "next";
+// app/blogs/[slug]/page.tsx (server component)
+import type { Metadata } from "next";
 import BlogClient from "./BlogClient";
 
 import { JsonLd } from "../../app_chunks/JsonLd";
-import { ORG, SITE_URL, absoluteUrl } from "@/config/seo";
+import { ORG, SITE_URL, absoluteUrl, blogSlug } from "@/config/seo";
+import { pageMetadata } from "@/config/metadata";
+import {
+  blogPlainText,
+  clampText,
+  getBlogPosts,
+  type BlogPost,
+} from "@/lib/blogs";
 
-type Blog = {
-  id: string;
-  title: string;
-  author?: string;
-  category?: string;
-  content?: string;
-  metaTitle?: string;
-  metaDesc?: string;
-  imageURL?: string;
-  createdAt?: string | null; // 🔹 only keep createdAt
-  updatedAt?: string | null;
-  createdAtISO?: string | null;
-};
+async function findBlog(slug: string): Promise<BlogPost | undefined> {
+  const wanted = blogSlug(decodeURIComponent(slug));
+  const blogs = await getBlogPosts();
 
-function slugify(text: string): string {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/—/g, "-")
-    .replace(/[^\w\s-]/g, "") // remove punctuation
-    .replace(/\s+/g, "-");
+  return blogs.find((b) => b.slug === wanted);
 }
 
-async function getBlogs(): Promise<Blog[]> {
-  const snapshot = await getDocs(collection(db, "blogs"));
-  return snapshot.docs.map((doc) => {
-    const data = doc.data() as Blog;
+/** Title for Google: the admin's meta title, else the post title, kept under 60 characters. */
+function seoTitle(blog: BlogPost): string {
+  const base = (blog.metaTitle || blog.title).trim();
+  const branded = `${base} | Dimondra`;
 
-    return {
-      ...data,
-      createdAt: data.createdAt
-        ? (data.createdAt as any).toDate().toLocaleDateString() // 🔹 ensure plain string
-        : null,
-      createdAtISO: data.createdAt
-        ? (data.createdAt as any).toDate().toISOString()
-        : null,
-      updatedAt: data.updatedAt
-        ? (data.updatedAt as any).toDate().toISOString() // 🔹 ensure plain string
-        : null,
-    };
-  });
+  if (branded.length <= 60) return branded;
+
+  return clampText(base, 60, false);
+}
+
+/** Description for Google: 70–160 characters, from the meta description or the article text. */
+function seoDescription(blog: BlogPost): string {
+  const meta = (blog.metaDesc || "").trim();
+
+  if (meta.length >= 70) return clampText(meta, 160);
+  const text = blogPlainText(blog.content);
+  const combined = meta ? `${meta}. ${text}` : text;
+
+  return clampText(combined || blog.title, 160);
 }
 
 // 🔹 Metadata
@@ -56,29 +46,26 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const blogs = await getBlogs();
   const { slug } = await params;
-  const blog = blogs.find(
-    (b) => slugify(b.title) === slugify(decodeURIComponent(slug)),
-  );
+  const blog = await findBlog(slug);
 
+  if (!blog) {
+    return { title: "Blog not found | Dimondra", robots: { index: false } };
+  }
+
+  const meta = pageMetadata({
+    title: seoTitle(blog),
+    description: seoDescription(blog),
+    path: `/blogs/${blog.slug}`,
+    image: blog.imageURL || undefined,
+    type: "article",
+  });
+
+  // Shares can show the full post title.
   return {
-    title: blog?.title ? `${blog.title} | Dimondra` : "Dimondra Blog",
-    description: blog?.metaDesc || "",
-    alternates: { canonical: `/blogs/${slug}` },
-    openGraph: {
-      type: "article",
-      title: blog?.metaTitle || blog?.title,
-      description: blog?.metaDesc || "",
-      images: blog?.imageURL ? [blog.imageURL] : [],
-      url: `/blogs/${slug}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: blog?.metaTitle || blog?.title,
-      description: blog?.metaDesc || "",
-      images: blog?.imageURL ? [blog.imageURL] : [],
-    },
+    ...meta,
+    openGraph: { ...meta.openGraph, title: blog.metaTitle || blog.title },
+    twitter: { ...meta.twitter, title: blog.metaTitle || blog.title },
   };
 }
 
@@ -89,16 +76,13 @@ export default async function Page({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const blogs = await getBlogs();
-  const blog = blogs.find(
-    (b) => slugify(b.title) === slugify(decodeURIComponent(slug)),
-  );
+  const blog = await findBlog(slug);
 
   if (!blog) {
     return <div className="p-8 text-center text-gray-500">Blog not found</div>;
   }
 
-  const url = absoluteUrl(`/blogs/${slug}`);
+  const url = absoluteUrl(`/blogs/${blog.slug}`);
 
   return (
     <>
@@ -107,10 +91,10 @@ export default async function Page({
           "@context": "https://schema.org",
           "@type": "BlogPosting",
           headline: (blog.metaTitle || blog.title).slice(0, 110),
-          description: blog.metaDesc || undefined,
+          description: seoDescription(blog),
           image: blog.imageURL ? [blog.imageURL] : undefined,
           datePublished: blog.createdAtISO || undefined,
-          dateModified: blog.updatedAt || blog.createdAtISO || undefined,
+          dateModified: blog.updatedAtISO || blog.createdAtISO || undefined,
           author: blog.author
             ? { "@type": "Person", name: blog.author }
             : { "@type": "Organization", name: ORG.name, url: SITE_URL },
@@ -119,7 +103,15 @@ export default async function Page({
           url,
         }}
       />
-      <BlogClient blog={blog} />
+      <BlogClient
+        blog={{
+          ...blog,
+          createdAt: blog.createdAtMs
+            ? new Date(blog.createdAtMs).toLocaleDateString("en-US")
+            : null,
+          plainText: blogPlainText(blog.content),
+        }}
+      />
     </>
   );
 }

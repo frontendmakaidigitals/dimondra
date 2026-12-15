@@ -45,6 +45,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "Business Support, HR, Offshore Staffing & EOR in the UAE | Dimondra",
   description:
     "Dimondra is a multi-service business support company in the UAE offering HR, recruitment, offshore staffing, Employer of Record (EOR), IT & digital, call center, payroll and legal services across the UAE, Saudi Arabia, India and Egypt. Book a free consultation.",

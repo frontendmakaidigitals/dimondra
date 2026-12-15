@@ -7,6 +7,11 @@ const baseUrl = "https://dimondra.com/";
 // existing links, bookmarks and Google's index keep working.
 function lowercaseRedirect(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Files in /public (e.g. /services/talentHero.webp) keep their exact
+  // case: lowercasing them would redirect to a file that does not exist.
+  if (/\.[a-z0-9]+$/i.test(pathname)) return null;
+
   let target = pathname;
 
   if (pathname.startsWith("/dashboard/") || /^\/dashboard\//i.test(pathname)) {

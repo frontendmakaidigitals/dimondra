@@ -28,9 +28,9 @@ export default function IndustriesSection({
   return (
     <div className="py-24 bg-teal-800">
       <div className="container IndustryTrigger">
-        <h1 className="text-6xl industryHead text-center font-dmSans tracking-tighter text-dimondra-white/75 font-[500]">
+        <h2 className="text-6xl industryHead text-center font-dmSans tracking-tighter text-dimondra-white/75 font-[500]">
           {heading}
-        </h1>
+        </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-1 mt-12">
           {data.map((industry, i) => (
             <div

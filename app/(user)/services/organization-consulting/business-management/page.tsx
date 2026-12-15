@@ -259,7 +259,7 @@ const Page = () => {
           <img
             src={"/services/business-management.jpg"}
             className="w-full h-full  object-cover"
-            alt={""}
+            alt="Business Consulting That Powers Confident Expansion"
           />
         </div>
         <BgLayer color="bg-slate-900/60" />

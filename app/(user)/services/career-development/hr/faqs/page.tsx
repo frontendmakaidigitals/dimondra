@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 import React from "react";
 import ParallaxHero from "../../../client/parallax-hero";
 import HrciFaqAccordion from "./faq-accordion";
@@ -8,6 +10,7 @@ const Page = () => {
   return (
     <main>
       <ParallaxHero
+        alt="HRCI HR certification preparation with Dimondra in Dubai"
         src="/faq.webp"
         className="relative h-[80vh] overflow-hidden"
         imgClassName="w-full h-full object-cover object-top absolute inset-0 z-0"
@@ -42,9 +45,9 @@ const Page = () => {
         <div className="container grid place-items-start grid-cols-[.4fr_1.6fr] gap-5 ">
           <SideBar />
           <div className=" w-full">
-            <h1 className="text-4xl font-dmSans max-w-3xl text-dimondra-black font-[600]">
+            <h2 className="text-4xl font-dmSans max-w-3xl text-dimondra-black font-[600]">
               FAQs
-            </h1>
+            </h2>
             <div className="mt-8 w-full">
               <HrciFaqAccordion />
             </div>
@@ -56,11 +59,11 @@ const Page = () => {
   );
 };
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "HR Certification FAQs: aPHRi, PHRi, SPHRi & GPHR | Dimondra",
   description:
     "Answers to common questions about HRCI certifications: eligibility, exams, preparation and which certification suits your career stage.",
-  alternates: { canonical: "/services/career-development/hr/faqs" },
-};
+  path: "/services/career-development/hr/faqs",
+});
 
 export default Page;

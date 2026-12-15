@@ -77,7 +77,7 @@ const Page = () => {
           <div>
             <img
               src="/services/business-development.webp"
-              alt=""
+              alt="Guiding You to Success with Career Coaching in Dubai"
               className="rounded-lg"
               style={{
                 WebkitMaskImage: "url('/mask.webp')",
@@ -121,7 +121,7 @@ const Page = () => {
         <div className="order-2 lg:order-1 h-[320px] lg:h-[520px] overflow-hidden rounded-lg">
           <img
             src={"/services/consultation.webp"}
-            alt={""}
+            alt="Unlock the Power of Career Coaching"
             className="w-full h-full object-cover"
           />
         </div>
@@ -131,7 +131,7 @@ const Page = () => {
         <div className="absolute  top-0 left-0 w-full z-20 overflow-hidden leading-none rotate-180 -translate-y-full">
           <img
             src={"/smooth-top-wave.svg"}
-            alt={""}
+            alt="" aria-hidden="true"
             className="w-full h-auto inset-0"
           />
         </div>
@@ -139,7 +139,7 @@ const Page = () => {
         <div className="absolute top-full left-0 w-full z-20 overflow-hidden leading-none rotate-[0deg] ">
           <img
             src={"/smooth-top-wave.svg"}
-            alt={""}
+            alt="" aria-hidden="true"
             className="w-full h-auto inset-0"
           />
         </div>
@@ -175,7 +175,7 @@ const Page = () => {
           <div className="order-1 lg:order-2 h-[320px] lg:h-[520px] overflow-hidden rounded-lg">
             <img
               src={"/services/consultation2.webp"}
-              alt={""}
+              alt="The Role of Our Expert Career Coaches"
               className="w-full h-full object-cover"
             />
           </div>
@@ -217,7 +217,7 @@ const Page = () => {
           <div className=" h-[320px] lg:h-[680px] overflow-hidden rounded-lg">
             <img
               src={"/services/facilityhero.webp"}
-              alt={""}
+              alt="Career Coaching That Turns Insight into Action"
               className="w-full h-full object-cover"
             />
           </div>
@@ -250,7 +250,7 @@ const Page = () => {
           <div className="order-1 lg:order-2 h-[320px] lg:h-[550px] overflow-hidden rounded-lg">
             <img
               src={"/services/processManangement.webp"}
-              alt={""}
+              alt="Why Work With a Career Coach?"
               className="w-full h-full object-cover"
             />
           </div>
@@ -283,7 +283,7 @@ const Page = () => {
           <div className=" h-[320px] lg:h-[550px] overflow-hidden rounded-lg">
             <img
               src={"/services/why.webp"}
-              alt={""}
+              alt="Proven Success. Global Impact."
               className="w-full h-full object-cover"
             />
           </div>
@@ -293,7 +293,7 @@ const Page = () => {
           <div className="order-2 lg:order-1 h-[320px] lg:h-[550px] rounded-lg">
             <img
               src={"/services/compliant.webp"}
-              alt={""}
+              alt="Proven Success. Global Impact."
               className="w-full object-cover h-[320px] lg:h-[550px] rounded-lg"
             />
           </div>
@@ -320,9 +320,9 @@ const Page = () => {
 
       <section className="grid grid-cols-1 place-items-center lg:grid-cols-2 gap-8 py-14 container">
         <div className="order-2 lg:order-1">
-          <h1 className="text-4xl font-[500] font-dmSans tracking-tight">
+          <h2 className="text-4xl font-[500] font-dmSans tracking-tight">
             Did You Know Most Careers Happen by Accident?
-          </h1>
+          </h2>
           <p className="font-quicksand font-[600] mt-5">
             It&apos;s surprising but true, many people&apos;s careers develop
             more by chance than by design. Often, we focus on what we&apos;re
@@ -344,7 +344,7 @@ const Page = () => {
         </div>
         <img
           src={"/services/career.webp"}
-          alt={""}
+          alt="What Is the Role of a Career Coach?"
           className="h-[320px] lg:h-[500px] "
         />
       </section>
@@ -353,14 +353,14 @@ const Page = () => {
         <div className="h-[320px] order-2 lg:order-1 lg:h-[640px]">
           <img
             src={"/services/career-role.webp"}
-            alt={""}
+            alt="What Is the Role of a Career Coach?"
             className=" w-full h-full object-cover object-right"
           />
         </div>
         <div className="">
-          <h1 className="text-4xl font-dmSans font-[500]">
+          <h2 className="text-4xl font-dmSans font-[500]">
             What Is the Role of a Career Coach?
-          </h1>
+          </h2>
           <p className="mt-4">
             Career coaches play a vital role in guiding you through your
             professional journey. Acting as mentors and trusted advisors, they
@@ -404,13 +404,13 @@ const Page = () => {
       <section className="container grid place-items-center grid-cols-1 mt-16 lg:grid-cols-2 gap-8 pb-24">
         <img
           src={"/services/advisory.webp"}
-          alt={""}
+          alt="What Can You Expect From Our Advisory Services?"
           className="h-[320px] lg:h-[450px]  object-cover"
         />
         <div className="">
-          <h1 className="text-3xl ">
+          <h2 className="text-3xl ">
             What Can You Expect From Our Advisory Services?
-          </h1>
+          </h2>
           <p className="font-quicksand text-lg font-[600] mt-4">
             Our advisory and coaching packages include:
           </p>

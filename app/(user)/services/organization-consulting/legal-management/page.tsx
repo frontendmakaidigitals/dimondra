@@ -198,7 +198,7 @@ const Page = () => {
         <div className="w-full h-full object-cover absolute inset-0">
           <img
             src={"/services/legal.jpg"}
-            alt={""}
+            alt="Legal Management That Protects and Empowers"
             className="w-full h-full  object-cover"
           />
         </div>

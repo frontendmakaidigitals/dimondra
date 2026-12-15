@@ -33,7 +33,7 @@ const CTA = ({
         </div>
       </div>
       <div className="w-full lg:w-[300px] relative z-10">
-        <img src={"/CTA.webp"} alt={""} className={""} />
+        <img src={"/CTA.webp"} alt="Dimondra business support team" className={""} />
       </div>
     </div>
   );

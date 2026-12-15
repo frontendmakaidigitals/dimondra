@@ -83,7 +83,7 @@ const CTA = ({
         </div>
         <img
           src={"/bgOg.webp"}
-          alt={""}
+          alt="Dimondra business support team"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="relative z-[12] px-6 py-12">

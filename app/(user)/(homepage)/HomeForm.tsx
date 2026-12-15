@@ -18,7 +18,7 @@ const HomeForm = () => {
           </SplitText>
 
           <SplitText
-            as="h1"
+            as="h2"
             className="text-5xl lg:text-6xl font-dmSans tracking-tighter font-[600] text-dimondra-black mt-3"
             type="chars, lines"
             trigger=".formTrigger"
@@ -42,7 +42,7 @@ const HomeForm = () => {
               <Mail className="size-8 text-dimondra-black" />
 
               <div className="text-dimondra-black">
-                <h4 className="font-[600] text-lg">Email</h4>
+                <h3 className="font-[600] text-lg">Email</h3>
                 <p className="text-sm">Connect@dimondra.com</p>
               </div>
             </div>
@@ -51,7 +51,7 @@ const HomeForm = () => {
               <Headset className="size-8 text-dimondra-black" />
 
               <div className="text-dimondra-black">
-                <h4 className="font-[600] text-lg">Phone Number</h4>
+                <h3 className="font-[600] text-lg">Phone Number</h3>
                 <p className="text-sm">+971 56 278 7553</p>
               </div>
             </div>

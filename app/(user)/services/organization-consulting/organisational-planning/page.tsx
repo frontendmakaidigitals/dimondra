@@ -201,7 +201,7 @@ const Page = () => {
         <div className="w-full h-full object-cover absolute inset-0">
           <img
             src={"/services/organisational-planning.jpg"}
-            alt={""}
+            alt="Organizational Planning That Drives Sustainable Growth"
             className="w-full h-full  object-cover"
           />
         </div>

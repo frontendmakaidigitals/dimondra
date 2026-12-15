@@ -15,7 +15,7 @@ const Advantage = ({ data, title, description, img1, img2 }: props) => {
     <div className="my-20 lg:my-56 container grid  grid-cols-1 gap-14 lg:grid-cols-2 ">
       <PopForm isOpen={isOpen} setIsOpen={setIsOpen} />
       <div className="lg:order-2 order-1 ">
-        <h1 className="text-4xl lg:text-5xl font-dmSans font-[600]">{title}</h1>
+        <h2 className="text-4xl lg:text-5xl font-dmSans font-[600]">{title}</h2>
         <div>
           <p className="mt-4">{description}</p>
 
@@ -45,10 +45,10 @@ const Advantage = ({ data, title, description, img1, img2 }: props) => {
 
       <div className=" relative w-full h-[550px] ">
         <div className="bg-slate-100 overflow-hidden w-full lg:w-[70%] h-[210px] lg:h-[240px] absolute top-0 left-0 rounded-2xl">
-          <img src={img1} alt={""} className="w-full h-full object-cover" />
+          <img src={img1} alt={title} className="w-full h-full object-cover" />
         </div>
         <div className="bg-slate-200 w-[90%] lg:w-[400px] overflow-hidden border-4 border-[#eef7ff] right-0 h-[380px] lg:h-[550px] absolute top-40  rounded-2xl">
-          <img src={img2} alt={""} className="w-full h-full object-cover" />
+          <img src={img2} alt={title} className="w-full h-full object-cover" />
         </div>
       </div>
     </div>

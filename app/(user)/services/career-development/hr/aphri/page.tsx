@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 import React from "react";
 import ParallaxHero from "../../../client/parallax-hero";
 import { getHrPackage } from "@/lib/hr-packages";
@@ -14,6 +16,7 @@ const Page = async () => {
   return (
     <main>
       <ParallaxHero
+        alt="HRCI HR certification preparation with Dimondra in Dubai"
         src="/certificaiton.webp"
         className="relative h-[80vh] overflow-hidden"
         imgClassName="w-full h-full object-cover object-top absolute inset-0 z-0"
@@ -46,10 +49,10 @@ const Page = async () => {
         <div className="container grid place-items-start grid-cols-1 lg:grid-cols-[.4fr_1.3fr_.7fr] gap-8">
           <SideBar />
           <div>
-            <h1 className="text-4xl font-dmSans max-w-3xl text-dimondra-black font-[600]">
+            <h2 className="text-4xl font-dmSans max-w-3xl text-dimondra-black font-[600]">
               aPHRi (Associate Professional in Human Resources – International)
-            </h1>
-            <img src={"/aphri.png"} alt={""} className="py-12" />
+            </h2>
+            <img src={"/aphri.png"} alt="aPHRi certification badge" className="py-12" />
             <ul className="space-y-7">
               <li className="space-y-2">
                 <h2 className="text-xl font-rubik font-[600]">
@@ -150,11 +153,11 @@ const Page = async () => {
   );
 };
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "aPHRi Certification Guidance in Dubai | Dimondra",
   description:
     "Start your HR career with the HRCI aPHRi certification: eligibility, exam format and preparation support from Dimondra in Dubai.",
-  alternates: { canonical: "/services/career-development/hr/aphri" },
-};
+  path: "/services/career-development/hr/aphri",
+});
 
 export default Page;

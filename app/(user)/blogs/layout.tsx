@@ -1,10 +1,12 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 // This is the layout for the contact page
-export const metadata = {
-  alternates: { canonical: "/blogs" },
-  title: "Insights & Resources | Dimondra Blog on HR, Business & Technology",
+export const metadata: Metadata = pageMetadata({
+  title: "Dimondra Blog: HR, Business & Technology Insights",
   description:
     "Stay updated with Dimondra’s Blog, featuring expert insights, tips, and industry trends on HR, business management, digital transformation, and more.",
-};
+  path: "/blogs",
+});
 
 import { ReactNode } from "react";
 

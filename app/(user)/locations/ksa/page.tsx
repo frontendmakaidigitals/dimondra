@@ -56,7 +56,7 @@ const Page: React.FC = () => {
             src={
               "https://images.unsplash.com/photo-1551041777-575d3855ca71?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
             }
-            alt={""}
+            alt="Hiring employees in Saudi Arabia"
             className="w-full rounded-lg h-[380px] shadow-orange-50/20 shadow-[0px_0px_15px_1px]"
           />
         </div>
@@ -64,18 +64,18 @@ const Page: React.FC = () => {
 
       <section className="my-20">
         <div className="container">
-          <h1 className="text-center font-[600] text-4xl lg:text-5xl font-dmSans tracking-tight">
+          <h2 className="text-center font-[600] text-4xl lg:text-5xl font-dmSans tracking-tight">
             Overview
-          </h1>
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-10">
             {saudiOverview.map((item, idx) => (
               <div key={idx} className="border border-dimondra-black/20 p-7">
                 <h3 className="text-slate-600 font-dmSans tracking-tight text-lg">
                   {item.key}
                 </h3>
-                <h1 className="mt-3 text-3xl text-dimondra-tealDark font-rubik ">
+                <p className="mt-3 text-3xl text-dimondra-tealDark font-rubik ">
                   {item.value}
-                </h1>
+                </p>
               </div>
             ))}
           </div>
@@ -83,9 +83,9 @@ const Page: React.FC = () => {
       </section>
       <section>
         <div className="my-20  container">
-          <h1 className="max-w-3xl mx-auto text-4xl lg:text-5xl font-dmSans font-[600] text-dimondra-black text-center">
+          <h2 className="max-w-3xl mx-auto text-4xl lg:text-5xl font-dmSans font-[600] text-dimondra-black text-center">
             Everything You Need to Know to Hire Compliantly in Saudi Arabia
-          </h1>
+          </h2>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 py-14">
             <div className="order-2 lg:order-1">
@@ -225,7 +225,7 @@ const Page: React.FC = () => {
               src={
                 "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
-              alt={""}
+              alt="Employer of Record (EOR) Services in Saudi Arabia"
               className="w-full h-[500px] order-1 lg:order-2 object-cover place-items-start"
             />
           </div>
@@ -259,7 +259,7 @@ const Page: React.FC = () => {
               src={
                 "https://images.unsplash.com/photo-1483546416237-76fd26bbcdd1?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
-              alt={""}
+              alt="Employment Contracts in Saudi Arabia"
               className="w-full h-[400px] order-1 object-cover place-items-start"
             />
           </div>
@@ -314,7 +314,7 @@ const Page: React.FC = () => {
               src={
                 "https://images.unsplash.com/photo-1664463760781-f159dfe3af30?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
-              alt={""}
+              alt="Payroll & Benefits in Saudi Arabia"
               className="w-full h-[400px] order-1 lg:order-2 object-cover place-items-start"
             />
           </div>
@@ -368,7 +368,7 @@ const Page: React.FC = () => {
               src={
                 "https://images.unsplash.com/photo-1676151863834-b9b162faa8ab?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
-              alt={""}
+              alt="Leave & Time Off in Saudi Arabia"
               className="w-full h-[400px] order-1  object-cover place-items-start"
             />
           </div>
@@ -426,7 +426,7 @@ const Page: React.FC = () => {
               src={
                 "https://images.unsplash.com/photo-1499290731724-12e120cfaef3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               }
-              alt={""}
+              alt="Employee Protections in Saudi Arabia"
               className="w-full h-[400px] order-1 lg:order-2 object-cover place-items-start"
             />
           </div>
@@ -481,7 +481,7 @@ const Page: React.FC = () => {
             </div>
             <img
               src={"/services/employee-protection.avif"}
-              alt={""}
+              alt="End of Employment in Saudi Arabia"
               className="w-full h-[400px] order-1 object-cover place-items-start"
             />
           </div>
@@ -544,7 +544,7 @@ const Page: React.FC = () => {
             </div>
             <img
               src={"/services/termination.jpg"}
-              alt={""}
+              alt="Employment law topics in Saudi Arabia"
               className="w-full h-[400px] order-1 lg:order-2 object-cover place-items-start"
             />
           </div>

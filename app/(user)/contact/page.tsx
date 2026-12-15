@@ -39,7 +39,7 @@ const ContactPage = () => {
           <div className="absolute inset-0 -z-10 hidden lg:block">
             <Image
               src="/contactBG.png"
-              alt=""
+              alt="Contact Dimondra"
               fill
               priority
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -74,6 +74,33 @@ const ContactPage = () => {
 
       {/* Office information */}
       <ContactInfo />
+
+      {/* What to contact us about */}
+      <section
+        aria-labelledby="help-heading"
+        className="container mx-auto mt-16 px-4 sm:mt-24"
+      >
+        <h2
+          id="help-heading"
+          className="font-dmSans text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
+        >
+          How We Can Help
+        </h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+          Whether you are setting up in the UAE, hiring in Saudi Arabia, or
+          building an offshore team in India or Egypt, our consultants can
+          advise you on the right next step. Tell us a little about your
+          business and the right person from our team will get back to you.
+        </p>
+        <ul className="mt-5 grid max-w-3xl gap-2 text-sm text-slate-700 sm:grid-cols-2 sm:text-base">
+          <li>HR outsourcing, payroll and HR operations</li>
+          <li>Recruitment and staffing solutions</li>
+          <li>PRO, visa and government services</li>
+          <li>Employer of Record (EOR) and offshore teams</li>
+          <li>Business, legal and organisational consulting</li>
+          <li>HRCI certifications and career advisory</li>
+        </ul>
+      </section>
     </main>
   );
 };
