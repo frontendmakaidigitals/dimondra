@@ -1,10 +1,12 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 // This is the layout for the contact page
-export const metadata = {
-  alternates: { canonical: "/locations/ksa" },
+export const metadata: Metadata = pageMetadata({
   title: "HR & Business Services in Saudi Arabia | Dimondra",
   description:
-    "Dimondra delivers expert HR, staffing, and business consulting services in Saudi Arabia, supporting organizations with solutions designed for sustainable growth.",
-};
+    "Dimondra delivers expert HR, staffing and business consulting services in Saudi Arabia, with solutions designed for sustainable growth.",
+  path: "/locations/ksa",
+});
 
 import { ReactNode } from "react";
 

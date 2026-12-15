@@ -34,12 +34,12 @@ const Service = ({ data }: { data: ServiceCategory[] }) => {
               className={`mt-16 lg:mt-0 ${idx % 2 == 0 ? "order-1 lg:order-2" : "order-2 lg:order-1"}`}
             >
               {" "}
-              <h1 className="text-5xl font-[600] font-dmSans">{item.title}</h1>
+              <h2 className="text-5xl font-[600] font-dmSans">{item.title}</h2>
               <p className=" mx-auto mt-2 ">{item.desc}</p>
             </div>
             <img
               src={item.img}
-              alt={""}
+              alt={item.title}
               className={`h-[400px] ${idx % 2 == 0 ? "order-2 -scale-x-[100%] lg:order-1" : "order-1 lg:order-2"}`}
               style={{
                 objectFit: "cover",

@@ -40,6 +40,7 @@ const Page = () => {
   return (
     <main>
       <ParallaxHero
+        alt="HRCI HR certification preparation with Dimondra in Dubai"
         src="/overview.webp"
         className="relative h-[80vh] overflow-hidden"
         imgClassName="w-full h-full object-cover object-top absolute inset-0 z-0"
@@ -79,9 +80,9 @@ const Page = () => {
         <div className="container grid place-items-start grid-cols-1 lg:grid-cols-[.4fr_1.6fr] gap-5">
           <SideBar />
           <div>
-            <h1 className="text-4xl font-dmSans text-dimondra-black font-[600]">
+            <h2 className="text-4xl font-dmSans text-dimondra-black font-[600]">
               Overview
-            </h1>
+            </h2>
             <p className="font-quicksand font-500] mt-4">
               If earning certifications like ACCA or CPA is the pathway to
               becoming a global expert in Finance and Auditing, then HRCI

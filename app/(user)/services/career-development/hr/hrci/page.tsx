@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 import React from "react";
 import ParallaxHero from "../../../client/parallax-hero";
 import SideBar from "../(sideBar)/sideBar";
@@ -9,6 +11,7 @@ const Page = () => {
   return (
     <main>
       <ParallaxHero
+        alt="HRCI HR certification preparation with Dimondra in Dubai"
         src="https://images.unsplash.com/photo-1698047681452-08eba22d0c64?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
         className="relative h-[80vh] overflow-hidden"
         imgClassName="w-full h-full object-cover object-top absolute inset-0 z-0"
@@ -43,9 +46,9 @@ const Page = () => {
         <div className="container grid place-items-start grid-cols-1 lg:grid-cols-[.4fr_1.3fr_.7fr] gap-8">
           <SideBar />
           <div>
-            <h1 className="text-4xl font-dmSans max-w-3xl text-dimondra-black font-[600]">
+            <h2 className="text-4xl font-dmSans max-w-3xl text-dimondra-black font-[600]">
               HRCI® Certification
-            </h1>
+            </h2>
 
             <ul className="space-y-7 mt-6">
               <li className="space-y-2">
@@ -115,11 +118,11 @@ const Page = () => {
   );
 };
 
-export const metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About HRCI HR Certifications | Dimondra",
   description:
     "What HRCI is and how its aPHRi, PHRi, SPHRi and GPHR certifications compare, with guidance on choosing the right one.",
-  alternates: { canonical: "/services/career-development/hr/hrci" },
-};
+  path: "/services/career-development/hr/hrci",
+});
 
 export default Page;

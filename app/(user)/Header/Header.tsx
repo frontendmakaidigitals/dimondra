@@ -150,7 +150,7 @@ const Header = () => {
                                             <img
                                               className="h-full w-full object-cover"
                                               src={location.img}
-                                              alt={""}
+                                              alt={`${location.label.trim()} office and services`}
                                             />
                                           </div>
                                           <motion.h4

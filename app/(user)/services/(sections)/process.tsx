@@ -44,9 +44,9 @@ const Process = ({
     <div className="my-28">
       <div className="container blogTrigger">
         <div className="max-w-3xl mx-auto">
-          <h1 className="text-5xl font-dmSans tracking-tighter blogText text-center mt-1 !leading-[3.4rem] font-[600] text-dimondra-black">
+          <h2 className="text-5xl font-dmSans tracking-tighter blogText text-center mt-1 !leading-[3.4rem] font-[600] text-dimondra-black">
             {heading}
-          </h1>
+          </h2>
           <p className="text-center mt-2 text-sm font-quicksand font-[600]">
             {subHeading}
           </p>

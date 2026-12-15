@@ -4,6 +4,8 @@ import React from "react";
 import { Accordion, AccordionItem } from "@heroui/accordion";
 import { Plus } from "lucide-react";
 
+import { JsonLd } from "./JsonLd";
+
 const FAQ = ({
   data,
   desc,
@@ -11,8 +13,19 @@ const FAQ = ({
   desc: string;
   data: { question: string; answer: string }[];
 }) => {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: data.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+
   return (
     <div className="bg-teal-800 py-20">
+      {data.length > 0 && <JsonLd data={faqSchema} />}
       {" "}
       {/* Dark teal background */}
       <div className="grid container grid-cols-1 lg:grid-cols-[.7fr_1.3fr] gap-10">

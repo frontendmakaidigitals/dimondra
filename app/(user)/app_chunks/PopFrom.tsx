@@ -142,15 +142,15 @@ const PopForm = ({
               <X className="  " />
             </button>
             <img
-              alt={""}
+              alt="Book a consultation with Dimondra"
               src={"/services/facilityhero.webp"}
               className="w-full hidden lg:block h-full object-cover"
             />
 
             <div ref={wrapperRef} className="bg-dimondra-white p-5">
-              <h1 className="text-4xl font-dmSans tracking-tighter font-[600] text-dimondra-black mt-3">
+              <h2 className="text-4xl font-dmSans tracking-tighter font-[600] text-dimondra-black mt-3">
                 Get in Touch with Us
-              </h1>
+              </h2>
 
               <div className=" mt-5 overflow-auto">
                 <form onSubmit={(e) => handleSubmit(e)} className=" ">

@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { blogSlug } from "@/config/seo";
 import {
   Carousel,
   CarouselContent,
@@ -66,9 +67,9 @@ const Blogs = () => {
   return (
     <div className="my-28">
       <div className="container blogTrigger">
-        <h1 className="text-5xl blogText font-dmSans tracking-tighter lg:text-6xl mt-1 !leading-[5rem] font-[600] text-dimondra-black">
+        <h2 className="text-5xl blogText font-dmSans tracking-tighter lg:text-6xl mt-1 !leading-[5rem] font-[600] text-dimondra-black">
           Latest from the blog
-        </h1>
+        </h2>
         <div className="mt-8">
           <Carousel
             opts={{
@@ -122,7 +123,7 @@ const Blogs = () => {
                             </span>
                           </div>
                           <Link
-                            href={`/blogs/${encodeURIComponent(blog.title.toLowerCase().replace(/\s+/g, "-"))}`}
+                            href={`/blogs/${blogSlug(blog.title)}`}
                           >
                             <button className="absolute right-4 bottom-1 translate-y-1/2 bg-dimondra-teal hover:bg-dimondra-tealDark text-dimondra-white rounded-lg p-2">
                               <MoveUpRight />

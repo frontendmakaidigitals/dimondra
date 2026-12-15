@@ -68,7 +68,7 @@ const Choose = () => {
 
               <Image
                 src={`/choose${index + 1}.webp`}
-                alt=""
+                alt={item.title}
                 fill
                 sizes="(max-width: 1024px) 100vw, 33vw"
                 className="object-cover"

@@ -155,7 +155,7 @@ const Page = () => {
         />
         <div className="container  tracking-tighter h-full flex flex-col items-start justify-end py-16 relative z-10 text-dimondra-white">
           <SplitText
-            as="h2"
+            as="h1"
             delay={1}
             className="text-4xl lg:text-5xl font-dmSans tracking-tight leading-[3rem] lg:leading-[3.5rem] max-w-2xl font-[600]"
           >
@@ -183,11 +183,11 @@ const Page = () => {
       />
       <div className="container ">
         <div className="max-w-3xl mx-auto">
-          <h1 className="text-5xl  text-center font-[600] text-dimondra-black">
+          <h2 className="text-5xl  text-center font-[600] text-dimondra-black">
             Typical Employee Journey in our Outsourced HR Services
-          </h1>
+          </h2>
         </div>
-        <img src={"/services/process.webp"} alt={""} className="w-full" />
+        <img src={"/services/process.webp"} alt="Typical Employee Journey in our Outsourced HR Services" className="w-full" />
       </div>
 
       <Process

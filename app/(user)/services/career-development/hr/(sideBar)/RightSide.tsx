@@ -178,9 +178,9 @@ const RightSide = ({
   return (
     <aside className="bg-teal-800 w-full lg:sticky left-0 top-20  border-r rounded-md border-gray-200 p-6 space-y-6">
       <nav className="text-dimondra-white text-sm ">
-        <h1 className="text-xl font-dmSans font-[700] tracking-tight">
+        <h2 className="text-xl font-dmSans font-[700] tracking-tight">
           HRCI Certification Preparation Course Package
-        </h1>
+        </h2>
         <p className="font-[600] font-quicksand pb-4 mt-1">
           Prepare to earn your globally recognized HRCI certification with our
           comprehensive, instructor-led training designed to set you up for

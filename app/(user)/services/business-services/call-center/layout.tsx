@@ -1,10 +1,12 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 // This is the layout for the contact page
-export const metadata = {
-  alternates: { canonical: "/services/business-services/call-center" },
-  title: " Call Center & Customer Support Solutions | Dimondra",
+export const metadata: Metadata = pageMetadata({
+  title: "Call Center & Customer Support Solutions | Dimondra",
   description:
-    " Enhance customer service with Dimondra’s Call Center Support, offering professional inbound, outbound, and multilingual solutions across the UAE.",
-};
+    "Enhance customer service with Dimondra’s Call Center Support, offering professional inbound, outbound, and multilingual solutions across the UAE.",
+  path: "/services/business-services/call-center",
+});
 
 import { ReactNode } from "react";
 

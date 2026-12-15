@@ -193,7 +193,7 @@ const Page = () => {
         <div className=" relative  z-[3] w-full h-full">
           <div className="container tracking-tighter h-full flex flex-col items-start justify-center py-16 relative z-10 text-dimondra-white">
             <SplitText
-              as="h2"
+              as="h1"
               delay={1}
               className="text-3xl lg:text-5xl lg:leading-[3.5rem] max-w-2xl font-[600]"
             >

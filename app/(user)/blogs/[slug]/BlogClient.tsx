@@ -14,7 +14,7 @@ import Link from "next/link";
 import { Popover, PopoverTrigger, PopoverContent } from "@heroui/popover";
 import { usePathname } from "next/navigation";
 import Blogs from "../../(homepage)/Blogs";
-import { Editor } from "@/components/blocks/editor-00/editor";
+import { LexicalContent } from "@/components/blocks/editor-00/lexical-content";
 import { Divider } from "@heroui/divider";
 export default function BlogClient({ blog }: { blog: any }) {
   const pathname = usePathname();
@@ -55,7 +55,7 @@ export default function BlogClient({ blog }: { blog: any }) {
             {blog.createdAt ? <>{blog.createdAt}</> : null}
           </li>
           <li className="py-2 sm:py-0 pl-0 sm:pl-3 hidden lg:block">
-            {blog?.content ? calculateReadTime(blog?.content) : null}
+            {blog?.plainText ? calculateReadTime(blog.plainText) : null}
           </li>
         </ul>
 
@@ -73,12 +73,12 @@ export default function BlogClient({ blog }: { blog: any }) {
             <PopoverContent className="!w-52 bg-white/70 backdrop-filter backdrop-blur-lg">
               <div className=" py-1 !w-full">
                 <button className="w-full  hover:bg-slate-200 mb-1 justify-start p-2 flex text-slate-700 items-center gap-2 rounded-lg ">
-                  <img src={"/whatsapp.png"} className="w-6" alt={""} />
+                  <img src={"/whatsapp.png"} className="w-6" alt="Share on WhatsApp" />
                   <span className="!text-[.8rem]">Follow on Whatsapp</span>
                 </button>
                 <Divider />
                 <button className="w-full  mt-1 hover:bg-slate-200 justify-start p-2 flex text-slate-700 items-center gap-2 rounded-lg ">
-                  <img src={"/telegram.png"} className="w-6" alt={""} />
+                  <img src={"/telegram.png"} className="w-6" alt="Share on Telegram" />
                   <span className="!text-[.8rem]">Follow on Telegram</span>
                 </button>
               </div>
@@ -213,17 +213,7 @@ export default function BlogClient({ blog }: { blog: any }) {
       </div>
       <div className="max-w-3xl mx-auto ">
         <div className="mt-8">
-          {blog?.content ? (
-            <Editor
-              editorSerializedState={
-                typeof blog.content === "string"
-                  ? JSON.parse(blog.content)
-                  : null
-              }
-              readOnly
-              blogPage={true}
-            />
-          ) : null}
+          <LexicalContent content={blog?.content} />
         </div>
       </div>
       <Blogs />

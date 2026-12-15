@@ -194,9 +194,9 @@ const Pricing = ({ packages }: { packages: SubscriptionCardProps[] }) => {
     <section className="py-12 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/5 bg-dimondra-teal/20 blur-3xl size-[300px] rounded-full" />
       <div className="absolute top-0 left-1/2 -translate-x-1/5 bg-dimondra-tealDark/20 blur-3xl size-[300px] rounded-full" />
-      <h1 className="max-w-4xl relative z-10 mb-9 mx-auto text-center font-[600] text-6xl font-sans text-dimondra-black">
+      <h2 className="max-w-4xl relative z-10 mb-9 mx-auto text-center font-[600] text-6xl font-sans text-dimondra-black">
         Transparent Pricing
-      </h1>
+      </h2>
       <div className="grid relative z-10 container grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 ">
         {packages.map((item, idx) => (
           <motion.div

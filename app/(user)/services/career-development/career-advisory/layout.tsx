@@ -1,10 +1,12 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/config/metadata";
 // This is the layout for the contact page
-export const metadata = {
-  alternates: { canonical: "/services/career-development/career-advisory" },
-  title: " Career Advisory & Professional Development | Dimondra",
+export const metadata: Metadata = pageMetadata({
+  title: "Career Advisory & Professional Development | Dimondra",
   description:
-    " Get expert Career Advisory services with Dimondra—personalized guidance, CV support, and interview coaching to help you reach your goals.",
-};
+    "Get expert Career Advisory services with Dimondra—personalized guidance, CV support, and interview coaching to help you reach your goals.",
+  path: "/services/career-development/career-advisory",
+});
 
 import { ReactNode } from "react";
 

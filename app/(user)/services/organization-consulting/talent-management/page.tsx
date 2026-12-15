@@ -154,7 +154,7 @@ const Page = () => {
         <div className="w-full h-full object-cover absolute inset-0">
           <img
             src={"/services/talent-management.jpg"}
-            alt={""}
+            alt="Talent Management Consulting"
             className="w-full h-full object-cover"
           />
         </div>
