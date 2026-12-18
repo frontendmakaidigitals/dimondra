@@ -2,18 +2,17 @@
 
 import { useState, type FormEvent } from "react";
 import { addDoc, collection } from "firebase/firestore";
+
 import { db } from "@/config/firebase";
 
 const services = [
-  "HR Management",
-  "Recruitment & Staffing",
-  "Offshore Staffing",
-  "Employer of Record (EOR)",
-  "IT & Digital Solutions",
-  "Call Center Services",
-  "Payroll & Accounting",
-  "Legal & Compliance",
-  "Something else",
+  "Mainland Company Setup",
+  "Free Zone Company Setup",
+  "Offshore Company Setup",
+  "Trade Licence Renewal",
+  "Visas & PRO Services",
+  "Corporate Bank Account",
+  "Not sure yet, please advise",
 ];
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -45,6 +44,7 @@ const LeadForm = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...lead, createdAt: new Date() }),
       });
+
       if (!resp.ok) throw new Error("Failed to send");
 
       await addDoc(collection(db, "contact"), {
@@ -63,28 +63,28 @@ const LeadForm = () => {
     <form className="form-card" onSubmit={handleSubmit}>
       <h3>Book A Free Consultation</h3>
       <div className="fsub">
-        Tell us what you need and an advisor will reach out within one business
-        day.
+        Tell us about your business and an advisor will reach out within one
+        business day.
       </div>
       <div className="field-row">
         <div className="field">
           <label htmlFor="bs-name">Full name</label>
           <input
+            required
             id="bs-name"
             name="name"
-            type="text"
             placeholder="Type full name"
-            required
+            type="text"
           />
         </div>
         <div className="field">
           <label htmlFor="bs-email">Email address</label>
           <input
+            required
             id="bs-email"
             name="email"
-            type="email"
             placeholder="Email address"
-            required
+            type="email"
           />
         </div>
       </div>
@@ -92,16 +92,16 @@ const LeadForm = () => {
         <div className="field">
           <label htmlFor="bs-phone">Phone number</label>
           <input
+            required
             id="bs-phone"
             name="phone"
-            type="tel"
             placeholder="Phone number"
-            required
+            type="tel"
           />
         </div>
         <div className="field">
           <label htmlFor="bs-service">Service required</label>
-          <select id="bs-service" name="service" defaultValue={services[0]}>
+          <select defaultValue={services[0]} id="bs-service" name="service">
             {services.map((s) => (
               <option key={s}>{s}</option>
             ))}
@@ -113,13 +113,13 @@ const LeadForm = () => {
         <textarea
           id="bs-message"
           name="message"
-          placeholder="Type your message here..."
+          placeholder="Your business activity, preferred emirate, number of visas..."
         />
       </div>
       <button
         className="btn btn-gold"
-        type="submit"
         disabled={status === "sending"}
+        type="submit"
       >
         {status === "sending" ? "Sending..." : "Send Message"}
       </button>

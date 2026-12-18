@@ -1,11 +1,6 @@
-
 "use client";
 
-import {
-  useRef,
-  type ReactNode,
-  type ElementType,
-} from "react";
+import { useRef, type ReactNode, type ElementType } from "react";
 
 import { useSplitText } from "@/app/hooks/useSplitTExt";
 

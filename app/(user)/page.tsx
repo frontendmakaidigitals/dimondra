@@ -2,6 +2,7 @@ import { pageMetadata } from "@/config/metadata";
 import type { Metadata } from "next";
 import HeroSection from "./(homepage)/HeroSection";
 import About from "./(homepage)/About";
+import BusinessSetup from "./(homepage)/BusinessSetup";
 import Choose from "./(homepage)/Choose";
 import HomeForm from "./(homepage)/HomeForm";
 
@@ -20,6 +21,7 @@ export default function Home() {
     <main>
       <HeroSection />
       <About />
+      <BusinessSetup />
       <ServiceRevamp />
       <Choose />
       <Sector />

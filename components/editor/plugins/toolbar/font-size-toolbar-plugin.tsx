@@ -28,8 +28,9 @@ export function FontSizeToolbarPlugin() {
       const value = $getSelectionStyleValueForProperty(
         selection,
         "font-size",
-        `${DEFAULT_FONT_SIZE}px`
+        `${DEFAULT_FONT_SIZE}px`,
       );
+
       setFontSize(parseInt(value) || DEFAULT_FONT_SIZE);
     }
   };
@@ -39,8 +40,10 @@ export function FontSizeToolbarPlugin() {
   const updateFontSize = useCallback(
     (newSize: number) => {
       const size = Math.min(Math.max(newSize, MIN_FONT_SIZE), MAX_FONT_SIZE);
+
       activeEditor.update(() => {
         const selection = $getSelection();
+
         if (selection !== null) {
           $patchStyleText(selection, {
             [style]: `${size}px`,
@@ -49,38 +52,38 @@ export function FontSizeToolbarPlugin() {
       });
       setFontSize(size);
     },
-    [activeEditor, style]
+    [activeEditor, style],
   );
 
   return (
     <div className="flex items-center gap-1">
       <div className="flex items-center gap-1">
         <Button
+          className="!h-8 !w-8"
+          disabled={fontSize <= MIN_FONT_SIZE}
+          size="icon"
           type="button"
           variant="outline"
-          size="icon"
-          className="!h-8 !w-8"
           onClick={() => updateFontSize(fontSize - 1)}
-          disabled={fontSize <= MIN_FONT_SIZE}
         >
           <Minus className="size-3" />
         </Button>
         <Input
+          className="!h-8 w-12 text-center"
+          max={MAX_FONT_SIZE}
+          min={MIN_FONT_SIZE}
           value={fontSize}
           onChange={(e) =>
             updateFontSize(parseInt(e.target.value) || DEFAULT_FONT_SIZE)
           }
-          className="!h-8 w-12 text-center"
-          min={MIN_FONT_SIZE}
-          max={MAX_FONT_SIZE}
         />
         <Button
+          className="!h-8 !w-8"
+          disabled={fontSize >= MAX_FONT_SIZE}
+          size="icon"
           type="button"
           variant="outline"
-          size="icon"
-          className="!h-8 !w-8"
           onClick={() => updateFontSize(fontSize + 1)}
-          disabled={fontSize >= MAX_FONT_SIZE}
         >
           <Plus className="size-3" />
         </Button>

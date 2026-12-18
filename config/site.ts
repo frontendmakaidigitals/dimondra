@@ -110,6 +110,10 @@ export const siteConfig = {
           label: "Business Services",
           submenu: [
             {
+              label: "Business Formation",
+              link: "/services/business-services/business-formation",
+            },
+            {
               label: "Call Center Support",
               link: "/services/business-services/call-center",
             },
@@ -120,10 +124,6 @@ export const siteConfig = {
             {
               label: "IT Support",
               link: "/services/business-services/it-support",
-            },
-            {
-              label: "Digital Services",
-              link: "/services/business-services/digital-marketing",
             },
           ],
         },

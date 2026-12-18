@@ -19,10 +19,10 @@ const FaqTabs = ({ groups }: { groups: FaqGroup[] }) => {
         {groups.map((g) => (
           <button
             key={g.name}
-            type="button"
-            role="tab"
             aria-selected={active === g.name}
             className={`faq-tab${active === g.name ? " active" : ""}`}
+            role="tab"
+            type="button"
             onClick={() => {
               setActive(g.name);
               setOpen(null);
@@ -44,9 +44,9 @@ const FaqTabs = ({ groups }: { groups: FaqGroup[] }) => {
                   className={`faq-item${isOpen ? " open" : ""}`}
                 >
                   <button
-                    type="button"
-                    className="faq-q"
                     aria-expanded={isOpen}
+                    className="faq-q"
+                    type="button"
                     onClick={() => setOpen(isOpen ? null : item.q)}
                   >
                     {item.q}

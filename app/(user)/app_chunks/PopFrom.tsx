@@ -4,12 +4,13 @@ import { Input } from "@heroui/input";
 import { Textarea } from "@heroui/input";
 import { ArrowRight, X } from "lucide-react";
 import { Select, SelectItem } from "@heroui/react";
-import { PhoneInput } from "../app_chunks/phone-input";
 import { getFirestore, collection, addDoc } from "firebase/firestore";
 import { motion } from "motion/react";
 import { AnimatePresence } from "framer-motion";
 import { Spinner } from "@heroui/spinner";
 import { addToast } from "@heroui/toast";
+
+import { PhoneInput } from "../app_chunks/phone-input";
 const servicesList = [
   { key: "Staffing Solution", value: "Staffing Solution" },
   { key: "HR Operations", value: "HR Operations" },
@@ -30,12 +31,18 @@ const servicesList = [
   { key: "Digital Services", value: "Digital Services" },
 ];
 
+const labelClass = "block text-sm font-[500] text-dimondra-black";
+const fieldClass = { inputWrapper: ["bg-slate-100"] };
+
 const PopForm = ({
   isOpen,
   setIsOpen,
+  services = servicesList,
 }: {
   isOpen: boolean;
   setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  /** Subject options; defaults to the full service list. */
+  services?: { key: string; value: string }[];
 }) => {
   const [loading, setLoading] = useState(false);
 
@@ -46,6 +53,7 @@ const PopForm = ({
     message: "",
     subject: "",
   });
+
   interface formData {
     name: string;
     email: string;
@@ -56,13 +64,15 @@ const PopForm = ({
   const [phoneError, setPhoneError] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
-    setLoading(true);
     e.preventDefault();
     if (!formData.phone.contact) {
       setPhoneError(true);
+
       return;
     }
+    setLoading(true);
     const data = new FormData();
+
     data.append("name", formData.name);
     data.append("email", formData.email);
     data.append("countryCode", formData.phone.country);
@@ -83,7 +93,8 @@ const PopForm = ({
         subject: formData.subject,
         createdAt: new Date(),
       });
-      const resp = await fetch("/api/email", {
+
+      await fetch("/api/email", {
         method: "POST",
         body: JSON.stringify({
           name: formData.name,
@@ -98,10 +109,12 @@ const PopForm = ({
           "Content-Type": "application/json",
         },
       });
+
       setLoading(false);
       setIsOpen(false);
       addToast({ title: "Form Sucessfully submitted", color: "success" });
     } catch (err) {
+      // eslint-disable-next-line no-console -- keep real errors visible in the logs
       console.error("Upload failed:", err);
       addToast({ title: "Something went wrong", color: "danger" });
       setLoading(false);
@@ -117,6 +130,7 @@ const PopForm = ({
     } else {
       document.body.style.overflow = "";
     }
+
     return () => {
       document.body.style.overflow = "";
     };
@@ -129,83 +143,88 @@ const PopForm = ({
       {isOpen ? (
         <motion.div className=" z-[999] overflow-auto fixed inset-0 w-screen h-screen flex justify-center items-center bg-slate-900/70 ">
           <motion.div
-            initial={{ opacity: 0, scale: 0.7, y: 100 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
+            aria-labelledby="popform-title"
+            aria-modal="true"
+            className="w-[calc(100%-2rem)] max-w-[820px] max-h-[calc(100dvh-2rem)] overflow-auto bg-dimondra-white grid grid-cols-1 lg:grid-cols-[300px_1fr] rounded-xl relative"
             exit={{ opacity: 0, scale: 0.4, y: 100 }}
+            initial={{ opacity: 0, scale: 0.7, y: 100 }}
+            role="dialog"
             transition={{ ease: [[0.165, 0.84, 0.44, 1]], duration: 0.6 }}
-            className="container w-full overflow-auto !p-0 grid grid-cols-1 lg:grid-cols-2 rounded-xl relative"
           >
             <button
+              aria-label="Close"
+              className="bg-slate-100 hover:bg-red-500 hover:text-dimondra-white transition-colors duration-250 absolute z-10 p-2 cursor-pointer right-3 top-3 rounded-full"
+              type="button"
               onClick={() => setIsOpen(false)}
-              className="bg-slate-50 hover:bg-red-500 transition-colors duration-250  absolute p-1 cursor-pointer right-0 top-0 rounded-tr-lg"
             >
-              <X className="  " />
+              <X className="size-5" />
             </button>
-            <img
-              alt="Book a consultation with Dimondra"
-              src={"/services/facilityhero.webp"}
-              className="w-full hidden lg:block h-full object-cover"
-            />
+            <div className="relative hidden lg:block">
+              <img
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover"
+                src="/services/consultation2.webp"
+              />
+            </div>
 
-            <div ref={wrapperRef} className="bg-dimondra-white p-5">
-              <h2 className="text-4xl font-dmSans tracking-tighter font-[600] text-dimondra-black mt-3">
+            <div ref={wrapperRef} className="p-5 lg:p-6">
+              <h2
+                className="text-2xl font-dmSans tracking-tight font-[600] text-dimondra-black pr-10"
+                id="popform-title"
+              >
                 Get in Touch with Us
               </h2>
+              <p className="text-sm text-slate-500 mt-1 pr-10">
+                Share a few details and our team will contact you.
+              </p>
 
-              <div className=" mt-5 overflow-auto">
-                <form onSubmit={(e) => handleSubmit(e)} className=" ">
-                  <div className="mt-5">
-                    <label className="text-dimondra-black font-[500]">
-                      Name{" "}
+              <div className="mt-4">
+                <form onSubmit={(e) => handleSubmit(e)}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label className={labelClass} htmlFor="popform-name">
+                      Name
                       <Input
                         isRequired
+                        autoComplete="name"
+                        className="w-full mt-1"
+                        classNames={fieldClass}
+                        id="popform-name"
+                        name="name"
+                        placeholder="Your full name"
+                        size="md"
+                        value={formData.name}
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
-                        value={formData.name}
-                        className="w-full mt-[.4rem]"
-                        placeholder="Full name"
-                        name="name"
-                        classNames={{
-                          inputWrapper: ["bg-slate-100 ", ""],
-                          input: [""],
-                        }}
-                        size={"lg"}
                       />
                     </label>
-                  </div>
-                  <div className="mt-5">
-                    <label className="text-dimondra-black font-[500]">
-                      Email{" "}
+                    <label className={labelClass} htmlFor="popform-email">
+                      Email
                       <Input
+                        isRequired
+                        autoComplete="email"
+                        className="w-full mt-1"
+                        classNames={fieldClass}
+                        id="popform-email"
+                        name="email"
+                        placeholder="you@example.com"
+                        size="md"
+                        type="email"
+                        value={formData.email}
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        value={formData.email}
-                        classNames={{
-                          inputWrapper: ["bg-slate-100"],
-                          input: ["py-2"],
-                        }}
-                        isRequired
-                        className="w-full mt-[.4rem]"
-                        placeholder="name@company.com"
-                        type="email"
-                        name="email"
-                        size={"lg"}
                       />
                     </label>
-                  </div>
-                  <div className="mt-5">
-                    <label
-                      htmlFor="tempInput"
-                      className="text-dimondra-black font-[500]"
-                    >
+                    <label className={labelClass} htmlFor="tempInput">
                       Phone
                       <input className="hidden" id="tempInput" />
                       <PhoneInput
+                        className="mt-1 [&_input]:h-10 [&_button]:h-10"
                         phoneError={phoneError}
-                        placeholder="50 123 4567"
-                        className="mt-[.4rem]"
+                        placeholder="Phone number"
+                        value={formData.phone.contact}
                         onChange={(e) => {
                           setFormData((prev) => ({
                             ...prev,
@@ -227,80 +246,73 @@ const PopForm = ({
                             }));
                           }
                         }}
-                        value={formData.phone.contact}
                       />
                       {phoneError ? (
                         <span className="text-xs pl-1 text-danger">
                           Please fill this field
                         </span>
-                      ) : (
-                        ""
-                      )}
+                      ) : null}
                     </label>
-                  </div>
-
-                  <div className="">
+                    <div className={labelClass}>
+                      Subject
+                      <Select
+                        aria-label="Subject"
+                        className="mt-1"
+                        classNames={{ trigger: ["bg-slate-100"] }}
+                        color="default"
+                        placeholder="Select a subject"
+                        selectedKeys={
+                          formData.subject ? [formData.subject] : []
+                        }
+                        size="md"
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            subject: e.target.value,
+                          })
+                        }
+                      >
+                        {services.map((service) => (
+                          <SelectItem key={service.key}>
+                            {service.value}
+                          </SelectItem>
+                        ))}
+                      </Select>
+                    </div>
                     <label
-                      htmlFor="subject"
-                      className="text-dimondra-white font-rubik font-[500] text-lg"
+                      className={`${labelClass} sm:col-span-2`}
+                      htmlFor="popform-message"
                     >
-                      Subject{" "}
-                      <div>
-                        <Select
-                          id="subject"
-                          className="mt-[.4rem]"
-                          size="lg"
-                          label=""
-                          color="default"
-                          placeholder="Select a subject"
-                          selectedKeys={[formData.subject]} // optional: keeps selection in sync
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              subject: e.target.value,
-                            })
-                          }
-                        >
-                          {servicesList.map((service) => (
-                            <SelectItem key={service.key}>
-                              {service.value}
-                            </SelectItem>
-                          ))}
-                        </Select>
-                      </div>
-                    </label>
-                  </div>
-                  <div className="mt-5">
-                    <label className="text-dimondra-black font-[500]">
-                      Message{" "}
+                      Message
                       <Textarea
+                        isRequired
+                        className="w-full mt-1"
+                        classNames={fieldClass}
+                        id="popform-message"
+                        maxRows={6}
+                        minRows={2}
+                        name="message"
+                        placeholder="How can we help?"
+                        size="md"
+                        value={formData.message}
                         onChange={(e) =>
                           setFormData({ ...formData, message: e.target.value })
                         }
-                        value={formData.message}
-                        className="w-full mt-[.4rem]"
-                        maxRows={13}
-                        minRows={3}
-                        placeholder="How can we help?"
-                        isRequired
-                        name="message"
-                        size={"lg"}
-                        classNames={{ inputWrapper: ["bg-slate-100 ", ""] }}
                       />
                     </label>
                   </div>
                   <AnimatePresence mode="wait">
                     <button
-                      type="submit"
+                      className="mt-4 flex items-center rounded-full group pl-1 pr-5 py-1 text-dimondra-black hover:bg-dimondra-teal hover:border-slate-300/0 transition-all duration-300 border border-dimondra-gray"
                       disabled={loading}
-                      className="mt-7 flex items-center rounded-full group pl-1 pr-5 py-1 text-dimondra-black hover:bg-dimondra-teal hover:border-slate-300/0 transition-all duration-300 border border-dimondra-gray"
+                      type="submit"
                     >
-                      <motion.span className=" size-11 flex justify-center items-center  mr-3 bg-black group-hover:bg-white  text-dimondra-white rounded-full">
+                      <motion.span className="size-9 flex justify-center items-center  mr-3 bg-black group-hover:bg-white  text-dimondra-white rounded-full">
                         {!loading ? (
                           <motion.span
                             key="arrow"
-                            initial={{ rotate: 0 }}
                             exit={{ rotate: 180 }}
+                            initial={{ rotate: 0 }}
                             transition={{ duration: 1.2, ease: "easeInOut" }}
                           >
                             <ArrowRight className="group-hover:-rotate-45 transition-all group-hover:text-dimondra-black duration-300" />
@@ -308,14 +320,14 @@ const PopForm = ({
                         ) : (
                           <motion.span
                             key="spinner"
-                            initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
+                            initial={{ opacity: 0 }}
                             transition={{ delay: 0.4, duration: 0.3 }}
                           >
                             <Spinner
                               color="default"
-                              variant="gradient"
                               size="sm"
+                              variant="gradient"
                             />
                           </motion.span>
                         )}

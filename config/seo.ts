@@ -181,6 +181,30 @@ export const PAGES: SeoPage[] = [
     priority: 0.7,
     changeFrequency: "monthly",
   },
+  {
+    path: "/services/business-services/business-formation",
+    name: "Business Formation",
+    priority: 0.8,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "/services/business-services/guides/mainland-vs-free-zone-vs-offshore",
+    name: "Mainland vs Free Zone vs Offshore",
+    priority: 0.6,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "/services/business-services/guides/business-setup-cost-uae",
+    name: "Business Setup Cost in the UAE",
+    priority: 0.6,
+    changeFrequency: "monthly",
+  },
+  {
+    path: "/services/business-services/guides/documents-to-open-a-company-uae",
+    name: "Documents to Open a Company in the UAE",
+    priority: 0.6,
+    changeFrequency: "monthly",
+  },
 
   // Locations
   {

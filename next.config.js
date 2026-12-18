@@ -6,6 +6,16 @@ const nextConfig = {
       "lh3.googleusercontent.com",
     ], // Add allowed image domains here
   },
+  async redirects() {
+    return [
+      {
+        // The business formation page used to live at /tmp.
+        source: "/services/business-services/tmp",
+        destination: "/services/business-services/business-formation",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

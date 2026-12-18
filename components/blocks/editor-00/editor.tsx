@@ -7,7 +7,6 @@ import {
   LexicalComposer,
 } from "@lexical/react/LexicalComposer";
 import { HistoryPlugin } from "@lexical/react/LexicalHistoryPlugin";
-import { HistoryToolbarPlugin } from "@/components/editor/plugins/toolbar/history-toolbar-plugin";
 import { EditorState, SerializedEditorState } from "lexical";
 import { ClearEditorPlugin } from "@lexical/react/LexicalClearEditorPlugin";
 import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin";
@@ -16,6 +15,8 @@ import { ListPlugin } from "@lexical/react/LexicalListPlugin";
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { ParagraphNode, TextNode } from "lexical";
+
+import { HistoryToolbarPlugin } from "@/components/editor/plugins/toolbar/history-toolbar-plugin";
 import { ElementFormatToolbarPlugin } from "@/components/editor/plugins/toolbar/element-format-toolbar-plugin";
 import { ContentEditable } from "@/components/editor/editor-ui/content-editable";
 import { BlockFormatDropDown } from "@/components/editor/plugins/toolbar/block-format-toolbar-plugin";
@@ -33,7 +34,6 @@ import { FontBackgroundToolbarPlugin } from "@/components/editor/plugins/toolbar
 import { FontFamilyToolbarPlugin } from "@/components/editor/plugins/toolbar/font-family-toolbar-plugin";
 import { FontFormatToolbarPlugin } from "@/components/editor/plugins/toolbar/font-format-toolbar-plugin";
 import { FontSizeToolbarPlugin } from "@/components/editor/plugins/toolbar/font-size-toolbar-plugin";
-
 import { ActionsPlugin } from "@/components/editor/plugins/actions/actions-plugin";
 import { ClearEditorActionPlugin } from "@/components/editor/plugins/actions/clear-editor-plugin";
 import { CounterCharacterPlugin } from "@/components/editor/plugins/actions/counter-character-plugin";
@@ -50,6 +50,7 @@ const editorConfig: InitialConfigType = {
     ListItemNode,
   ],
   onError: (error: Error) => {
+    // eslint-disable-next-line no-console -- keep real errors visible in the logs
     console.error(error);
   },
 };
@@ -89,10 +90,10 @@ export function Editor({
       >
         <TooltipProvider>
           <Plugins
+            blogPage={blogPage}
+            clampLines={clampLines}
             readOnly={readOnly}
             serialized={editorSerializedState}
-            clampLines={clampLines}
-            blogPage={blogPage}
             text={text}
           />
           <OnChangePlugin
@@ -128,7 +129,7 @@ export function Plugins({
       {/* toolbar plugins */}
       {!readOnly && (
         <ToolbarPlugin>
-          {({ blockType }) => (
+          {() => (
             <div className="vertical-align-middle sticky top-0 z-10 flex gap-2 overflow-auto border-b p-1">
               <HistoryToolbarPlugin />
               <BlockFormatDropDown>
@@ -161,27 +162,27 @@ export function Plugins({
           </div>
         ) : blogPage ? (
           <RichTextPlugin
+            ErrorBoundary={LexicalErrorBoundary}
             contentEditable={
               <ContentEditable
-                placeholder={placeholder}
                 className={`ContentEditable__root relative block ${
                   readOnly ? "" : "h-72 min-h-96 overflow-auto px-8 py-4"
                 } focus:outline-none`}
+                placeholder={placeholder}
               />
             }
-            ErrorBoundary={LexicalErrorBoundary}
           />
         ) : (
           <RichTextPlugin
+            ErrorBoundary={LexicalErrorBoundary}
             contentEditable={
               <ContentEditable
-                placeholder={placeholder}
                 className={`ContentEditable__root relative block ${
                   readOnly ? "" : "h-72 min-h-96 overflow-auto px-8 py-4"
                 } focus:outline-none`}
+                placeholder={placeholder}
               />
             }
-            ErrorBoundary={LexicalErrorBoundary}
           />
         )}
         <ListPlugin />
@@ -213,19 +214,21 @@ export function Plugins({
 }
 // Render plain text for preview
 function renderPlainTextFromEditorState(
-  serialized: SerializedEditorState | undefined
+  serialized: SerializedEditorState | undefined,
 ) {
   if (!serialized) return "";
   try {
     const root = serialized.root;
+
     if (!root || !root.children) return "";
+
     return root.children
       .map(
         (node: any) =>
-          node.children?.map((child: any) => child.text).join(" ") ?? ""
+          node.children?.map((child: any) => child.text).join(" ") ?? "",
       )
       .join(" ");
-  } catch (e) {
+  } catch {
     return "";
   }
 }
