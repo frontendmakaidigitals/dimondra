@@ -84,7 +84,7 @@ const services = [
 
 const ServiceRevamp = () => {
   return (
-    <section className="my-20">
+    <section className="my-20 overflow-x-clip">
       <ServiceConsultation>
         <div className="container serviceTrigger mx-auto px-4">
           <p className="text-center text-sm text-gray-500">

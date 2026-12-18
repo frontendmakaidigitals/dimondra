@@ -2,6 +2,9 @@ import { collection, getDocs } from "firebase/firestore";
 
 import { db } from "@/config/firebase";
 import { blogSlug } from "@/config/seo";
+import { blogPlainText } from "@/lib/blog-text";
+
+export { blogPlainText };
 
 /** A blog post as plain, serialisable data (safe to pass to client components). */
 export type BlogPost = {
@@ -58,25 +61,6 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
 }
 
 /** Plain text of a Lexical editor state, for excerpts and meta descriptions. */
-export function blogPlainText(content: string): string {
-  try {
-    const state = JSON.parse(content);
-    const out: string[] = [];
-    const walk = (node: any) => {
-      if (typeof node?.text === "string") out.push(node.text);
-      if (node?.type === "linebreak") out.push(" ");
-      (node?.children ?? []).forEach(walk);
-      if (["paragraph", "heading", "quote", "listitem"].includes(node?.type))
-        out.push(" ");
-    };
-    walk(state.root);
-
-    return out.join("").replace(/\s+/g, " ").trim();
-  } catch {
-    return "";
-  }
-}
-
 /** Cut text at a word boundary so it fits `max` characters. */
 export function clampText(text: string, max: number, ellipsis = true): string {
   const clean = text.replace(/\s+/g, " ").trim();

@@ -164,7 +164,7 @@ const PopForm = ({
                         }
                         value={formData.name}
                         className="w-full mt-[.4rem]"
-                        placeholder="John wick"
+                        placeholder="Full name"
                         name="name"
                         classNames={{
                           inputWrapper: ["bg-slate-100 ", ""],
@@ -188,7 +188,7 @@ const PopForm = ({
                         }}
                         isRequired
                         className="w-full mt-[.4rem]"
-                        placeholder="junior@heroui.com"
+                        placeholder="name@company.com"
                         type="email"
                         name="email"
                         size={"lg"}
@@ -204,7 +204,7 @@ const PopForm = ({
                       <input className="hidden" id="tempInput" />
                       <PhoneInput
                         phoneError={phoneError}
-                        placeholder="+123 456 789"
+                        placeholder="50 123 4567"
                         className="mt-[.4rem]"
                         onChange={(e) => {
                           setFormData((prev) => ({
@@ -281,7 +281,7 @@ const PopForm = ({
                         className="w-full mt-[.4rem]"
                         maxRows={13}
                         minRows={3}
-                        placeholder="Enter your description"
+                        placeholder="How can we help?"
                         isRequired
                         name="message"
                         size={"lg"}

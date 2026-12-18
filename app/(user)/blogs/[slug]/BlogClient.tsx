@@ -1,10 +1,10 @@
 // app/blog/[slug]/BlogClient.tsx
 "use client";
+import { optimizedImage } from "@/lib/image-url";
 import {
   User,
   Facebook,
   Twitter,
-  Instagram,
   Linkedin,
   Calendar,
   Forward,
@@ -72,74 +72,69 @@ export default function BlogClient({ blog }: { blog: any }) {
             </PopoverTrigger>
             <PopoverContent className="!w-52 bg-white/70 backdrop-filter backdrop-blur-lg">
               <div className=" py-1 !w-full">
-                <button className="w-full  hover:bg-slate-200 mb-1 justify-start p-2 flex text-slate-700 items-center gap-2 rounded-lg ">
-                  <img src={"/whatsapp.png"} className="w-6" alt="Share on WhatsApp" />
-                  <span className="!text-[.8rem]">Follow on Whatsapp</span>
-                </button>
-                <Divider />
-                <button className="w-full  mt-1 hover:bg-slate-200 justify-start p-2 flex text-slate-700 items-center gap-2 rounded-lg ">
-                  <img src={"/telegram.png"} className="w-6" alt="Share on Telegram" />
-                  <span className="!text-[.8rem]">Follow on Telegram</span>
-                </button>
+                {[
+                  { href: "https://www.linkedin.com/company/dimondra/", icon: "/linkedin.png", label: "Follow on LinkedIn" },
+                  { href: "https://www.instagram.com/dimondraco/", icon: "/icon/instagram.svg", label: "Follow on Instagram" },
+                  { href: "https://www.facebook.com/share/19RRBYggDZ/?mibextid=wwXIfr", icon: "/facebook.png", label: "Follow on Facebook" },
+                  { href: "https://wa.me/971562787553", icon: "/whatsapp.png", label: "Chat on WhatsApp" },
+                ].map((s) => (
+                  <a
+                    key={s.href}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full hover:bg-slate-200 mb-1 justify-start p-2 flex text-slate-700 items-center gap-2 rounded-lg"
+                  >
+                    <img src={s.icon} className="w-6" alt="" aria-hidden="true" />
+                    <span className="!text-[.8rem]">{s.label}</span>
+                  </a>
+                ))}
               </div>
             </PopoverContent>
           </Popover>
-          <ul className="grid grid-cols-5 lg:flex lg:flex-wrap lg:justify-center lg:items-center gap-1  ">
+          <ul className="grid grid-cols-4 lg:flex lg:flex-wrap lg:justify-center lg:items-center gap-1  ">
             <li className="w-full lg:w-auto">
-              <Link
+              <a
                 href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(blogTitle)}&url=${encodeURIComponent(blogURL)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full"
+                aria-label="Share on X"
+                title="Share on X"
+                className="w-full justify-center p-2 flex text-[#004D40] bg-teal-950/30 items-center gap-2  border border-slate-300  rounded-full "
               >
-                <button className="w-full justify-center p-2 flex text-[#004D40] bg-teal-950/30 items-center gap-2  border border-slate-300  rounded-full ">
-                  <Twitter />
-                </button>
-              </Link>
+                <Twitter aria-hidden="true" />
+              </a>
             </li>
 
             <li className="w-full lg:w-auto">
-              <Link
+              <a
                 href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(blogURL)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full"
+                aria-label="Share on Facebook"
+                title="Share on Facebook"
+                className="w-full justify-center p-2 flex text-[#004D40] bg-teal-950/30 items-center gap-2  border border-slate-300  rounded-full "
               >
-                <button className="w-full justify-center p-2 flex text-[#004D40] bg-teal-950/30 items-center gap-2  border border-slate-300  rounded-full ">
-                  <Facebook />
-                </button>
-              </Link>
+                <Facebook aria-hidden="true" />
+              </a>
             </li>
 
             <li className="w-full lg:w-auto">
-              <Link
-                href={`https://www.instagram.com/?url=${encodeURIComponent(blogURL)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full"
-              >
-                <button className="w-full justify-center p-2 flex text-[#004D40] bg-teal-950/30 items-center gap-2  border border-slate-300  rounded-full ">
-                  <Instagram />
-                </button>
-              </Link>
-            </li>
-
-            <li className="w-full lg:w-auto">
-              <Link
+              <a
                 href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(blogURL)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full"
+                aria-label="Share on LinkedIn"
+                title="Share on LinkedIn"
+                className="w-full justify-center p-2 flex text-[#004D40] bg-teal-950/30 items-center gap-2  border border-slate-300  rounded-full "
               >
-                <button className="w-full justify-center p-2 flex text-[#004D40] bg-teal-950/30 items-center gap-2  border border-slate-300  rounded-full ">
-                  <Linkedin />
-                </button>
-              </Link>
+                <Linkedin aria-hidden="true" />
+              </a>
             </li>
             <Popover placement="bottom">
               <PopoverTrigger className="">
-                <button className="flex text-sm bg-teal-950/20 font-[500] text-teal-900 p-2 rounded-full items-center gap-1">
-                  <Forward />
+                <button aria-label="More share options" className="flex text-sm bg-teal-950/20 font-[500] text-teal-900 p-2 rounded-full items-center gap-1">
+                  <Forward aria-hidden="true" />
                 </button>
               </PopoverTrigger>
               <PopoverContent className="!w-52 bg-white/70 backdrop-filter backdrop-blur-lg">
@@ -206,7 +201,7 @@ export default function BlogClient({ blog }: { blog: any }) {
 
       <div className="w-full h-[300px] lg:h-[580px] mt-12 rounded-xl overflow-hidden">
         <img
-          src={blog?.imageURL}
+          src={optimizedImage(blog?.imageURL, 1600)}
           alt={blog?.title}
           className="w-full h-full object-cover"
         />

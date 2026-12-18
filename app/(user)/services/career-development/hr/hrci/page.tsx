@@ -12,7 +12,7 @@ const Page = () => {
     <main>
       <ParallaxHero
         alt="HRCI HR certification preparation with Dimondra in Dubai"
-        src="https://images.unsplash.com/photo-1698047681452-08eba22d0c64?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        src="/images/stock/1698047681452-08eba22d0c64.webp"
         className="relative h-[80vh] overflow-hidden"
         imgClassName="w-full h-full object-cover object-top absolute inset-0 z-0"
       >

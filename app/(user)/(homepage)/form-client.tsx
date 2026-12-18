@@ -143,7 +143,7 @@ const HomeFormClient = () => {
                   }))
                 }
                 className="w-full mt-[.4rem]"
-                placeholder="John wick"
+                placeholder="Full name"
                 name="name"
                 classNames={{
                   inputWrapper: ["bg-dimondra-white"],
@@ -172,7 +172,7 @@ const HomeFormClient = () => {
                   }))
                 }
                 className="w-full mt-[.4rem]"
-                placeholder="junior@heroui.com"
+                placeholder="name@company.com"
                 name="email"
                 classNames={{
                   inputWrapper: ["bg-dimondra-white"],
@@ -198,7 +198,7 @@ const HomeFormClient = () => {
               />
               <PhoneInput
                 phoneError={phoneError}
-                placeholder="+123 456 789"
+                placeholder="50 123 4567"
                 className="mt-[.4rem] text-dimondra-black"
                 bgColor="bg-dimondra-white"
                 color="text-red-500"
@@ -283,7 +283,7 @@ const HomeFormClient = () => {
                 className="w-full mt-[.4rem]"
                 maxRows={13}
                 minRows={5}
-                placeholder="Enter your description"
+                placeholder="How can we help?"
                 name="message"
                 size="lg"
                 classNames={{

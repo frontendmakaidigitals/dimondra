@@ -46,6 +46,8 @@ const MobileMenu = ({ menu }: MenuProps) => {
     <>
       <motion.button
         onClick={() => setShowMenu(!showMenu)}
+        aria-label={showMenu ? "Close menu" : "Open menu"}
+        aria-expanded={showMenu}
         className={`text-3xl absolute top-5 right-5 z-20 ${isBlogPage ? "text-black" : ""}`}
       >
         {showMenu ? <X /> : <Ham />}

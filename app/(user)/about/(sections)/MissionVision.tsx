@@ -4,7 +4,7 @@ import CardReveal from "../client/card-reveal";
 
 const MissionVision = () => {
   return (
-    <section className="relative bg-gradient-to-b from-[10%] from-teal-800 to-[90%] to-[#EEF7FF] py-20 px-4 md:px-8">
+    <section className="relative overflow-x-clip bg-gradient-to-b from-[10%] from-teal-800 to-[90%] to-[#EEF7FF] py-20 px-4 md:px-8">
       <div className="max-w-6xl missionTrigger mx-auto">
         <div className="text-center mb-16">
           <SplitText

@@ -8,17 +8,17 @@ const HeroSection = () => {
       {/* Background images */}
       <div className="absolute inset-0 grid grid-cols-1 lg:grid-cols-3 gap-x-1">
         <img
-          src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2940"
+          src="/images/stock/1542744173-8e7e53415bb0.webp"
           alt="Business consultation"
           className="w-full h-full object-cover"
         />
         <img
-          src="https://images.unsplash.com/photo-1709715357479-591f9971fb05?q=80&w=2942"
+          src="/images/stock/1709715357479-591f9971fb05.webp"
           alt="Business collaboration"
           className="w-full h-full object-cover"
         />
         <img
-          src="https://images.unsplash.com/photo-1541726260-e6b6a6a08b27?q=80&w=2959"
+          src="/images/stock/1541726260-e6b6a6a08b27.webp"
           alt="Business workspace"
           className="w-full h-full object-cover"
         />
