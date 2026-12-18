@@ -55,7 +55,7 @@ const Page: React.FC = () => {
           </div>
           <img
             src={
-              "https://images.unsplash.com/photo-1640239699318-13d6d5230cc4?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+              "/images/stock/1640239699318-13d6d5230cc4.webp"
             }
             alt="United Arab Emirates at a Glance"
             className="w-full rounded-lg h-[300px] lg:h-[380px] shadow-orange-50/20 shadow-[0px_0px_15px_1px]"
@@ -175,7 +175,7 @@ const Page: React.FC = () => {
             </div>
             <img
               src={
-                "https://images.unsplash.com/photo-1589994965851-a8f479c573a9?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                "/images/stock/1589994965851-a8f479c573a9.webp"
               }
               alt="Employer of Record in the United Arab Emirates"
               className="w-full h-[330px] lg:h-[500px] order-1 lg:order-2 object-cover place-items-start"
@@ -208,7 +208,7 @@ const Page: React.FC = () => {
             </div>
             <img
               src={
-                "https://images.unsplash.com/photo-1483546416237-76fd26bbcdd1?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                "/images/stock/1483546416237-76fd26bbcdd1.webp"
               }
               alt="Employment Contracts in the United Arab Emirates"
               className="w-full h-[330px] lg:h-[400px] order-1 object-cover place-items-start"
@@ -271,7 +271,7 @@ const Page: React.FC = () => {
             </div>
             <img
               src={
-                "https://images.unsplash.com/photo-1664463760781-f159dfe3af30?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                "/images/stock/1664463760781-f159dfe3af30.webp"
               }
               alt="Payroll & Benefits in the United Arab Emirates"
               className="w-full h-[330px] lg:h-[400px] order-1 lg:order-2 object-cover place-items-start"
@@ -305,7 +305,7 @@ const Page: React.FC = () => {
             </div>
             <img
               src={
-                "https://images.unsplash.com/photo-1676151863834-b9b162faa8ab?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                "/services/bonus.webp"
               }
               alt="Leave and Time Off in the United Arab Emirates"
               className="w-full h-[330px] lg:h-[400px] order-1 object-cover place-items-start"
@@ -337,7 +337,7 @@ const Page: React.FC = () => {
             </div>
             <img
               src={
-                "https://images.unsplash.com/photo-1499290731724-12e120cfaef3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                "/images/stock/1499290731724-12e120cfaef3.webp"
               }
               alt="Employee Protections in the United Arab Emirates"
               className="w-full h-[330px] lg:h-[400px] order-1 lg:order-2 object-cover place-items-start"

@@ -152,7 +152,7 @@ const ContactForm = () => {
               }))
             }
             className="w-full mt-[.4rem]"
-            placeholder="John"
+            placeholder="First name"
             name="firstName"
             classNames={{
               inputWrapper: [
@@ -183,7 +183,7 @@ const ContactForm = () => {
               }))
             }
             className="w-full mt-[.4rem]"
-            placeholder="Wick"
+            placeholder="Last name"
             name="lastName"
             classNames={{
               inputWrapper: [
@@ -209,7 +209,7 @@ const ContactForm = () => {
           <PhoneInput
             bgColor="!border bg-dimondra-teal/5 border-dimondra-gray/30"
             phoneError={phoneError}
-            placeholder="+123 456 789"
+            placeholder="50 123 4567"
             className="mt-[.4rem]"
             onChange={(value) => {
               setFormData((prev) => ({
@@ -268,7 +268,7 @@ const ContactForm = () => {
               input: ["py-2"],
             }}
             className="w-full mt-[.4rem]"
-            placeholder="junior@heroui.com"
+            placeholder="name@company.com"
             name="email"
             size="lg"
           />
@@ -324,7 +324,7 @@ const ContactForm = () => {
             className="w-full mt-[.4rem]"
             maxRows={13}
             minRows={5}
-            placeholder="Enter your description"
+            placeholder="How can we help?"
             name="message"
             size="lg"
             classNames={{
@@ -339,7 +339,7 @@ const ContactForm = () => {
       {/* Terms */}
       <div className="col-span-2">
         <div className="flex items-center space-x-2">
-          <Checkbox id="terms" required />
+          <Checkbox id="terms" required aria-label="Accept terms and conditions" />
 
           <label
             htmlFor="terms"

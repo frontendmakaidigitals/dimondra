@@ -38,6 +38,7 @@ const HeroSection = () => {
           playsInline
           loop
           preload="metadata"
+          poster="/media/homepage/hero/heroPoster.webp"
           aria-hidden="true"
         >
           <source src="/media/homepage/hero/heroBg.mp4" type="video/mp4" />

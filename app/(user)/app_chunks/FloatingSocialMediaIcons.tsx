@@ -32,8 +32,9 @@ const FloatingSocialMediaIcons = () => {
 
   const [hoverId, setHoverId] = useState<number | null>(null);
 
+  // Hidden on phones and tablets, where it covered form fields; the footer has the same links.
   return (
-    <div className="fixed top-1/2 z-[40] flex flex-col -translate-y-1/2 right-0 lg:left-0 lg:right-auto">
+    <div className="fixed top-1/2 z-[40] hidden lg:flex flex-col -translate-y-1/2 left-0">
       {socialIcons.map(({ icon, color, name, link }, idx) => {
         const isHovered = hoverId === idx;
         return (
@@ -42,6 +43,7 @@ const FloatingSocialMediaIcons = () => {
             href={link}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={name === "email" ? "Email Dimondra" : `Dimondra on ${name.charAt(0).toUpperCase() + name.slice(1)}`}
             onMouseEnter={() => setHoverId(idx)}
             onMouseLeave={() => setHoverId(null)}
             className="no-underline"
@@ -56,7 +58,8 @@ const FloatingSocialMediaIcons = () => {
             >
               <img
                 src={icon}
-                alt={`icon-${name}`}
+                alt=""
+                aria-hidden="true"
                 className="w-6 h-6 shrink-0"
               />
               <AnimatePresence mode="wait">

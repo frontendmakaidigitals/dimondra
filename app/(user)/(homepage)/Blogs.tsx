@@ -13,9 +13,10 @@ import { MoveUpRight } from "lucide-react";
 import { useSplitText } from "@/app/hooks/useSplitTExt";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/config/firebase";
-import { Editor } from "@/components/blocks/editor-00/editor";
 import { Timestamp } from "firebase/firestore";
 import Link from "next/link";
+import { optimizedImage } from "@/lib/image-url";
+import { blogDateLabel, blogPlainText } from "@/lib/blog-text";
 
 const Blogs = () => {
   interface Blog {
@@ -90,8 +91,10 @@ const Blogs = () => {
                           {blog.imageURL ? (
                             <img
                               className="w-full h-full object-cover"
-                              src={blog.imageURL}
-                              alt={`blog ${index + 1}`}
+                              src={optimizedImage(blog.imageURL, 800)}
+                              alt={blog.title || `blog ${index + 1}`}
+                              loading="lazy"
+                              decoding="async"
                             />
                           ) : null}
                         </div>
@@ -102,32 +105,23 @@ const Blogs = () => {
 
                           <div className="mt-1">
                             {blog.content ? (
-                              <Editor
-                                editorSerializedState={
-                                  typeof blog.content === "string"
-                                    ? JSON.parse(blog.content)
-                                    : blog.content
-                                }
-                                readOnly
-                                clampLines={2}
-                                blogPage={false}
-                              />
+                              <p className="line-clamp-2 text-sm text-slate-600">{blogPlainText(blog.content)}</p>
                             ) : null}
                           </div>
                           <div className="flex mt-2 text-xs  items-center justify-between ">
                             <span>{blog.author}</span>
                             <span className="">
                               {blog.createdAt && blog.createdAt.toDate
-                                ? blog.createdAt.toDate().toLocaleDateString()
-                                : "Unknown"}
+                                ? blogDateLabel(blog.createdAt.toDate().getTime())
+                                : ""}
                             </span>
                           </div>
                           <Link
                             href={`/blogs/${blogSlug(blog.title)}`}
+                            aria-label={`Read: ${blog.title}`}
+                            className="absolute right-4 bottom-1 translate-y-1/2 bg-dimondra-teal hover:bg-dimondra-tealDark text-dimondra-white rounded-lg p-2"
                           >
-                            <button className="absolute right-4 bottom-1 translate-y-1/2 bg-dimondra-teal hover:bg-dimondra-tealDark text-dimondra-white rounded-lg p-2">
-                              <MoveUpRight />
-                            </button>
+                            <MoveUpRight aria-hidden="true" />
                           </Link>
                         </div>
                       </CardContent>

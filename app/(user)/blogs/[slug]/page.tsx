@@ -1,4 +1,5 @@
 // app/blogs/[slug]/page.tsx (server component)
+import { blogDateLabel } from "@/lib/blog-text";
 import type { Metadata } from "next";
 import BlogClient from "./BlogClient";
 
@@ -22,6 +23,8 @@ async function findBlog(slug: string): Promise<BlogPost | undefined> {
 /** Title for Google: the admin's meta title, else the post title, kept under 60 characters. */
 function seoTitle(blog: BlogPost): string {
   const base = (blog.metaTitle || blog.title).trim();
+  // Some meta titles already end with the brand; don't add it twice.
+  if (/\bdimondra\b/i.test(base)) return clampText(base, 60, false);
   const branded = `${base} | Dimondra`;
 
   if (branded.length <= 60) return branded;
@@ -106,9 +109,7 @@ export default async function Page({
       <BlogClient
         blog={{
           ...blog,
-          createdAt: blog.createdAtMs
-            ? new Date(blog.createdAtMs).toLocaleDateString("en-US")
-            : null,
+          createdAt: blogDateLabel(blog.createdAtMs) || null,
           plainText: blogPlainText(blog.content),
         }}
       />

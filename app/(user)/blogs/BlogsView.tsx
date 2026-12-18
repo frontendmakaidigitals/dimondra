@@ -12,9 +12,10 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import BgLayer from "../app_chunks/BgLayer";
 import { Calendar, MoveUpRight, User } from "lucide-react";
-import { Editor } from "@/components/blocks/editor-00/editor";
 import Link from "next/link";
 import type { BlogPost } from "@/lib/blogs";
+import { optimizedImage } from "@/lib/image-url";
+import { blogDateLabel, blogPlainText } from "@/lib/blog-text";
 type Blog = BlogPost;
 const BlogsView = ({ blogs }: { blogs: Blog[] }) => {
   const plugin = React.useRef(
@@ -43,7 +44,7 @@ const BlogsView = ({ blogs }: { blogs: Blog[] }) => {
                       <div className="absolute inset-0 w-full rounded-lg overflow-hidden h-full">
                         <img
                           className="w-full h-full object-cover"
-                          src={blog.imageURL}
+                          src={optimizedImage(blog.imageURL, 1600)}
                           alt={blog.title}
                         />
                       </div>
@@ -59,17 +60,7 @@ const BlogsView = ({ blogs }: { blogs: Blog[] }) => {
                           <div>
                             <div className="mt-1 max-w-3xl ">
                               {blog.content ? (
-                                <Editor
-                                  editorSerializedState={
-                                    typeof blog.content === "string"
-                                      ? JSON.parse(blog.content)
-                                      : blog.content
-                                  }
-                                  readOnly
-                                  clampLines={2}
-                                  blogPage={false}
-                                  text="text-slate-50"
-                                />
+                                <p className="line-clamp-2 text-sm text-slate-50">{blogPlainText(blog.content)}</p>
                               ) : null}
                             </div>
                           </div>
@@ -86,7 +77,7 @@ const BlogsView = ({ blogs }: { blogs: Blog[] }) => {
                               <Calendar className="size-[16px]" />
                             </div>
                             <p className="text-slate-50 mt-2">
-                              {blog.createdAtMs ? new Date(blog.createdAtMs).toLocaleDateString("en-US") : null}
+                              {blogDateLabel(blog.createdAtMs) || null}
                             </p>
                           </div>
                         </div>
@@ -186,33 +177,26 @@ const BlogTopic = ({ blogs }: { blogs: Blog[] }) => {
                     <div className="h-[250px] lg:h-[220px] w-full rounded-lg overflow-hidden">
                       <img
                         className="w-full h-full object-cover"
-                        src={blog.imageURL}
+                        src={optimizedImage(blog.imageURL, 800)}
                         alt={blog.title}
+                        loading="lazy"
+                        decoding="async"
                       />
                     </div>
                     <div className="mt-3 px-2">
                       <h3 className=" font-bold line-clamp-2">{blog.title}</h3>
                       <div className="mt-1">
                         {blog.content ? (
-                          <Editor
-                            editorSerializedState={
-                              typeof blog.content === "string"
-                                ? JSON.parse(blog.content)
-                                : blog.content
-                            }
-                            readOnly
-                            clampLines={2}
-                            blogPage={false}
-                          />
+                          <p className="line-clamp-2 text-sm text-slate-600">{blogPlainText(blog.content)}</p>
                         ) : null}
                       </div>
                       <Link
-                        href={`/blogs/${blog.slug}`}
-                      >
-                        <button className="absolute right-4 bottom-1 translate-y-1/2 bg-dimondra-teal hover:bg-dimondra-tealDark text-dimondra-white rounded-lg p-2">
-                          <MoveUpRight />
-                        </button>
-                      </Link>
+                            href={`/blogs/${blog.slug}`}
+                            aria-label={`Read: ${blog.title}`}
+                            className="absolute right-4 bottom-1 translate-y-1/2 bg-dimondra-teal hover:bg-dimondra-tealDark text-dimondra-white rounded-lg p-2"
+                          >
+                            <MoveUpRight aria-hidden="true" />
+                          </Link>
                     </div>
                   </CardContent>
                 </Card>
