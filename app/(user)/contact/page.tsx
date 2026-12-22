@@ -1,10 +1,18 @@
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "./contact-form-client";
+import { ORG } from "@/config/seo";
 
-const offices = [
+const offices: {
+  country: string;
+  legalName?: string;
+  licenceAddress?: string;
+  address: string;
+}[] = [
   {
     country: "United Arab Emirates",
+    legalName: ORG.legalName,
+    licenceAddress: ORG.licenceAddress,
     address:
       "SPC, E311, Sheikh Mohammed Bin Zayed Road, Al Zahia, Sharjah, UAE",
   },
@@ -184,6 +192,15 @@ function ContactInfo() {
                     <span className="mb-1 block text-xs font-bold uppercase tracking-[0.15em] text-white/60">
                       {office.country}
                     </span>
+
+                    {office.legalName ? (
+                      <p className="mb-2 text-sm font-medium leading-relaxed text-white sm:text-base">
+                        <span className="block font-bold">
+                          {office.legalName}
+                        </span>
+                        {office.licenceAddress}
+                      </p>
+                    ) : null}
 
                     <p className="text-sm font-medium leading-relaxed text-white sm:text-base">
                       {office.address}

@@ -16,7 +16,10 @@ export const absoluteUrl = (path = "/") =>
 
 export const ORG = {
   name: "Dimondra",
-  legalName: "Dimondra",
+  /** Exactly as on the UAE trade licence (Meta business verification checks it). */
+  legalName: "Dimondra Business Management FZE",
+  licenceAddress:
+    "Business Centre, Sharjah Publishing City Free Zone, Sharjah, United Arab Emirates",
   description:
     "Dimondra offers HR outsourcing, staffing, PRO services, Employer of Record, IT and business support across the UAE, Saudi Arabia, India and Egypt.",
   logo: "/Logo/LogoIcon.png",

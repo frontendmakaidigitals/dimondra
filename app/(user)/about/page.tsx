@@ -7,6 +7,7 @@ import Stats from "./(sections)/Stats";
 import MissionVision from "./(sections)/MissionVision";
 import ApproachAndValues from "./(sections)/ApproachAndValues";
 import GlobalAndProblems from "./(sections)/GlobalAndProblems";
+import CompanyDetails from "./(sections)/CompanyDetails";
 import HomeForm from "../(homepage)/HomeForm";
 export const metadata: Metadata = pageMetadata({
   title: "About Dimondra | HR & Business Support Partner in the UAE",
@@ -24,6 +25,7 @@ export default function Page() {
       <Stats />
       <ApproachAndValues />
       <GlobalAndProblems />
+      <CompanyDetails />
       <HomeForm />
     </>
   );
