@@ -3,18 +3,11 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "./contact-form-client";
 import { ORG } from "@/config/seo";
 
-const offices: {
-  country: string;
-  legalName?: string;
-  licenceAddress?: string;
-  address: string;
-}[] = [
+const offices: { country: string; legalName?: string; address: string }[] = [
   {
     country: "United Arab Emirates",
     legalName: ORG.legalName,
-    licenceAddress: ORG.licenceAddress,
-    address:
-      "SPC, E311, Sheikh Mohammed Bin Zayed Road, Al Zahia, Sharjah, UAE",
+    address: ORG.licenceAddress,
   },
   {
     country: "Saudi Arabia",
@@ -193,16 +186,12 @@ function ContactInfo() {
                       {office.country}
                     </span>
 
-                    {office.legalName ? (
-                      <p className="mb-2 text-sm font-medium leading-relaxed text-white sm:text-base">
+                    <p className="text-sm font-medium leading-relaxed text-white sm:text-base">
+                      {office.legalName ? (
                         <span className="block font-bold">
                           {office.legalName}
                         </span>
-                        {office.licenceAddress}
-                      </p>
-                    ) : null}
-
-                    <p className="text-sm font-medium leading-relaxed text-white sm:text-base">
+                      ) : null}
                       {office.address}
                     </p>
                   </div>

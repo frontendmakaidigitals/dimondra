@@ -172,18 +172,10 @@ const Footer = () => {
               <div className="space-y-3">
                 <div className="flex items-start gap-2">
                   <MapPin className="mt-1 h-5 w-5 shrink-0" />
-                  <div className="max-w-[250px] space-y-2">
-                    <p>
-                      <span className="block font-semibold">
-                        {ORG.legalName}
-                      </span>
-                      {ORG.licenceAddress}
-                    </p>
-                    <p>
-                      UAE - SPC, E311, Sheikh Mohammed Bin Zayed Rd, Al Zahia,
-                      Sharjah, U.A.E
-                    </p>
-                  </div>
+                  <p className="max-w-[250px]">
+                    <span className="block font-semibold">{ORG.legalName}</span>
+                    {ORG.licenceAddress}
+                  </p>
                 </div>
 
                 <div className="mt-2 flex items-center gap-2">
