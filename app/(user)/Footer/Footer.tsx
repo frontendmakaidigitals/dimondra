@@ -10,6 +10,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import Logo from "../app_chunks/Logo";
+import { ORG } from "@/config/seo";
 
 const Footer = () => {
   return (
@@ -171,10 +172,18 @@ const Footer = () => {
               <div className="space-y-3">
                 <div className="flex items-start gap-2">
                   <MapPin className="mt-1 h-5 w-5 shrink-0" />
-                  <p className="max-w-[250px]">
-                    UAE - SPC, E311, Sheikh Mohammed Bin Zayed Rd, Al Zahia,
-                    Sharjah, U.A.E
-                  </p>
+                  <div className="max-w-[250px] space-y-2">
+                    <p>
+                      <span className="block font-semibold">
+                        {ORG.legalName}
+                      </span>
+                      {ORG.licenceAddress}
+                    </p>
+                    <p>
+                      UAE - SPC, E311, Sheikh Mohammed Bin Zayed Rd, Al Zahia,
+                      Sharjah, U.A.E
+                    </p>
+                  </div>
                 </div>
 
                 <div className="mt-2 flex items-center gap-2">
@@ -252,7 +261,7 @@ const Footer = () => {
 
       {/* Copyright */}
       <div className="relative z-10 bg-dimondra-tealDark py-3 text-center text-sm text-slate-50">
-        &copy; {new Date().getFullYear()} Dimondra. All rights reserved.
+        &copy; {new Date().getFullYear()} {ORG.legalName}. All rights reserved.
       </div>
     </footer>
   );
