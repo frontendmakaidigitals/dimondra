@@ -178,6 +178,33 @@ function renderNode(node: any, key: number, shift: number): ReactNode {
           {renderChildren(node, shift)}
         </a>
       );
+    case "table":
+      return (
+        <div key={key} className="my-6 overflow-x-auto">
+          <table className="w-full min-w-[640px] border-collapse text-sm">
+            <tbody>{renderChildren(node, shift)}</tbody>
+          </table>
+        </div>
+      );
+    case "tablerow":
+      return <tr key={key}>{renderChildren(node, shift)}</tr>;
+    case "tablecell": {
+      const isHeader = Boolean(node.headerState);
+      const Tag = isHeader ? "th" : "td";
+
+      return (
+        <Tag
+          key={key}
+          className={`border border-slate-300 px-4 py-2 text-left align-top [&_p]:!mt-0 [&_p]:leading-6 ${
+            isHeader ? "bg-teal-50 font-semibold" : "bg-white"
+          }`}
+          colSpan={node.colSpan > 1 ? node.colSpan : undefined}
+          rowSpan={node.rowSpan > 1 ? node.rowSpan : undefined}
+        >
+          {renderChildren(node, shift)}
+        </Tag>
+      );
+    }
     default:
       return node?.children ? <span key={key}>{renderChildren(node, shift)}</span> : null;
   }

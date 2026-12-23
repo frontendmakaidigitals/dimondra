@@ -256,6 +256,10 @@ export const KEY_PAGES = [
 export const pageByPath = (path: string) => PAGES.find((p) => p.path === path);
 
 /** Same slug rule the blog detail page uses to match a post. */
+/** URL slug of a post: the custom one from the admin form, else made from the title. */
+export const postSlug = (post: { slug?: unknown; title?: unknown }) =>
+  blogSlug(String(post.slug || post.title || ""));
+
 export const blogSlug = (title: string) =>
   title
     .toLowerCase()

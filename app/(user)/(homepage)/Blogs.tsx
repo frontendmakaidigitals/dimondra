@@ -1,6 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import { blogSlug } from "@/config/seo";
+import { postSlug } from "@/config/seo";
 import {
   Carousel,
   CarouselContent,
@@ -15,7 +15,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/config/firebase";
 import { Timestamp } from "firebase/firestore";
 import Link from "next/link";
-import { optimizedImage } from "@/lib/image-url";
+import BlogCardImage from "../app_chunks/BlogCardImage";
 import { blogDateLabel, blogPlainText } from "@/lib/blog-text";
 
 const Blogs = () => {
@@ -45,7 +45,10 @@ const Blogs = () => {
             ...data,
           };
         });
-        setBlogs(blogsData);
+        // Newest first, as on the Blogs page.
+        const time = (b: Blog) => b.createdAt?.toDate?.().getTime() ?? 0;
+
+        setBlogs(blogsData.sort((x, y) => time(y) - time(x)));
       } catch (error) {
         console.error("Error fetching blogs:", error);
       }
@@ -87,21 +90,17 @@ const Blogs = () => {
                   <div className="p-1 w-full relative">
                     <Card className="w-full">
                       <CardContent className="w-full px-1 pt-1 pb-5 ">
-                        <div className="h-[250px] lg:h-[220px] w-full rounded-lg overflow-hidden">
-                          {blog.imageURL ? (
-                            <img
-                              className="w-full h-full object-cover"
-                              src={optimizedImage(blog.imageURL, 800)}
-                              alt={blog.title || `blog ${index + 1}`}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : null}
-                        </div>
+                        <BlogCardImage alt={blog.title || `blog ${index + 1}`} src={blog.imageURL} />
                         <div className="mt-3 px-2">
                           <h3 className=" font-bold line-clamp-2">
-                            {blog.title}
-                          </h3>
+                        {/* Covers the whole card, so the image and text open the post too. */}
+                        <Link
+                          className="after:absolute after:inset-0 after:z-[1] after:content-['']"
+                          href={`/blogs/${postSlug(blog)}`}
+                        >
+                          {blog.title}
+                        </Link>
+                      </h3>
 
                           <div className="mt-1">
                             {blog.content ? (
@@ -117,9 +116,10 @@ const Blogs = () => {
                             </span>
                           </div>
                           <Link
-                            href={`/blogs/${blogSlug(blog.title)}`}
-                            aria-label={`Read: ${blog.title}`}
-                            className="absolute right-4 bottom-1 translate-y-1/2 bg-dimondra-teal hover:bg-dimondra-tealDark text-dimondra-white rounded-lg p-2"
+                            href={`/blogs/${postSlug(blog)}`}
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            className="absolute z-[2] right-4 bottom-1 translate-y-1/2 bg-dimondra-teal hover:bg-dimondra-tealDark text-dimondra-white rounded-lg p-2"
                           >
                             <MoveUpRight aria-hidden="true" />
                           </Link>

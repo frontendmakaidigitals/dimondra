@@ -199,16 +199,16 @@ export default function BlogClient({ blog }: { blog: any }) {
         </div>
       </div>
 
-      <div className="w-full h-[300px] lg:h-[580px] mt-12 rounded-xl overflow-hidden">
+      <div className="w-full max-w-[1216px] mx-auto mt-12 rounded-xl overflow-hidden">
         <img
           src={optimizedImage(blog?.imageURL, 1600)}
           alt={blog?.title}
-          className="w-full h-full object-cover"
+          className="w-full h-auto max-h-[690px] object-cover [aspect-ratio:auto_16/9]"
         />
       </div>
       <div className="max-w-3xl mx-auto ">
         <div className="mt-8">
-          <LexicalContent content={blog?.content} />
+          <LexicalContent className="blog-article" content={blog?.content} />
         </div>
       </div>
       <Blogs />

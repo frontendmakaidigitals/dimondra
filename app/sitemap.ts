@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { collection, getDocs } from "firebase/firestore";
 
 import { db } from "@/config/firebase";
-import { PAGES, absoluteUrl, blogSlug } from "@/config/seo";
+import { PAGES, absoluteUrl, postSlug } from "@/config/seo";
 
 // Re-generate hourly so new blog posts show up without a redeploy.
 export const revalidate = 3600;
@@ -18,7 +18,7 @@ async function getBlogEntries(): Promise<MetadataRoute.Sitemap> {
         const date = (b.updatedAt ?? b.createdAt)?.toDate?.();
 
         return {
-          url: absoluteUrl(`/blogs/${encodeURIComponent(blogSlug(b.title))}`),
+          url: absoluteUrl(`/blogs/${encodeURIComponent(postSlug(b))}`),
           lastModified: date instanceof Date ? date : undefined,
           changeFrequency: "monthly" as const,
           priority: 0.6,
