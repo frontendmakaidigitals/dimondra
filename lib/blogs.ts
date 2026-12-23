@@ -1,7 +1,7 @@
 import { collection, getDocs } from "firebase/firestore";
 
 import { db } from "@/config/firebase";
-import { blogSlug } from "@/config/seo";
+import { postSlug } from "@/config/seo";
 import { blogPlainText } from "@/lib/blog-text";
 
 export { blogPlainText };
@@ -39,7 +39,7 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
 
       return {
         id: doc.id,
-        slug: blogSlug(title),
+        slug: postSlug(data),
         title,
         author: data.author ?? "",
         category: data.category ?? "",

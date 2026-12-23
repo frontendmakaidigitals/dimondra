@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/carousel";
 import { Card, CardContent } from "@/components/ui/card";
 import BgLayer from "../app_chunks/BgLayer";
+import BlogCardImage from "../app_chunks/BlogCardImage";
 import { Calendar, MoveUpRight, User } from "lucide-react";
 import Link from "next/link";
 import type { BlogPost } from "@/lib/blogs";
@@ -129,25 +130,21 @@ export default BlogsView;
 
 const BlogTopic = ({ blogs }: { blogs: Blog[] }) => {
   const [activeTopic, setActiveTopic] = useState("All");
-  const sortedBlogs = blogs;
-
-  // Skip the first 3 recent blogs
-  const remainingBlogs = sortedBlogs.slice(3);
 
   const allTopics = useMemo(() => {
     const topicsSet = new Set<string>(["All"]);
-    remainingBlogs.forEach((blog) => {
+    blogs.forEach((blog) => {
       if (blog.category) {
         topicsSet.add(blog.category);
       }
     });
     return Array.from(topicsSet);
-  }, [remainingBlogs]);
+  }, [blogs]);
 
   const filteredBlogs =
     activeTopic === "All"
-      ? remainingBlogs
-      : remainingBlogs.filter((blog) => blog.category === activeTopic);
+      ? blogs
+      : blogs.filter((blog) => blog.category === activeTopic);
   return (
     <div className="mt-2">
       {filteredBlogs.length > 0 ? (
@@ -174,17 +171,17 @@ const BlogTopic = ({ blogs }: { blogs: Blog[] }) => {
               <div key={blog.id} className="p-1 w-full relative">
                 <Card className="w-full">
                   <CardContent className="w-full px-1 pt-1 pb-5 ">
-                    <div className="h-[250px] lg:h-[220px] w-full rounded-lg overflow-hidden">
-                      <img
-                        className="w-full h-full object-cover"
-                        src={optimizedImage(blog.imageURL, 800)}
-                        alt={blog.title}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
+                    <BlogCardImage alt={blog.title} src={blog.imageURL} />
                     <div className="mt-3 px-2">
-                      <h3 className=" font-bold line-clamp-2">{blog.title}</h3>
+                      <h3 className=" font-bold line-clamp-2">
+                        {/* Covers the whole card, so the image and text open the post too. */}
+                        <Link
+                          className="after:absolute after:inset-0 after:z-[1] after:content-['']"
+                          href={`/blogs/${blog.slug}`}
+                        >
+                          {blog.title}
+                        </Link>
+                      </h3>
                       <div className="mt-1">
                         {blog.content ? (
                           <p className="line-clamp-2 text-sm text-slate-600">{blogPlainText(blog.content)}</p>
@@ -192,8 +189,9 @@ const BlogTopic = ({ blogs }: { blogs: Blog[] }) => {
                       </div>
                       <Link
                             href={`/blogs/${blog.slug}`}
-                            aria-label={`Read: ${blog.title}`}
-                            className="absolute right-4 bottom-1 translate-y-1/2 bg-dimondra-teal hover:bg-dimondra-tealDark text-dimondra-white rounded-lg p-2"
+                            aria-hidden="true"
+                            tabIndex={-1}
+                            className="absolute z-[2] right-4 bottom-1 translate-y-1/2 bg-dimondra-teal hover:bg-dimondra-tealDark text-dimondra-white rounded-lg p-2"
                           >
                             <MoveUpRight aria-hidden="true" />
                           </Link>

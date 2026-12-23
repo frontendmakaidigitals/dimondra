@@ -1,6 +1,8 @@
 "use client";
 import React from "react";
+import { LinkNode } from "@lexical/link";
 import { ListItemNode, ListNode } from "@lexical/list";
+import { TableCellNode, TableNode, TableRowNode } from "@lexical/table";
 import { CheckListPlugin } from "@lexical/react/LexicalCheckListPlugin";
 import {
   InitialConfigType,
@@ -11,8 +13,10 @@ import { EditorState, SerializedEditorState } from "lexical";
 import { ClearEditorPlugin } from "@lexical/react/LexicalClearEditorPlugin";
 import { OnChangePlugin } from "@lexical/react/LexicalOnChangePlugin";
 import { LexicalErrorBoundary } from "@lexical/react/LexicalErrorBoundary";
+import { LinkPlugin } from "@lexical/react/LexicalLinkPlugin";
 import { ListPlugin } from "@lexical/react/LexicalListPlugin";
 import { RichTextPlugin } from "@lexical/react/LexicalRichTextPlugin";
+import { TablePlugin } from "@lexical/react/LexicalTablePlugin";
 import { HeadingNode, QuoteNode } from "@lexical/rich-text";
 import { ParagraphNode, TextNode } from "lexical";
 
@@ -48,6 +52,11 @@ const editorConfig: InitialConfigType = {
     QuoteNode,
     ListNode,
     ListItemNode,
+    // Keep links and tables when an article is pasted in.
+    LinkNode,
+    TableNode,
+    TableRowNode,
+    TableCellNode,
   ],
   onError: (error: Error) => {
     // eslint-disable-next-line no-console -- keep real errors visible in the logs
@@ -187,6 +196,8 @@ export function Plugins({
         )}
         <ListPlugin />
         <CheckListPlugin />
+        <LinkPlugin />
+        <TablePlugin />
         <HistoryPlugin />
       </div>
       {!readOnly && (

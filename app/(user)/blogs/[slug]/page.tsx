@@ -1,5 +1,5 @@
 // app/blogs/[slug]/page.tsx (server component)
-import { blogDateLabel } from "@/lib/blog-text";
+import { blogDateLabel, blogFaqs } from "@/lib/blog-text";
 import type { Metadata } from "next";
 import BlogClient from "./BlogClient";
 
@@ -86,6 +86,7 @@ export default async function Page({
   }
 
   const url = absoluteUrl(`/blogs/${blog.slug}`);
+  const faqs = blogFaqs(blog.content);
 
   return (
     <>
@@ -98,7 +99,7 @@ export default async function Page({
           image: blog.imageURL ? [blog.imageURL] : undefined,
           datePublished: blog.createdAtISO || undefined,
           dateModified: blog.updatedAtISO || blog.createdAtISO || undefined,
-          author: blog.author
+          author: blog.author && blog.author !== ORG.name
             ? { "@type": "Person", name: blog.author }
             : { "@type": "Organization", name: ORG.name, url: SITE_URL },
           publisher: { "@id": `${SITE_URL}/#organization` },
@@ -106,6 +107,19 @@ export default async function Page({
           url,
         }}
       />
+      {faqs.length > 0 && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: f.answer },
+            })),
+          }}
+        />
+      )}
       <BlogClient
         blog={{
           ...blog,

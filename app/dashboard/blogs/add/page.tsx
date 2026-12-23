@@ -10,6 +10,7 @@ import { Editor } from "@/components/blocks/editor-00/editor";
 import { getFirestore, collection, addDoc } from "firebase/firestore";
 import { Spinner } from "@heroui/react";
 import { useRouter } from "next/navigation";
+import { blogSlug } from "@/config/seo";
 import { addToast } from "@heroui/react";
 import { Eye, Upload, User, Facebook, Twitter } from "lucide-react";
 const CLOUDINARY_UPLOAD_PRESET = "BlogsImages"; // 🔁 Replace this
@@ -24,6 +25,7 @@ export default function AddBlogPage() {
     title: "",
     metaTitle: "",
     metaDesc: "",
+    slug: "",
     author: "",
     category: "",
     content: "",
@@ -149,6 +151,7 @@ export default function AddBlogPage() {
         title,
         metaTitle,
         metaDesc,
+        slug: blogData.slug ? blogSlug(blogData.slug) : "",
         author,
         category,
         content,
@@ -161,6 +164,7 @@ export default function AddBlogPage() {
         title: "",
         metaTitle: "",
         metaDesc: "",
+        slug: "",
         author: "",
         category: "",
         content: "",
@@ -240,6 +244,18 @@ export default function AddBlogPage() {
               value={blogData.metaDesc}
               onChange={(e) => handleChange("metaDesc", e.target.value)}
               label={"Meta Description"}
+              labelPlacement="outside"
+              classNames={{ inputWrapper: ["bg-white"] }}
+            />
+          </div>
+          <div>
+            <Input
+              placeholder="Optional: made from the title if empty"
+              size="lg"
+              radius="sm"
+              value={blogData.slug}
+              onChange={(e) => handleChange("slug", e.target.value)}
+              label={"URL Slug"}
               labelPlacement="outside"
               classNames={{ inputWrapper: ["bg-white"] }}
             />
