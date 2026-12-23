@@ -4,6 +4,8 @@ export const SETUP_PAGE = "/services/business-services/business-formation";
 export interface Guide {
   slug: string;
   title: string;
+  /** Shorter title for Google (under 60 characters with the brand), when `title` is too long. */
+  metaTitle?: string;
   excerpt: string;
   image: string;
   sections: { heading: string; text?: string[]; list?: string[] }[];
@@ -16,6 +18,7 @@ export const guides: Guide[] = [
   {
     slug: "mainland-vs-free-zone-vs-offshore",
     title: "Mainland, Free Zone or Offshore: Which One Suits Your Business?",
+    metaTitle: "Mainland vs Free Zone vs Offshore in the UAE",
     excerpt:
       "The three ways to set up in the UAE, who each one suits and the question to ask before you choose.",
     image: "/services/business.webp",
@@ -59,6 +62,7 @@ export const guides: Guide[] = [
   {
     slug: "business-setup-cost-uae",
     title: "What Makes Up The Cost Of Starting A Company In The UAE?",
+    metaTitle: "Cost of Starting a Company in the UAE",
     excerpt:
       "Why two quotes for the same company can look so different, and what to check before you pay.",
     image: "/services/financial-services.webp",

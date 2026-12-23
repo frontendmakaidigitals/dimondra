@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!guide) return {};
 
   return {
-    title: `${guide.title} | Dimondra`,
+    title: `${guide.metaTitle ?? guide.title} | Dimondra`,
     description: guide.excerpt,
     alternates: { canonical: guideHref(slug) },
     openGraph: {
