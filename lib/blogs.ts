@@ -2,7 +2,7 @@ import { collection, getDocs } from "firebase/firestore";
 
 import { db } from "@/config/firebase";
 import { postSlug } from "@/config/seo";
-import { blogPlainText } from "@/lib/blog-text";
+import { blogPlainText, cleanFaqs, type BlogFaq } from "@/lib/blog-text";
 
 export { blogPlainText };
 
@@ -18,6 +18,10 @@ export type BlogPost = {
   metaTitle?: string;
   metaDesc?: string;
   imageURL: string;
+  /** FAQs added with the dashboard fields. */
+  faqs: BlogFaq[];
+  /** JSON-LD pasted in the dashboard. */
+  customSchema?: string;
   createdAtMs: number;
   createdAtISO: string | null;
   updatedAtISO: string | null;
@@ -52,6 +56,8 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
         metaTitle: data.metaTitle || undefined,
         metaDesc: data.metaDesc || undefined,
         imageURL: data.imageURL ?? "",
+        faqs: cleanFaqs(data.faqs),
+        customSchema: data.customSchema || undefined,
         createdAtMs: created ? created.getTime() : 0,
         createdAtISO: created ? created.toISOString() : null,
         updatedAtISO: updated ? updated.toISOString() : null,

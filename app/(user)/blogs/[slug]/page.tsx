@@ -1,5 +1,6 @@
 // app/blogs/[slug]/page.tsx (server component)
-import { blogDateLabel, blogFaqs } from "@/lib/blog-text";
+import { parseCustomSchema } from "@/lib/blog-schema";
+import { blogDateLabel, blogFaqs, cleanFaqs } from "@/lib/blog-text";
 import type { Metadata } from "next";
 import BlogClient from "./BlogClient";
 
@@ -86,11 +87,20 @@ export default async function Page({
   }
 
   const url = absoluteUrl(`/blogs/${blog.slug}`);
-  const faqs = blogFaqs(blog.content);
+  const articleFaqs = blogFaqs(blog.content);
+  const extraFaqs = cleanFaqs(blog.faqs, articleFaqs);
+  const faqs = [...articleFaqs, ...extraFaqs];
+  // Schema pasted in the dashboard replaces the automatic one of the same type.
+  const custom = parseCustomSchema(blog.customSchema);
+  const hasCustom = (...types: string[]) =>
+    custom.types.some((t) => types.includes(t));
 
   return (
     <>
-      <JsonLd
+      {custom.nodes.map((node, i) => (
+        <JsonLd key={i} data={node} />
+      ))}
+      {!hasCustom("BlogPosting", "Article", "NewsArticle") && <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "BlogPosting",
@@ -106,8 +116,8 @@ export default async function Page({
           mainEntityOfPage: { "@type": "WebPage", "@id": url },
           url,
         }}
-      />
-      {faqs.length > 0 && (
+      />}
+      {faqs.length > 0 && !hasCustom("FAQPage") && (
         <JsonLd
           data={{
             "@context": "https://schema.org",
@@ -123,6 +133,9 @@ export default async function Page({
       <BlogClient
         blog={{
           ...blog,
+          customSchema: undefined,
+          faqs: extraFaqs,
+          faqInArticle: articleFaqs.length > 0,
           createdAt: blogDateLabel(blog.createdAtMs) || null,
           plainText: blogPlainText(blog.content),
         }}

@@ -153,6 +153,15 @@ body {
   margin-top: 0 !important;
 }
 
+.ContentEditable__root.blog-article .faq-item h3 {
+  margin: 0 !important;
+  text-wrap: pretty;
+}
+
+.ContentEditable__root.blog-article .faq-answer > :last-child {
+  margin-bottom: 0 !important;
+}
+
 .ContentEditable__root.blog-article :is(ul, ol) {
   padding-left: 1.5em;
 }
