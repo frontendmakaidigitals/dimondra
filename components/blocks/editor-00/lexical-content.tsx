@@ -1,6 +1,8 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 
+import { FaqItem } from "@/components/blog-faq";
 import { editorTheme } from "@/components/editor/themes/editor-theme";
+import { splitArticle } from "@/lib/blog-text";
 
 /**
  * Renders a saved Lexical editor state as plain HTML, with the same theme
@@ -234,7 +236,21 @@ export function LexicalContent({
 
   return (
     <div className={`ContentEditable__root relative block ${className}`}>
-      {renderChildren(state.root, shift)}
+      {splitArticle(state.root.children ?? []).map((part, i) =>
+        part.type === "faqs" ? (
+          <Fragment key={i}>
+            {part.items.map((faq, j) => (
+              <FaqItem key={j} question={faq.question}>
+                {faq.nodes.map((node, k) => renderNode(node, k, shift))}
+              </FaqItem>
+            ))}
+          </Fragment>
+        ) : (
+          <Fragment key={i}>
+            {part.nodes.map((node, k) => renderNode(node, k, shift))}
+          </Fragment>
+        ),
+      )}
     </div>
   );
 }

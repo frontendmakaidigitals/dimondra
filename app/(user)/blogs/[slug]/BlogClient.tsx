@@ -15,6 +15,7 @@ import { Popover, PopoverTrigger, PopoverContent } from "@heroui/popover";
 import { usePathname } from "next/navigation";
 import Blogs from "../../(homepage)/Blogs";
 import { LexicalContent } from "@/components/blocks/editor-00/lexical-content";
+import { BlogFaqList } from "@/components/blog-faq";
 import { Divider } from "@heroui/divider";
 export default function BlogClient({ blog }: { blog: any }) {
   const pathname = usePathname();
@@ -209,6 +210,7 @@ export default function BlogClient({ blog }: { blog: any }) {
       <div className="max-w-3xl mx-auto ">
         <div className="mt-8">
           <LexicalContent className="blog-article" content={blog?.content} />
+          <BlogFaqList faqs={blog?.faqs ?? []} heading={!blog?.faqInArticle} />
         </div>
       </div>
       <Blogs />

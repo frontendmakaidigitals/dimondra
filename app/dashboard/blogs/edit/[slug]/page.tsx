@@ -6,7 +6,11 @@ import { Dialog, DialogContent } from "@/components/ui/dialog"; // For popup`
 import { Select, SelectItem } from "@heroui/select";
 import { DialogTitle } from "@radix-ui/react-dialog";
 import { AnimatePresence, motion } from "motion/react";
+import { BlogFaqList } from "@/components/blog-faq";
 import { Editor } from "@/components/blocks/editor-00/editor";
+import { blogFaqs, cleanFaqs, type BlogFaq } from "@/lib/blog-text";
+
+import { BlogExtraFields, extraFieldsError } from "@/app/dashboard/blogs/BlogExtraFields";
 import { collection, getDocs, updateDoc, doc } from "firebase/firestore";
 import { useParams } from "next/navigation";
 import { db } from "@/config/firebase";
@@ -30,6 +34,8 @@ export default function AddBlogPage() {
     author: "",
     category: "",
     content: "",
+    faqs: [] as BlogFaq[],
+    customSchema: "",
     image: null as File | null | string,
   });
   const [isBlogFetched, setIsBlogFetched] = useState(true);
@@ -55,6 +61,8 @@ export default function AddBlogPage() {
               metaTitle: data.metaTitle ?? "",
               title: data.title ?? "",
               image: data.imageURL,
+              faqs: [] as BlogFaq[],
+              customSchema: "",
               ...data,
             };
           });
@@ -108,7 +116,7 @@ export default function AddBlogPage() {
   ];
   const handleChange = (
     key: keyof typeof blogData,
-    value: string | File | null
+    value: string | File | null | BlogFaq[]
   ) => {
     setBlogData((prev) => ({
       ...prev,
@@ -133,6 +141,17 @@ export default function AddBlogPage() {
 
     if (!title || !metaTitle || !metaDesc || !author || !category || !content) {
       addToast({ title: "Please fill in all fields.", color: "danger" });
+      setLoading(false);
+      return;
+    }
+
+    const extraError = extraFieldsError(
+      blogData.faqs ?? [],
+      blogData.customSchema ?? "",
+    );
+
+    if (extraError) {
+      addToast({ title: extraError, color: "danger" });
       setLoading(false);
       return;
     }
@@ -177,6 +196,8 @@ export default function AddBlogPage() {
         author,
         category,
         content,
+        faqs: cleanFaqs(blogData.faqs),
+        customSchema: (blogData.customSchema ?? "").trim(),
         imageURL,
         updatedAt: new Date(),
       });
@@ -192,9 +213,9 @@ export default function AddBlogPage() {
       setLoading(false);
       console.error("Update failed:", err);
       addToast({
-        title: "Update sucessfull",
-        description: "Blog was updated",
-        color: "success",
+        title: "Update failed",
+        description: "The blog was not saved. Please try again.",
+        color: "danger",
       });
     }
   };
@@ -276,13 +297,13 @@ export default function AddBlogPage() {
             <div>
               <Select
                 className="w-full"
-                label="Favorite Animal"
+                label="Category"
                 labelPlacement={"outside"}
                 size={"lg"}
                 value={blogData.category}
                 defaultSelectedKeys={[blogData.category]}
                 onChange={(e) => handleChange("category", e.target.value)}
-                placeholder="Select an animal"
+                placeholder="Select a category"
                 radius="sm"
                 classNames={{ trigger: ["bg-white"] }}
               >
@@ -354,6 +375,13 @@ export default function AddBlogPage() {
                 ) : null}
               </div>
             </div>
+            <BlogExtraFields
+              content={blogData.content}
+              faqs={blogData.faqs ?? []}
+              schema={blogData.customSchema ?? ""}
+              onFaqsChange={(faqs) => handleChange("faqs", faqs)}
+              onSchemaChange={(schema) => handleChange("customSchema", schema)}
+            />
           </div>
           <div className="w-full flex justify-end gap-4">
             {" "}
@@ -435,6 +463,7 @@ interface Blog {
   metaDesc: string;
   metaTitle: string;
   title: string;
+  faqs?: BlogFaq[];
 }
 const PreviewBlog = ({
   blog,
@@ -515,6 +544,10 @@ const PreviewBlog = ({
                 blogPage={true}
               />
             ) : null}
+            <BlogFaqList
+              faqs={cleanFaqs(blog.faqs, blogFaqs(blog.content))}
+              heading={!blogFaqs(blog.content).length}
+            />
           </div>
         </div>
       </div>
